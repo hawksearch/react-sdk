@@ -16,7 +16,7 @@ export class Popular extends Suggestion {
 
 export class PopularStrategy implements SuggestionStrategy {
 	public handleItemChange(item: Popular, downshift: ControllerStateAndHelpers<Popular>): void {
-		location.assign(item.Url);
+		// nothing: the suggestion list runs the search (Popular.Url points at the Workbench preview, not the site)
 	}
 
 	public toString(item: Popular): string {

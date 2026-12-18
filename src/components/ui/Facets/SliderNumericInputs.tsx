@@ -19,7 +19,13 @@ export function formatNumber(value: string, isCurrency: boolean, currencySymbol:
 	if (!isCurrency) {
 		return String(Number(Number(value).toFixed(decimals)));
 	}
-	const text = Number(value).toLocaleString('en-US', { maximumFractionDigits: decimals });
+	const number = Number(value);
+	// whole amounts without decimals ($950), others with two ($1.50)
+	const fraction = Number.isInteger(number) ? 0 : Math.min(2, decimals);
+	const text = number.toLocaleString('en-US', {
+		minimumFractionDigits: fraction,
+		maximumFractionDigits: Math.max(fraction, decimals),
+	});
 	return (currencySymbol || '') + text;
 }
 

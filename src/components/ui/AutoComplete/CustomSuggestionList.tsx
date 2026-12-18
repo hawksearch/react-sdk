@@ -4,6 +4,8 @@ import { ResponseProps } from '../../../models/Autocomplete/Response';
 import { Suggestion } from '../../../models/Autocomplete/Suggestion';
 import { AutocompleteResponse } from '../../../models/Autocomplete/AutocompleteResponse';
 import TrackingEvent from '../../TrackingEvent';
+import { suggestionImage, suggestionUrl } from '../../../util/Suggestions';
+import { decodeEntities } from '../../../util/ResultFields';
 import { useHawksearch } from '../../StoreProvider';
 import { useHawkConfig } from '../../ConfigProvider';
 import HawkClient, { isAbortError } from '../../../net/HawkClient';
@@ -34,6 +36,14 @@ function getAtLeastOneExist(popular, categories, products, content) {
 	return hasPopular || hasCategories || hasProducts || hasContent;
 }
 
+/** The keyword a popular search stands for: RawValue, or Value without its highlighting ("<b>conduit</b> clamp"). */
+function keywordOf(item: { RawValue?: string; Value?: string } | undefined) {
+	if (!item) {
+		return undefined;
+	}
+	return item.RawValue || decodeEntities(strip_html_tags(item.Value || '')).trim() || undefined;
+}
+
 function strip_html_tags(str: string) {
 	if (str === null || str === '') {
 		return '';
@@ -55,6 +65,7 @@ function ProductsComponent({
 	downshift,
 	searchedKeyword,
 }) {
+	const { config } = useHawkConfig();
 	return (
 		<>
 			{products && products.length ? (
@@ -67,10 +78,11 @@ function ProductsComponent({
 								index: `Product_${index}`,
 								key: `Product_${index}`,
 								onClick: () => {
+									const url = suggestionUrl(item, config);
 									if (item.IsRecommended) {
 										TrackingEvent.track('autocompleteitemclick', {
-											itemId: item.Results.DocId,
-											url: item.Url,
+											itemId: item.Results && item.Results.DocId,
+											url,
 										});
 									}
 
@@ -78,18 +90,22 @@ function ProductsComponent({
 										keyword: downshift.inputValue,
 										suggestType: SuggestType.TopProductMatches,
 										name: item.ProductName,
-										url: item.Url,
+										url,
 									});
-									redirectItemDetails(item.Results.DocId, item.Url);
+									redirectItemDetails(item.Results && item.Results.DocId, url);
 								},
 							})}
 						>
-							{item.Thumb && item.Thumb.Url && (
-								<div>
-									<img className="hawk-sqItemImage-thumb" src={item.Thumb.Url} />
+							{suggestionImage(item, config) && (
+								<div className="hawk-sqItemImage">
+									<img
+										className="hawk-sqItemImage-thumb"
+										src={suggestionImage(item, config)}
+										alt=""
+									/>
 								</div>
 							)}
-							<span className="p-name">{item.ProductName}</span>
+							<span className="p-name">{decodeEntities(item.ProductName)}</span>
 						</li>
 					))}
 					{isAtleastOneExist && (products[0].IsRecommended === false || !products[0].IsRecommended) ? (
@@ -173,7 +189,7 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 		setHoverKeyword(keyword);
 	}
 
-	function redirectItemDetails(id: string, url: string | null) {
+	function redirectItemDetails(id: string | undefined, url: string | null | undefined) {
 		if (url) {
 			window.location.assign(url);
 		}
@@ -218,8 +234,7 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 		TrackingEvent.track('autocompleteclick', {
 			keyword,
 			suggestType: typeId,
-			name: item!.Value,
-			url: item!.Url,
+			name: keywordOf(item),
 		});
 
 		const request = item!.FieldQSName
@@ -227,9 +242,9 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 					FacetSelections: {
 						[item!.FieldQSName]: [decodeURI(item!.FieldQSValue)],
 					},
-					Keyword: item!.RawValue,
+					Keyword: keywordOf(item),
 				}
-			: { Keyword: item!.RawValue };
+			: { Keyword: keywordOf(item) };
 		downshift.toggleMenu();
 
 		if (!isSearchPagePath(location.pathname, config.siteDirectory || '')) {
@@ -337,13 +352,14 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 							<li
 								key={`Content_${index}`}
 								onClick={() => {
-									redirectItemDetails(item.Results.Document.url[0], item.Url);
+									const url = suggestionUrl(item, config);
 									TrackingEvent.track('autocompleteclick', {
 										keyword: downshift.inputValue,
 										suggestType: SuggestType.TopContentMatches,
 										name: item.Value,
-										url: item.Url,
+										url,
 									});
+									redirectItemDetails(item.Results && item.Results.DocId, url);
 								}}
 								// searchProduct(searchedKeyword, SuggestType.TopContentMatches, item);
 								className={

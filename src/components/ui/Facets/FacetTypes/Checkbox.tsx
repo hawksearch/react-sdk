@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { decodeEntities } from '../../../../util/ResultFields';
 import React from 'react';
 import { useHawksearch } from '../../../StoreProvider';
 import { useFacet } from '../Facet';
@@ -45,6 +46,7 @@ function Checkbox() {
 				return (
 					<li key={value.Value} className="hawk-facet-rail__facet-list-item">
 						<button
+							type="button"
 							onClick={(e) => actor.selectFacet(value.Value)}
 							className="hawk-facet-rail__facet-btn"
 							aria-pressed={isSelected}
@@ -95,15 +97,13 @@ function Checkbox() {
 
 				const isSelected = selectionState !== FacetSelectionState.NotSelected;
 				const isNegated = selectionState === FacetSelectionState.Negated;
-				let label = value.Label || '';
-				if (label?.indexOf('%') !== -1) {
-					label = encodeURI(label || '');
-				}
-				const decodedLabel = `${decodeURI(label)} ${facet.ShowItemsCount ? `(${value.Count})` : ''}`;
+				// labels are index data: shown as text (entities such as &amp;reg; decoded, no HTML rendered)
+				const decodedLabel = `${decodeEntities(value.Label || '')} ${facet.ShowItemsCount ? `(${value.Count})` : ''}`;
 
 				return (
 					<li key={value.Value} className="hawk-facet-rail__facet-list-item">
 						<button
+							type="button"
 							onClick={(e) => actor.selectFacet(value)}
 							className="hawk-facet-rail__facet-btn"
 							aria-pressed={isSelected}
@@ -114,7 +114,7 @@ function Checkbox() {
 								style={isNegated ? { textDecoration: 'line-through' } : undefined}
 								className="hawk-facet-rail__facet-name"
 							>
-								<div dangerouslySetInnerHTML={{ __html: decodedLabel }} />
+								{decodedLabel}
 							</span>
 						</button>
 

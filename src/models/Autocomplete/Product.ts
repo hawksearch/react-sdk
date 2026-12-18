@@ -1,3 +1,4 @@
+import { suggestionUrl } from '../../util/Suggestions';
 import { Result } from '../Search';
 import { Suggestion, SuggestionStrategy, SuggestionType } from './Suggestion';
 import { ControllerStateAndHelpers } from 'downshift';
@@ -33,7 +34,11 @@ export class Product extends Suggestion {
 
 export class ProductStrategy implements SuggestionStrategy {
 	public handleItemChange(item: Product, downshift: ControllerStateAndHelpers<Product>): void {
-		location.assign(item.Url);
+		// open the item's page; some engines leave Url empty and give the address in the full result
+		const url = suggestionUrl(item);
+		if (url) {
+			location.assign(url);
+		}
 	}
 
 	public toString(item: Product): string {
