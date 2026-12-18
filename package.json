@@ -1,9 +1,9 @@
 {
-	"name": "react-hawksearch",
+	"name": "@hawksearch/react",
 	"version": "1.0.0",
-	"description": "Hawksearch React Library",
+	"description": "HawkSearch React SDK for websites",
 	"author": "Hawksearch",
-	"license": "Proprietary",
+	"license": "Apache-2.0",
 	"private": true,
 	"scripts": {
 		"clean": "rimraf ./dist && mkdirp ./dist/min && mkdirp ./dist/esm",

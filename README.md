@@ -1,4 +1,16 @@
-# Hawksearch React SDK
+# HawkSearch React SDK
+
+The HawkSearch React SDK for websites: React components for a search page, a search box, facets, results and landing
+pages on HawkSearch.
+
+- **Docs and working examples:** https://hawksearch-react-sdk.vercel.app (to move to developerdocs.hawksearch.com).
+- **Started from** [hawksearch/react-hawksearch](https://github.com/hawksearch/react-hawksearch) at its `latest` tag
+  (`039af09`, May 2023), history included. That repository stays with the Workbench's search Preview; websites
+  installed from it keep working. New fixes and releases for websites happen here.
+- **Package name:** `@hawksearch/react` (the old one is `react-hawksearch`).
+
+The notes below are from the original repository and will be updated as the SDK is.
+
 
 This repository contains the source code for the Hawksearch React component library. This can be utilized for building rich Hawksearch experiences using modern UI components.
 
