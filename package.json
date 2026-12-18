@@ -25,7 +25,8 @@
 		"LICENSE",
 		"NOTICE",
 		"README.md",
-		"CHANGELOG.md"
+		"CHANGELOG.md",
+		"MIGRATING.md"
 	],
 	"sideEffects": [
 		"*.css"
