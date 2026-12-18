@@ -19,8 +19,6 @@ export function updateBindedStores({ dataLayer, widgetId, store, actor, config }
 		dataLayers[dataLayer] = {};
 	}
 
-	const _ = require('lodash');
-
 	dataLayers[dataLayer][widgetId] = { store, actor };
 	configurations[widgetId] = config;
 
@@ -28,7 +26,7 @@ export function updateBindedStores({ dataLayer, widgetId, store, actor, config }
 		if (
 			id !== widgetId &&
 			(instance as HawkContextValue).actor &&
-			!_.isEqual((instance as HawkContextValue).store.searchResults, store.searchResults) &&
+			(instance as HawkContextValue).store.searchResults !== store.searchResults &&
 			configurations[id].indexName === config.indexName
 		) {
 			(instance as HawkContextValue).actor.setStore(store);

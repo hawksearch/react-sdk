@@ -84,3 +84,20 @@
 		background-color: transparent;
 	}
 }
+
+// A <button> that looks like an underlined link (spelling suggestions, etc.)
+@mixin link-button {
+	display: inline;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}

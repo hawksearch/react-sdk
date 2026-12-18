@@ -1,9 +1,9 @@
 import React from 'react';
 import { ControllerStateAndHelpers } from 'downshift';
 
-import { Response, Product, Popular, Category, Content } from 'models/Autocomplete';
+import { Response } from '../../../models/Autocomplete';
 import { Suggestion } from '../../../models/Autocomplete/Suggestion';
-import { CustomSuggestionListProps } from 'components/ui/AutoComplete/CustomSuggestionList';
+import CustomSuggestionList, { CustomSuggestionListProps } from '../AutoComplete/CustomSuggestionList';
 
 export interface SearchSuggestionsListProps {
 	isLoading: boolean;
@@ -13,36 +13,24 @@ export interface SearchSuggestionsListProps {
 	SuggestionList?: React.ComponentType<CustomSuggestionListProps>;
 }
 
-function hasAllEmpty(popular: Popular[], categories: Category[], products: Product[], content: Content[]) {
-	const hasPopular = popular && popular.length === 0;
-	const hasCategories = categories && categories.length === 0;
-	const hasProducts = products && products.length === 0;
-	const hasContent = content && content.length === 0;
-	return hasPopular && hasCategories && hasProducts && hasContent;
-}
-
 function SearchSuggestionsList({
 	isLoading,
 	searchResults,
 	downshift,
 	onViewMatches,
-	SuggestionList,
+	SuggestionList = CustomSuggestionList,
 }: SearchSuggestionsListProps) {
 	const { Popular: popular, Categories: categories, Products: products, Content: content } = searchResults;
 
-	const isRecordEmpty = hasAllEmpty(popular, categories, products, content);
-
-	// if (isRecordEmpty) {
-	// 	return null;
-	// }
-	return SuggestionList ? (
+	// SuggestionList defaults to the SDK's CustomSuggestionList: the box shows suggestions without any setup
+	return (
 		<SuggestionList
 			isLoading={isLoading}
 			downshift={downshift}
 			searchResults={searchResults}
 			onViewMatches={onViewMatches}
 		/>
-	) : null;
+	);
 }
 
 export default SearchSuggestionsList;

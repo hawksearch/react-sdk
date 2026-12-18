@@ -4,7 +4,7 @@ export class Selections {
 	public constructor(init: Selections) {
 		Object.assign(this, init);
 
-		Object.keys(init).forEach(key => {
+		Object.keys(init).forEach((key) => {
 			const selFacet = init[key];
 
 			this[key] = new SelectionFacet(selFacet);
@@ -22,7 +22,7 @@ export class SelectionFacet {
 	public constructor(init: SelectionFacet) {
 		Object.assign(this, init);
 
-		this.Items = init.Items.map(i => new SelectionFacetValue(i));
+		this.Items = init.Items.map((i) => new SelectionFacetValue(i));
 	}
 }
 

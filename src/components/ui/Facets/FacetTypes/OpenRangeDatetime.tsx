@@ -1,8 +1,9 @@
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import moment from 'moment';
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
-import { addToRangeFacets } from 'util/QueryString';
+import { toDateTimeLocal } from '../../../../util/Dates';
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
+import { addToRangeFacets } from '../../../../util/QueryString';
 
 function replaceHyphen(date: string) {
 	if (!date) {
@@ -12,6 +13,7 @@ function replaceHyphen(date: string) {
 }
 
 function OpenRangeDatetime() {
+	const { t } = useTranslation();
 	const { actor: hawkActor } = useHawksearch();
 	const {
 		store: { facetSelections },
@@ -22,9 +24,8 @@ function OpenRangeDatetime() {
 		actor,
 	} = useFacet();
 	const daterange = facetValues.length > 0 ? facetValues[0] : null;
-	const rangeStartDate =
-		daterange && daterange.RangeStart ? moment(daterange.RangeStart).format('YYYY-MM-DDTHH:mm') : '';
-	const rangeEndDate = daterange && daterange.RangeEnd ? moment(daterange.RangeEnd).format('YYYY-MM-DDTHH:mm') : '';
+	const rangeStartDate = daterange ? toDateTimeLocal(daterange.RangeStart) : '';
+	const rangeEndDate = daterange ? toDateTimeLocal(daterange.RangeEnd) : '';
 
 	// if there's no range, initialize to empty strings
 	const [minDateValue, setdateStartValue] = useState(rangeStartDate || '');
@@ -96,7 +97,7 @@ function OpenRangeDatetime() {
 						min={rangeStartDate}
 						max={rangeEndDate}
 						onChange={ondateRangeStartChange}
-						aria-label="start date"
+						aria-label={t('start date')}
 					/>
 					<input
 						type="datetime-local"
@@ -105,7 +106,7 @@ function OpenRangeDatetime() {
 						min={rangeStartDate}
 						max={rangeEndDate}
 						onChange={ondateRangeEndChange}
-						aria-label="end date"
+						aria-label={t('end date')}
 					/>
 				</div>
 			</div>

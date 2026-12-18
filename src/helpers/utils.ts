@@ -1,5 +1,5 @@
-import { FacetType } from 'models/Facets/FacetType';
-import { useHawkConfig } from 'components/ConfigProvider';
+import { FacetType } from '../models/Facets/FacetType';
+import { useHawkConfig } from '../components/ConfigProvider';
 
 export const getVisitorExpiry = () => {
 	const d = new Date();
@@ -42,7 +42,7 @@ export const createWidgetId = () => {
 	return uuid;
 };
 
-export const getCookie = name => {
+export const getCookie = (name) => {
 	const nameEQ = name + '=';
 	const ca = document.cookie.split(';');
 	// tslint:disable-next-line: prefer-for-of
@@ -80,7 +80,7 @@ export const getParsedObject = (facetC: string | null, siteDirectory?: string) =
 		return {};
 	}
 	const dict = {};
-	(facetC || '').split(',').forEach(element => {
+	(facetC || '').split(',').forEach((element) => {
 		const splitText = element.split('|');
 		if (siteDirectory) {
 			if (splitText.length > 2) {
@@ -96,7 +96,7 @@ export const getParsedObject = (facetC: string | null, siteDirectory?: string) =
 
 function getStringifyObject(obj) {
 	const items: string[] = [];
-	Object.keys(obj).forEach(element => {
+	Object.keys(obj).forEach((element) => {
 		if (typeof obj[element] === 'object') {
 			Object.keys(obj[element]).forEach((key, index) => {
 				const item = element + '|' + key + '|' + obj[element][key];
@@ -146,7 +146,7 @@ export const setRecentSearch = (siteDirectory: string | undefined, val: string) 
 	setCookie(FacetType.RecentSearches, str, getRecentFacetExpiry());
 };
 
-export const deleteCookie = name => {
+export const deleteCookie = (name) => {
 	document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:01 GMT;';
 };
 
@@ -163,20 +163,20 @@ export const toBinary = (str: string) => {
 	return result;
 };
 
-export const fromBinary = binary => {
+export const fromBinary = (binary) => {
 	const bytes = new Uint8Array(binary.length);
 	for (let i = 0; i < bytes.length; i++) {
 		bytes[i] = binary.charCodeAt(i);
 	}
 	const charCodes = new Uint16Array(bytes.buffer);
 	let result = '';
-	charCodes.forEach(charCode => {
+	charCodes.forEach((charCode) => {
 		result += String.fromCharCode(charCode);
 	});
 	return result;
 };
 
-export const isBase64 = str => {
+export const isBase64 = (str) => {
 	if (str === '' || str.trim() === '') {
 		return false;
 	}

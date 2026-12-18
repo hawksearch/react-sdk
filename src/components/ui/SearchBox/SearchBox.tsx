@@ -1,10 +1,10 @@
 import React from 'react';
 import { ControllerStateAndHelpers } from 'downshift';
 
-import { useHawksearch } from 'components/StoreProvider';
-import SearchBoxBase from 'components/ui/SearchBox/SearchBoxBase';
-import { Product } from 'models/Autocomplete';
-import { CustomSuggestionListProps } from 'components/ui/AutoComplete/CustomSuggestionList';
+import { useHawksearch } from '../../StoreProvider';
+import SearchBoxBase from './SearchBoxBase';
+import { Product } from '../../../models/Autocomplete';
+import { CustomSuggestionListProps } from '../AutoComplete/CustomSuggestionList';
 
 /**
  * This component is the search input box (with autosuggest) that should be utilized on search pages. For a simple

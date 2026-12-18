@@ -1,6 +1,4 @@
-import { fromBinary, isBase64, toBinary } from 'helpers/utils';
-
-import { Console } from 'console';
+import { fromBinary, isBase64, toBinary } from '../helpers/utils';
 
 enum E_T {
 	pageLoad = 1,
@@ -16,7 +14,6 @@ enum E_T {
 	add2CartMultiple = 14,
 	autoCompleteItemClick = 18,
 	autoCompleteCategoryClick = 17,
-
 }
 
 enum P_T {
@@ -58,10 +55,13 @@ const TrackEventNameMapping = {
 	Add2CartMultiple: 'add2cartmultiple',
 	Add2Cart: 'add2cart',
 	AutoCompleteItemClick: 'autocompleteitemclick',
-	AutoCompleteCategoryClick: 'autocompletecategoryclick'
+	AutoCompleteCategoryClick: 'autocompletecategoryclick',
 };
 
 const AvailableEvents = [
+	'add2cartmultiple',
+	'rate',
+	'recommendationclick',
 	'click',
 	'pageload',
 	'searchtracking',
@@ -71,7 +71,7 @@ const AvailableEvents = [
 	'sale',
 	'add2cart',
 	'autocompleteitemclick',
-	'autocompletecategoryclick'
+	'autocompletecategoryclick',
 ];
 
 class TrackingEvent {
@@ -119,7 +119,27 @@ class TrackingEvent {
 	}
 
 	public getClientGUID() {
-		return this.getClientGUID;
+		return this.clientGUID;
+	}
+
+	/**
+	 * Sets the Tracking API address, Client GUID, event list and language in one call. With tracking turned off
+	 * (no `trackEventUrl`, or `enableTrackEvent: false`) nothing is sent.
+	 */
+	public configure(config: {
+		trackEventUrl?: string;
+		enableTrackEvent?: boolean;
+		clientGuid: string;
+		trackConfig?: string[];
+		language?: string;
+	}) {
+		const enabled = config.enableTrackEvent ?? Boolean(config.trackEventUrl);
+		this.trackingURL = enabled && config.trackEventUrl ? config.trackEventUrl : '';
+		this.clientGUID = config.clientGuid;
+		this.trackConfig = config.trackConfig as string[];
+		if (config.language) {
+			this.language = config.language;
+		}
 	}
 
 	public getVisitorExpiry() {
@@ -209,13 +229,11 @@ class TrackingEvent {
 			ViewportWidth: c.clientWidth,
 		};
 		if (uniqueId) {
-			eventData['UniqueId'] = uniqueId
+			eventData['UniqueId'] = uniqueId;
 		}
 		const pl = {
 			EventType: E_T.pageLoad,
-			EventData: btoa(
-				JSON.stringify(eventData)
-			),
+			EventData: btoa(JSON.stringify(eventData)),
 		};
 		this.mr(pl);
 	}
@@ -365,7 +383,6 @@ class TrackingEvent {
 			),
 		};
 		this.mr(pl);
-		
 	}
 
 	private writeAutoCompleteClick(keyword, suggestType, name, url) {
@@ -383,7 +400,7 @@ class TrackingEvent {
 		this.mr(pl);
 	}
 
-	private writeAutoCompleteCategoryClick(field, value, url){		
+	private writeAutoCompleteCategoryClick(field, value, url) {
 		const pl = {
 			EventType: E_T.autoCompleteCategoryClick,
 			EventData: btoa(
@@ -397,16 +414,16 @@ class TrackingEvent {
 		this.mr(pl);
 	}
 
-	private writeAutoCompleteItemClick(itemId, url){
+	private writeAutoCompleteItemClick(itemId, url) {
 		const pl = {
 			EventType: E_T.autoCompleteItemClick,
 			EventData: btoa(
 				JSON.stringify({
 					ItemId: itemId,
-					Url: url
+					Url: url,
 				})
-			)
-		}
+			),
+		};
 		this.mr(pl);
 	}
 
@@ -437,21 +454,22 @@ class TrackingEvent {
 			data
 		);
 
+		// keepalive: the event is still delivered when the visitor is leaving the page (a result click)
 		await fetch(this.trackingURL, {
-		method: 'POST',
-		headers: { 'Content-Type': 'application/json' },
-		body: JSON.stringify(pl),
-		}).catch(error => {
-			console.error('Error:', error);
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(pl),
+			keepalive: true,
+		}).catch((error) => {
+			console.error('HawkSearch tracking error:', error);
 		});
 	}
 
 	public track(eventName, args) {
-
 		if (!this.trackingURL || !this.clientGUID || !this.isEnabled(eventName)) {
 			return;
 		}
-		
+
 		switch (eventName.toLowerCase()) {
 			case 'pageload':
 				// HawkSearch.Context.add("uniqueid", "123456789");
@@ -489,15 +507,16 @@ class TrackingEvent {
 				return this.writeAutoCompleteClick(args.keyword, args.suggestType, args.name, args.url); // CHANGED
 			case 'autocompleteitemclick':
 				return this.writeAutoCompleteItemClick(args.itemId, args.url);
-			case 'autocompletecategoryclick':				
+			case 'autocompletecategoryclick':
 				return this.writeAutoCompleteCategoryClick(args.field, args.value, args.url);
 		}
 	}
 
 	public isEnabled(eventName) {
 		return Boolean(
-			AvailableEvents.includes(eventName) &&
-				(!this.trackConfig || this.trackConfig.find(e => TrackEventNameMapping[e] === eventName))
+			AvailableEvents.includes(String(eventName).toLowerCase()) &&
+			(!this.trackConfig ||
+				this.trackConfig.find((e) => TrackEventNameMapping[e] === String(eventName).toLowerCase()))
 		);
 	}
 }

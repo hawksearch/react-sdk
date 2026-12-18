@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { PublicState } from 'rheostat';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
 import SliderCalendarInputs from '../SliderCalendarInputs';
-const Rheostat = React.lazy(() => import(/* webpackChunkName: "rheostat" */ 'rheostat'));
+import RangeSlider, { RangeSliderState as PublicState } from '../RangeSlider';
 
-import { addToRangeFacets } from 'util/QueryString';
+import { addToRangeFacets } from '../../../../util/QueryString';
 
 function formatDate(date: Date) {
 	const year = date.getFullYear().toString();
@@ -22,8 +21,8 @@ function replaceHyphen(date: string) {
 	return date.replace(/-/g, '/');
 }
 
-function getTime(date) {
-	return date && Number(new Date(date || '').getTime());
+function getTime(date: string | undefined | null): number | null {
+	return date ? Number(new Date(date).getTime()) : null;
 }
 
 function SliderDate() {
@@ -149,27 +148,26 @@ function SliderDate() {
 	return (
 		<div className="hawk-facet-rail__facet-values">
 			<div className="hawk-facet-rail__facet-values-link">
-				<React.Suspense fallback={<div>Loading...</div>}>
-					<SliderCalendarInputs
-						min={rangeMin}
-						max={rangeMax}
-						values={[
-							minValue === undefined ? rangeStart : Math.max(minValue, rangeMin),
-							maxValue === undefined ? rangeEnd : Math.min(maxValue, rangeMax),
-						]}
-						onValueChange={onValueChange}
-					/>
-					<Rheostat
-						min={rangeMin}
-						max={rangeMax}
-						values={[
-							Math.floor(minValue === undefined ? rangeStart : Math.max(minValue, rangeMin)),
-							Math.ceil(maxValue === undefined ? rangeEnd : Math.min(maxValue, rangeMax)),
-						]}
-						onValuesUpdated={onSliderDrag}
-						onChange={onSliderValueChange}
-					/>
-				</React.Suspense>
+				<SliderCalendarInputs
+					min={rangeMin}
+					max={rangeMax}
+					values={[
+						minValue === undefined ? rangeStart : Math.max(minValue, rangeMin),
+						maxValue === undefined ? rangeEnd : Math.min(maxValue, rangeMax),
+					]}
+					onValueChange={onValueChange}
+				/>
+				<RangeSlider
+					step={24 * 60 * 60 * 1000}
+					min={rangeMin}
+					max={rangeMax}
+					values={[
+						Math.floor(minValue === undefined ? rangeStart : Math.max(minValue, rangeMin)),
+						Math.ceil(maxValue === undefined ? rangeEnd : Math.min(maxValue, rangeMax)),
+					]}
+					onValuesUpdated={onSliderDrag}
+					onChange={onSliderValueChange}
+				/>
 			</div>
 		</div>
 	);

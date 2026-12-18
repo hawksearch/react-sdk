@@ -1,11 +1,12 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
-import { FacetSelectionState } from 'store/Store';
-import DashCircleSVG from 'components/svg/DashCircleSVG';
-import CheckmarkSVG from 'components/svg/CheckmarkSVG';
-import PlusCircleSVG from 'components/svg/PlusCircleSVG';
-import { useHawkConfig } from 'components/ConfigProvider';
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
+import { FacetSelectionState } from '../../../../store/Store';
+import DashCircleSVG from '../../../svg/DashCircleSVG';
+import CheckmarkSVG from '../../../svg/CheckmarkSVG';
+import PlusCircleSVG from '../../../svg/PlusCircleSVG';
+import { useHawkConfig } from '../../../ConfigProvider';
 
 enum FacetRangeDisplayType {
 	Text = 1,
@@ -14,6 +15,7 @@ enum FacetRangeDisplayType {
 }
 
 function Checkbox() {
+	const { t } = useTranslation();
 	const { store } = useHawksearch();
 	const { config } = useHawkConfig();
 
@@ -26,8 +28,8 @@ function Checkbox() {
 
 	function renderOptions() {
 		if (facet.FieldType === 'range') {
-			return facetValues.map(correspondingValues => {
-				const value = facet.Ranges.find(Range => Range.Value === correspondingValues.Value);
+			return facetValues.map((correspondingValues) => {
+				const value = facet.Ranges.find((Range) => Range.Value === correspondingValues.Value);
 
 				if (!value) {
 					return null;
@@ -43,7 +45,7 @@ function Checkbox() {
 				return (
 					<li key={value.Value} className="hawk-facet-rail__facet-list-item">
 						<button
-							onClick={e => actor.selectFacet(value.Value)}
+							onClick={(e) => actor.selectFacet(value.Value)}
 							className="hawk-facet-rail__facet-btn"
 							aria-pressed={isSelected}
 						>
@@ -87,7 +89,7 @@ function Checkbox() {
 				);
 			});
 		} else {
-			return facetValues.map(value => {
+			return facetValues.map((value) => {
 				// facets can be selected or negated, so explicitly check that the facet is not selected
 				const selectionState = store.isFacetSelected(facet, value, store.negativeFacetValuePrefix).state;
 
@@ -102,7 +104,7 @@ function Checkbox() {
 				return (
 					<li key={value.Value} className="hawk-facet-rail__facet-list-item">
 						<button
-							onClick={e => actor.selectFacet(value)}
+							onClick={(e) => actor.selectFacet(value)}
 							className="hawk-facet-rail__facet-btn"
 							aria-pressed={isSelected}
 						>
@@ -139,7 +141,7 @@ function Checkbox() {
 	function renderFacetActions(value: string, isNegated: boolean) {
 		return (
 			<button
-				onClick={e => actor.negateFacet(value)}
+				onClick={(e) => actor.negateFacet(value)}
 				className="hawk-facet-rail__facet-btn-exclude"
 				aria-describedby="visually-hidden"
 			>
@@ -147,14 +149,14 @@ function Checkbox() {
 					<>
 						<PlusCircleSVG class="hawk-facet-rail__facet-btn-include" />
 						<span id="visually-hidden" className="visually-hidden">
-							Include facet
+							{t('Include facet')}
 						</span>
 					</>
 				) : (
 					<>
 						<DashCircleSVG />
 						<span id="visually-hidden" className="visually-hidden">
-							Exclude facet
+							{t('Exclude facet')}
 						</span>
 					</>
 				)}

@@ -1,17 +1,20 @@
 import React, { useState } from 'react';
 
 import PlaceholderImage from './PlaceholderImage';
-import { Result } from 'models/Search';
+import { Result } from '../../../models/Search';
+import { useHawkConfig } from '../../ConfigProvider';
+import { absoluteUrl, decodeEntities, firstValue, resultField } from '../../../util/ResultFields';
 
 export interface ResultImageProps {
 	item: Result;
+	/** Put in front of a relative image address. Default: `websiteUrl` from the configuration. */
 	websiteUrl?: string;
 	imageTitle?: string;
 	imageUrl?: string;
 	itemTitleFieldName?: string;
 	imageUrlFieldName?: string;
 	onLoadCallBack?: () => void;
-	onClickImage?: (e) => void;
+	onClickImage?: (e: React.MouseEvent) => void;
 }
 
 function ResultImage({
@@ -24,42 +27,42 @@ function ResultImage({
 	onLoadCallBack,
 	onClickImage,
 }: ResultImageProps) {
-	const [imageLoaded, setImageLoaded] = useState(false);
+	const { config } = useHawkConfig();
+	const [state, setState] = useState<'loading' | 'loaded' | 'failed'>('loading');
 
-	if (!imageUrl) {
-		imageUrl = imageUrlFieldName ? item.getDocumentValue(imageUrlFieldName) : item.getDocumentValue('image');
-	}
-	if (!imageUrl) {
+	const address = absoluteUrl(
+		imageUrl || (imageUrlFieldName ? firstValue(item, imageUrlFieldName) : resultField(item, 'image', config)),
+		websiteUrl || config.websiteUrl
+	);
+	if (!address) {
 		return null;
 	}
 
-	if (!imageTitle) {
-		imageTitle = itemTitleFieldName ? item.getDocumentValue(itemTitleFieldName) : item.getDocumentValue('itemname');
-	}
-
-	const absoluteUrlTester = new RegExp('^https?://|^//', 'i');
-	if (!absoluteUrlTester.test(imageUrl) && websiteUrl) {
-		imageUrl = websiteUrl + imageUrl;
-	}
+	const title =
+		imageTitle ||
+		decodeEntities(itemTitleFieldName ? firstValue(item, itemTitleFieldName) : resultField(item, 'title', config));
 
 	return (
-		<div className="hawk-results__item-image" {...(onClickImage && { onClick: e => onClickImage(e) })}>
-			<div style={imageLoaded ? {} : { overflow: 'hidden', width: '0px', height: '0px' }}>
-				<img
-					onLoad={() => {
-						if (onLoadCallBack) {
-							onLoadCallBack();
-						}
-						setImageLoaded(true);
-					}}
-					src={imageUrl}
-					alt={`Image for ${imageTitle}`}
-				/>
-			</div>
+		<div className="hawk-results__item-image" {...(onClickImage && { onClick: (e) => onClickImage(e) })}>
+			{state !== 'failed' && (
+				<div style={state === 'loaded' ? {} : { overflow: 'hidden', width: '0px', height: '0px' }}>
+					<img
+						onLoad={() => {
+							if (onLoadCallBack) {
+								onLoadCallBack();
+							}
+							setState('loaded');
+						}}
+						onError={() => setState('failed')}
+						src={address}
+						alt={title || ''}
+					/>
+				</div>
+			)}
 
-			{!imageLoaded ? (
-				// if the main image hasn't loaded yet, show a placeholder
-				<PlaceholderImage showSpinner={true} />
+			{state !== 'loaded' ? (
+				// a grey box while the image loads (with a spinner), or in its place when it can't be loaded
+				<PlaceholderImage showSpinner={state === 'loading'} />
 			) : null}
 		</div>
 	);

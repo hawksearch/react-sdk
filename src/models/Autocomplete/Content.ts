@@ -1,4 +1,4 @@
-import { Result } from 'models/Search';
+import { Result } from '../Search';
 import { SuggestionType, Suggestion, SuggestionStrategy } from './Suggestion';
 import { ControllerStateAndHelpers } from 'downshift';
 

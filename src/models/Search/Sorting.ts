@@ -5,7 +5,7 @@ export class Sorting {
 	public constructor(init: Sorting) {
 		Object.assign(this, init);
 
-		this.Items = init.Items.map(i => new SortingItem(i));
+		this.Items = init.Items.map((i) => new SortingItem(i));
 	}
 }
 

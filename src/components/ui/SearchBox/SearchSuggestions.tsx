@@ -1,15 +1,13 @@
-import { Category, Product, Response } from 'models/Autocomplete';
+import { Category, Product, Response } from '../../../models/Autocomplete';
 import React, { useEffect, useState } from 'react';
-import axios, { CancelToken } from 'axios';
-import { createGuid, getCookie, getVisitExpiry, getVisitorExpiry, setCookie } from 'helpers/utils';
 
 import { ControllerStateAndHelpers } from 'downshift';
-import { CustomSuggestionListProps } from 'components/ui/AutoComplete/CustomSuggestionList';
-import HawkClient from 'net/HawkClient';
+import { CustomSuggestionListProps } from '../AutoComplete/CustomSuggestionList';
+import HawkClient, { isAbortError } from '../../../net/HawkClient';
 import SearchSuggestionsList from './SearchSuggestionsList';
-import { Suggestion } from 'models/Autocomplete/Suggestion';
-import { useHawkConfig } from 'components/ConfigProvider';
-import { useHawksearch } from 'components/StoreProvider';
+import { Suggestion } from '../../../models/Autocomplete/Suggestion';
+import { useHawkConfig } from '../../ConfigProvider';
+import { useHawksearch } from '../../StoreProvider';
 
 interface ClientData {
 	VisitorId: string;
@@ -33,7 +31,10 @@ export interface SearchSuggestionsProps {
 
 function SearchSuggestions({ query, downshift, onViewMatches, SuggestionList }: SearchSuggestionsProps) {
 	const { config } = useHawkConfig();
-	const { store, actor: { getClientData } } = useHawksearch();
+	const {
+		store,
+		actor: { getClientData },
+	} = useHawksearch();
 
 	const client = new HawkClient(config);
 
@@ -45,11 +46,11 @@ function SearchSuggestions({ query, downshift, onViewMatches, SuggestionList }: 
 		// default to 200ms if not specified
 		const debounceMs = config.autocompleteDebounce || 200;
 
-		const cts = axios.CancelToken.source();
-		const timeout = setTimeout(() => doAutocomplete(query, cts.token), debounceMs);
+		const controller = new AbortController();
+		const timeout = setTimeout(() => doAutocomplete(query, controller.signal), debounceMs);
 
 		return () => {
-			cts.cancel();
+			controller.abort();
 			clearTimeout(timeout);
 		};
 	}, [query, config.autocompleteDebounce]);
@@ -58,7 +59,7 @@ function SearchSuggestions({ query, downshift, onViewMatches, SuggestionList }: 
 	 * Performs an autocomplete request to the Hawk API and populates the result set of this component.
 	 * @param input The user entered search string that results will be autocompleted for.
 	 */
-	async function doAutocomplete(input: string, cancellationToken?: CancelToken) {
+	async function doAutocomplete(input: string, signal?: AbortSignal) {
 		// if (!input.trim().length) {
 		// 	return;
 		// }
@@ -76,19 +77,12 @@ function SearchSuggestions({ query, downshift, onViewMatches, SuggestionList }: 
 						DisplayFullResponse: true,
 						FacetSelections: store.pendingSearch.FacetSelections,
 						ClientData: getClientData(),
-						IsInPreview: config.isInPreview,
-						PreviewDate: store.previewDate || undefined,
 					},
-					cancellationToken
+					signal
 				)
-				.then(o => {
-					// ensure, returned object will return response
-					// since by default, axios uses JSON.parse to parse an object,
-					// it doesn't recognize it as Response type - this line is to prevent it
-					return Object.assign(new Response(o));
-				});
+				.then((o) => new Response(o));
 		} catch (error) {
-			if (axios.isCancel(error)) {
+			if (isAbortError(error)) {
 				// if the request was cancelled, it's because this component was updated
 				return;
 			}

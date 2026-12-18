@@ -1,12 +1,14 @@
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { useHawkConfig } from 'components/ConfigProvider';
+import { useHawksearch } from '../../StoreProvider';
+import { useHawkConfig } from '../../ConfigProvider';
 import Facet from './Facet';
 import PlaceholderFacet from './PlaceholderFacet';
-import { getFacetComponents } from 'components/ui/Facets/Overrides';
+import { getFacetComponents } from './Overrides';
 
 function FacetList() {
+	const { t } = useTranslation();
 	const {
 		store: { searchResults },
 	} = useHawksearch();
@@ -17,10 +19,10 @@ function FacetList() {
 	const [numPlaceholders] = useState(Math.round(Math.random() * (5 - 3) + 3));
 	const components = getFacetComponents(config.facetOverrides || []);
 	return (
-		<ul className="hawk-facet-rail__facet-list" tabIndex={0} aria-label="Facet list">
+		<ul className="hawk-facet-rail__facet-list" tabIndex={0} aria-label={t('Facet list')}>
 			{searchResults
 				? // if there are search results, render the facets
-				  searchResults.Facets.map(facet => {
+					searchResults.Facets.map((facet) => {
 						if (!facet.IsVisible) {
 							return null;
 						}
@@ -31,7 +33,7 @@ function FacetList() {
 							return null;
 						}
 						const registeredComponent = components.find(
-							component => component.facetType === facet.FacetType
+							(component) => component.facetType === facet.FacetType
 						);
 						const Component = !registeredComponent ? null : registeredComponent.component;
 
@@ -46,9 +48,9 @@ function FacetList() {
 								)}
 							</Facet>
 						);
-				  })
+					})
 				: // otherwise render a couple placeholders
-				  [...Array(numPlaceholders)].map((_, i) => <PlaceholderFacet key={i} />)}
+					[...Array(numPlaceholders)].map((_, i) => <PlaceholderFacet key={i} />)}
 		</ul>
 	);
 }

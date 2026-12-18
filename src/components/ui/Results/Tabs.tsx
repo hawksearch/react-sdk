@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
-import { Nav, NavItem, NavLink } from 'reactstrap';
-import { useHawksearch } from 'components/StoreProvider';
+import { useHawksearch } from '../../StoreProvider';
 import { useHawkConfig } from '../../ConfigProvider';
 
+/** The engine's Tab facet (e.g. Products / Blog Posts) as a row of tabs above the results. */
 function Tabs() {
 	const {
 		actor: hawkActor,
@@ -10,12 +10,12 @@ function Tabs() {
 	} = useHawksearch();
 	const { config } = useHawkConfig();
 
-	const tabFacet = searchResults && searchResults.Facets.find(facet => facet.FieldType === 'tab');
+	const tabFacet = searchResults && searchResults.Facets.find((facet) => facet.FieldType === 'tab');
 
 	useEffect(() => {
 		if (
 			tabFacet &&
-			tabFacet.Values.filter(t => t.Selected).length === 0 &&
+			tabFacet.Values.filter((t) => t.Selected).length === 0 &&
 			config.tabConfig &&
 			config.tabConfig.alwaysOn
 		) {
@@ -23,38 +23,35 @@ function Tabs() {
 		}
 	}, [tabFacet]);
 
-	function getTabCssClassName(tabValues, index: number): string {
-		const bootstrapClasses = 'ml-2 mr-2 mt-2 mb-2';
-
-		if (tabValues[index].Selected) {
-			return `${bootstrapClasses} active`;
-		}
-		return `${bootstrapClasses}`;
-	}
-
-	if (tabFacet && tabFacet.Values.length > 0) {
-		return (
-			<div className="hawk-preview__results_tabs">
-				<Nav tabs>
-					{tabFacet.Values.map((tabValue, index, tabValues) => {
-						return (
-							<NavItem className={getTabCssClassName(tabValues, index)} key={`results_type_tab_${index}`}>
-								<NavLink
-									onClick={() => {
-										hawkActor.setFacetValues(tabFacet, [tabValue]);
-									}}
-								>
-									{tabValue.Label}
-								</NavLink>
-							</NavItem>
-						);
-					})}
-				</Nav>
-			</div>
-		);
-	} else {
+	if (!tabFacet || tabFacet.Values.length === 0) {
 		return null;
 	}
+
+	return (
+		<div className="hawk-preview__results_tabs">
+			<ul className="hawk-tabs" role="tablist">
+				{tabFacet.Values.map((tabValue, index) => (
+					<li
+						className={'hawk-tabs__item' + (tabValue.Selected ? ' active' : '')}
+						key={`results_type_tab_${index}`}
+					>
+						<button
+							type="button"
+							role="tab"
+							aria-selected={Boolean(tabValue.Selected)}
+							className="hawk-tabs__link"
+							onClick={() => hawkActor.setFacetValues(tabFacet, [tabValue])}
+						>
+							{tabValue.Label}
+							{typeof tabValue.Count === 'number' && (
+								<span className="hawk-tabs__count"> ({tabValue.Count})</span>
+							)}
+						</button>
+					</li>
+				))}
+			</ul>
+		</div>
+	);
 }
 
 export default Tabs;

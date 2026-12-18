@@ -8,11 +8,11 @@ import {
 	OpenRange as DefaultOpenRange,
 	Size as DefaultSize,
 	NestedLink as DefaultNestedLink,
-} from 'components/ui/Facets/FacetTypes';
-import { FacetComponent } from 'types/FacetComponent';
-import { FacetType } from 'models/Facets/FacetType';
-import { SuggestionStrategyMatch, SuggestionType } from 'models/Autocomplete/Suggestion';
-import { ProductStrategy, CategoryStrategy, PopularStrategy, ContentStrategy } from 'models/Autocomplete';
+} from './FacetTypes';
+import { FacetComponent } from '../../../types/FacetComponent';
+import { FacetType } from '../../../models/Facets/FacetType';
+import { SuggestionStrategyMatch, SuggestionType } from '../../../models/Autocomplete/Suggestion';
+import { ProductStrategy, CategoryStrategy, PopularStrategy, ContentStrategy } from '../../../models/Autocomplete';
 import RecentSearches from './FacetTypes/RecentSearches';
 import Distance from './FacetTypes/Distance';
 
@@ -50,9 +50,9 @@ export function getFacetComponents(overridedComponents: FacetComponent[]) {
 
 		const fComponent =
 			// check to see if the facet is overridden
-			overridedComponents.find(component => component.facetType === fType) ||
+			overridedComponents.find((component) => component.facetType === fType) ||
 			// otherwise, pull from defaults
-			defaultFacetComponents.find(component => component.facetType === fType);
+			defaultFacetComponents.find((component) => component.facetType === fType);
 
 		if (fComponent) {
 			facetComponents.push(fComponent);
@@ -74,9 +74,9 @@ export function getAutocompleteStrategies(overridedStrategies: SuggestionStrateg
 
 		const autocompleteStrategy =
 			// check to see if the facet is overridden
-			overridedStrategies.find(strategyMatch => strategyMatch.SuggestionType === sType) ||
+			overridedStrategies.find((strategyMatch) => strategyMatch.SuggestionType === sType) ||
 			// otherwise, pull from defaults
-			defaultAutocompleteStrategies.find(strategyMatch => strategyMatch.SuggestionType === sType);
+			defaultAutocompleteStrategies.find((strategyMatch) => strategyMatch.SuggestionType === sType);
 
 		if (autocompleteStrategy) {
 			suggestionStrategies.push(autocompleteStrategy);

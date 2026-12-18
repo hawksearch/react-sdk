@@ -12,7 +12,7 @@ export function useMergableState<T>(
 		if (typeof value === 'function') {
 			// if we're being passed a function, we're setting state in the form of setState(prevState => ...).
 
-			setState(prevState => {
+			setState((prevState) => {
 				// so we derive the new state from the previous state
 				const newState = value(prevState);
 
@@ -24,7 +24,7 @@ export function useMergableState<T>(
 		}
 
 		// otherwise, the new state was simply passed in
-		setState(prevState => {
+		setState((prevState) => {
 			// merge state together and set it
 			return new typeConstructor({ ...prevState, ...value });
 		});

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import NumberFormat from 'react-number-format';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export interface SliderNumericInputsProps {
 	min: number;
@@ -10,80 +10,98 @@ export interface SliderNumericInputsProps {
 	decimalPrecision: number;
 	onValueChange(minValue: number, maxValue: number): void;
 }
-function SliderNumericInputs(sliderProps: SliderNumericInputsProps) {
-	const [minValue, setMinValue] = useState('');
-	const [maxValue, setMaxValue] = useState('');
-	const [previousMinValue, setPreviousMinValue] = useState('');
-	const [previousMaxValue, setPreviousMaxValue] = useState('');
 
-	function onMinUpdate(values: any) {
-		const { formattedValue, value } = values;
-
-		const newMinValue = Number(value);
-		if (isNaN(newMinValue) || minValue === value) {
-			return;
-		}
-
-		setMinValue(value);
+/** Shows a number with the currency symbol and thousands separators (when it's a currency). */
+export function formatNumber(value: string, isCurrency: boolean, currencySymbol: string, decimals: number) {
+	if (value === '' || isNaN(Number(value))) {
+		return value;
 	}
-
-	function onMaxUpdate(values: any) {
-		const { formattedValue, value } = values;
-
-		const newMaxValue = Number(value);
-		if (isNaN(newMaxValue) || maxValue === value) {
-			return;
-		}
-		setMaxValue(value);
+	if (!isCurrency) {
+		return String(Number(Number(value).toFixed(decimals)));
 	}
+	const text = Number(value).toLocaleString('en-US', { maximumFractionDigits: decimals });
+	return (currencySymbol || '') + text;
+}
 
-	function reloadFacets() {
-		if (minValue !== previousMinValue || maxValue !== previousMaxValue) {
-			sliderProps.onValueChange(Number(minValue), Number(maxValue));
-			setPreviousMinValue(minValue);
-			setPreviousMaxValue(maxValue);
-		}
-	}
+/** Reads what was typed back into a plain number string ("$1,200.50" → "1200.50"). */
+export function parseNumber(text: string) {
+	return text.replace(/[^0-9.\-]/g, '');
+}
 
-	function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-		if (event.key === 'Enter') {
-			reloadFacets();
-		}
-	}
+function NumericInput({
+	value,
+	label,
+	className,
+	props,
+	onCommit,
+}: {
+	value: string;
+	label: string;
+	className: string;
+	props: SliderNumericInputsProps;
+	onCommit(value: string): void;
+}) {
+	const [text, setText] = useState(value);
+	const [focused, setFocused] = useState(false);
 
 	useEffect(() => {
-		setMinValue(sliderProps.values[0].toString());
-		setMaxValue(sliderProps.values[1].toString());
-	}, [sliderProps]);
+		if (!focused) {
+			setText(value);
+		}
+	}, [value, focused]);
+
+	return (
+		<input
+			type="text"
+			inputMode="decimal"
+			className={className}
+			aria-label={label}
+			value={focused ? text : formatNumber(text, props.isCurrency, props.currencySymbol, props.decimalPrecision)}
+			onFocus={() => setFocused(true)}
+			onChange={(event) => setText(parseNumber(event.currentTarget.value))}
+			onBlur={() => {
+				setFocused(false);
+				onCommit(text);
+			}}
+			onKeyDown={(event) => {
+				if (event.key === 'Enter') {
+					onCommit(text);
+				}
+			}}
+		/>
+	);
+}
+
+function SliderNumericInputs(sliderProps: SliderNumericInputsProps) {
+	const { t } = useTranslation();
+	const [minValue, maxValue] = sliderProps.values.map((v) => String(v));
+
+	function commit(nextMin: string, nextMax: string) {
+		const low = Number(nextMin);
+		const high = Number(nextMax);
+		if (nextMin === '' || nextMax === '' || isNaN(low) || isNaN(high)) {
+			return;
+		}
+		if (low !== sliderProps.values[0] || high !== sliderProps.values[1]) {
+			sliderProps.onValueChange(low, high);
+		}
+	}
 
 	return (
 		<div className="hawk-sliderNumeric">
-			<NumberFormat
-				thousandSeparator={sliderProps.isCurrency}
-				prefix={sliderProps.isCurrency ? sliderProps.currencySymbol : ''}
+			<NumericInput
 				value={minValue}
+				label={t('min range')}
 				className="hawk-numericInput numeric-from"
-				min={sliderProps.min}
-				max={sliderProps.max}
-				onValueChange={onMinUpdate}
-				onBlur={reloadFacets}
-				onKeyDown={onKeyDown}
-				decimalScale={sliderProps.decimalPrecision}
-				aria-label="min range"
+				props={sliderProps}
+				onCommit={(value) => commit(value, maxValue)}
 			/>
-
-			<NumberFormat
-				thousandSeparator={sliderProps.isCurrency}
-				prefix={sliderProps.isCurrency ? sliderProps.currencySymbol : ''}
+			<NumericInput
 				value={maxValue}
+				label={t('max range')}
 				className="hawk-numericInput numeric-to"
-				min={sliderProps.min}
-				max={sliderProps.max}
-				onValueChange={onMaxUpdate}
-				onBlur={reloadFacets}
-				onKeyDown={onKeyDown}
-				decimalScale={sliderProps.decimalPrecision}
-				aria-label="max range"
+				props={sliderProps}
+				onCommit={(value) => commit(minValue, value)}
 			/>
 		</div>
 	);

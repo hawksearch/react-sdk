@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
-import { FacetSelectionState } from 'store/Store';
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
+import { FacetSelectionState } from '../../../../store/Store';
 import SwatchItem from './SwatchItem';
 
 function Swatch() {
@@ -23,12 +23,12 @@ function Swatch() {
 			<div className="hawk-facet-rail__facet-values-swatch">
 				<ul className="hawk-facet-rail__facet-list">
 					{facet.SwatchData &&
-						facetValues.map(value => {
+						facetValues.map((value) => {
 							const facetValue = value.Value || '';
 							// find swatch that is corresponding with value
 							const facetSwatch =
 								facet.SwatchData &&
-								facet.SwatchData.find(s => s.Value.toLowerCase() === facetValue.toLowerCase());
+								facet.SwatchData.find((s) => s.Value.toLowerCase() === facetValue.toLowerCase());
 							if (!facetSwatch) {
 								return;
 							}

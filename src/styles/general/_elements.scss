@@ -32,7 +32,9 @@
 		border: 1px solid #ccc;
 		border-radius: 4px;
 		outline: none;
-		transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+		transition:
+			border-color ease-in-out 0.15s,
+			box-shadow ease-in-out 0.15s;
 
 		&:focus {
 			outline: none;
@@ -75,7 +77,9 @@
 		border: 1px solid #ccc;
 		border-radius: 4px;
 		outline: none;
-		transition: border-color ease-in-out 0.15s, box-shadow ease-in-out 0.15s;
+		transition:
+			border-color ease-in-out 0.15s,
+			box-shadow ease-in-out 0.15s;
 
 		&:focus {
 			outline: none;

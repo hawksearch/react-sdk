@@ -1,128 +1,97 @@
 import React, { useEffect } from 'react';
-import { CancelToken } from 'axios';
-import TestRenderer from 'react-test-renderer';
-import { useHawkState } from '../HawkState';
-import HawkClient from 'net/HawkClient';
-import { Request, Response } from 'models/Search';
-import ConfigProvider from 'components/ConfigProvider';
+import { render, waitFor, act } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { useHawkState, SearchActor } from '../HawkState';
+import { SearchStore } from '../Store';
+import ConfigProvider from '../../components/ConfigProvider';
+import { HawksearchConfig } from '../../types/HawksearchConfig';
 
-jest.mock('net/HawkClient');
-const HawkClientMock = HawkClient as jest.Mock<HawkClient>;
+// made-up engine and results: no real data
+const config: HawksearchConfig = {
+	clientGuid: '00000000000000000000000000000000',
+	apiUrl: 'https://example.searchapi-na.hawksearch.com',
+	trackPageLoad: false,
+};
 
-const searchMock = jest.fn(
-	(request: Request, cancellationToken?: CancelToken): Promise<Response> => {
-		const response = {
-			Success: true,
-			Results: [
-				{
-					DocId: '123',
-					Document: { a: ['b'] },
-					Score: 1.0,
-				},
-			],
-			Facets: [
-				{
-					FacetId: 123,
-					Name: '123',
-					Field: '123',
-					FieldType: 'search',
-					FacetType: 'checkbox',
-					DisplayType: 'default',
-					MaxCount: 10,
-					MinHitCount: 1,
-					SortBy: 'name',
-					ExpandSelection: false,
-					IsNumeric: false,
-					IsCurrency: false,
-					IsCollapsible: true,
-					IsCollapsedDefault: false,
-					IsVisible: true,
-					IsSearch: false,
-					ScrollHeight: 100,
-					ScrollThreshold: 200,
-					TruncateThreshold: 200,
-					SearchThreshold: 200,
-					AlwaysVisible: true,
-					SortOrder: 1,
-					NofVisible: 10,
-					SwatchData: [],
-					FacetRangeDisplayType: 100,
-					PreloadChildren: true,
-					ShowSliderInputs: false,
-					Ranges: [],
-					Values: [],
-				},
-			],
-			Pagination: {
-				CurrentPage: 0,
-				Items: [],
-				MaxPerPage: 24,
-				NofPages: 1,
-				NofResults: 1,
-			},
-			Sorting: {
-				Items: [],
-			},
-			DidYouMean: ['test'],
-			Keyword: request.Keyword || '',
-			SearchDuration: 100,
-			Selections: {},
-		};
+function searchResponse(body: Record<string, unknown> = {}) {
+	return {
+		Success: true,
+		TrackingId: 'tracking-1',
+		Results: [{ DocId: '123', Document: { name: ['Test lamp'], url: ['/p/123'] }, Score: 1 }],
+		Facets: [],
+		Pagination: { CurrentPage: 1, Items: [], MaxPerPage: 24, NofPages: 1, NofResults: 1 },
+		Sorting: { Items: [] },
+		DidYouMean: [],
+		Keyword: 'lamp',
+		Selections: {},
+		...body,
+	};
+}
 
-		return Promise.resolve<Response>(new Response((response as unknown) as Response));
-	}
-);
+let fetchMock: ReturnType<typeof vi.fn>;
 
-HawkClientMock.mockImplementation(() => {
-	return ({
-		baseUrl: '',
-		search: searchMock,
-		autocomplete: jest.fn(),
-	} as unknown) as HawkClient;
+beforeEach(() => {
+	fetchMock = vi.fn(async (url: string, init: RequestInit) => {
+		const request = JSON.parse(String(init.body || '{}'));
+		return new Response(JSON.stringify(searchResponse({ Keyword: request.Keyword || '' })), { status: 200 });
+	});
+	vi.stubGlobal('fetch', fetchMock);
 });
 
-describe('Store', () => {
-	it('performs a search', async done => {
-		let searchPromise;
+afterEach(() => {
+	vi.unstubAllGlobals();
+	window.history.replaceState(null, '', '/');
+});
 
-		// arrange
-		function StoreComponent() {
-			const [store, actor] = useHawkState();
+function renderState(onReady: (store: SearchStore, actor: SearchActor) => void, initialSearch?: object) {
+	function StoreComponent() {
+		const [store, actor] = useHawkState(initialSearch);
+		useEffect(() => {
+			onReady(store, actor);
+		});
+		return <div data-testid="results">{store.searchResults ? store.searchResults.Results.length : 'none'}</div>;
+	}
+	return render(
+		<ConfigProvider config={config}>
+			<StoreComponent />
+		</ConfigProvider>
+	);
+}
 
-			// act
-			useEffect(() => {
-				actor.setSearch({
-					Keyword: 'this is my keyword',
-				});
+function searchBodies() {
+	return fetchMock.mock.calls
+		.filter(([url]) => String(url).includes('/api/v2/search'))
+		.map(([, init]) => JSON.parse(String(init.body)));
+}
 
-				searchPromise = actor.search();
-			}, []);
+describe('HawkState', () => {
+	it('performs a search with fetch', async () => {
+		let actor: SearchActor | undefined;
+		const view = renderState((_, a) => (actor = a));
+		await act(async () => actor!.setSearch({ Keyword: 'lamp' }));
+		await waitFor(() => expect(view.getByTestId('results').textContent).toBe('1'));
+		const body = searchBodies().pop();
+		expect(body.Keyword).toBe('lamp');
+		expect(body.ClientGuid).toBe(config.clientGuid);
+		expect(fetchMock.mock.calls[0][0]).toBe('https://example.searchapi-na.hawksearch.com/api/v2/search');
+	});
 
-			return <div>{JSON.stringify(store, null, 2)}</div>;
-		}
+	it('a new keyword clears facets and the page (removeSearchParams default)', async () => {
+		let actor: SearchActor | undefined;
+		renderState((_, a) => (actor = a), { Keyword: 'lamp', PageNo: 2, FacetSelections: { brand: ['Acme'] } });
+		await waitFor(() => expect(searchBodies().length).toBeGreaterThan(0));
+		await act(async () => actor!.setSearch({ Keyword: 'drill' }, true, true));
+		await waitFor(() => expect(searchBodies().pop().Keyword).toBe('drill'));
+		const body = searchBodies().pop();
+		expect(body.PageNo).toBeUndefined();
+		expect(body.FacetSelections || {}).toEqual({});
+	});
 
-		function TestedComponent() {
-			return (
-				<ConfigProvider config={{ clientGuid: '123' }}>
-					<StoreComponent />
-				</ConfigProvider>
-			);
-		}
-
-		const renderer = TestRenderer.create(<TestedComponent />);
-
-		// trigger an update so that the `useEffect` is triggered
-		renderer.update(<TestedComponent />);
-
-		await searchPromise;
-
-		// assert
-		expect(searchMock).toHaveBeenCalledWith(
-			expect.objectContaining({ Keyword: 'this is my keyword' }),
-			expect.anything()
-		);
-		expect(renderer.toJSON()).toMatchSnapshot();
-
-		done();
+	it('sets requestError when the search fails', async () => {
+		fetchMock.mockImplementation(async () => new Response('nope', { status: 500 }));
+		let store: SearchStore | undefined;
+		renderState((s) => (store = s), { Keyword: 'lamp' });
+		await waitFor(() => expect(store!.requestError).toBe(true));
+		expect(store!.isLoading).toBe(false);
 	});
 });

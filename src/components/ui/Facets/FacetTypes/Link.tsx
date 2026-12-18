@@ -1,9 +1,9 @@
 import React from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
-import { FacetSelectionState } from 'store/Store';
-import { Value } from 'models/Facets';
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
+import { FacetSelectionState } from '../../../../store/Store';
+import { Value } from '../../../../models/Facets';
 
 function Link() {
 	const { store } = useHawksearch();
@@ -28,7 +28,7 @@ function Link() {
 		<div className="hawk-facet-rail__facet-values">
 			<div className="hawk-facet-rail__facet-values-link">
 				<ul className="hawk-facet-rail__facet-list">
-					{facetValues.map(value => {
+					{facetValues.map((value) => {
 						// facets can be selected or negated, so explicitly check that the facet is not selected
 						const selectionState = store.isFacetSelected(facet, value).state;
 
@@ -37,7 +37,7 @@ function Link() {
 						return (
 							<li key={value.Value} className="hawk-facet-rail__facet-list-item">
 								<button
-									onClick={e => setLinkFacet(value, selectionState)}
+									onClick={(e) => setLinkFacet(value, selectionState)}
 									className={
 										isSelected
 											? 'hawk-facet-rail__facet-btn selected'

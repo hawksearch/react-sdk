@@ -17,7 +17,7 @@ export class Pagination {
 	public constructor(init: Pagination) {
 		Object.assign(this, init);
 
-		this.Items = init.Items.map(i => new PaginationItem(i));
+		this.Items = init.Items.map((i) => new PaginationItem(i));
 	}
 }
 

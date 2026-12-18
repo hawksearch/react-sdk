@@ -1,8 +1,6 @@
-import { ClientSelectionValue, ClientSelections } from 'store/ClientSelections';
-import { Facet, Value } from 'models/Facets';
-import { Request, Response, Result } from 'models/Search';
-
-import Selections from 'components/ui/Facets/Selections';
+import { ClientSelectionValue, ClientSelections } from './ClientSelections';
+import { Facet, Value } from '../models/Facets';
+import { Request, Response } from '../models/Search';
 
 export enum FacetSelectionState {
 	/** The facet value is not selected. */
@@ -41,17 +39,8 @@ export class SearchStore {
 	/** Whether or not a search request is waiting for completion. */
 	public isLoading: boolean;
 
-	public itemsToCompare: Result[];
-	public itemsToCompareIds: string[];
-	public comparedResults: Result[];
-	public isLandingPageExpired: boolean;
-	public IsAutocompleteRecommendationEnabled: boolean;
+	/** The prefix the engine uses for excluded facet values (config `negativeFacetValuePrefix`). */
 	public negativeFacetValuePrefix: string;
-	public productDetails: Partial<Result>;
-	public previewDate?: string;
-	public smartBar?: {
-		[key: string]: string;
-	};
 
 	/** The results of the last search request, if one has been performed. Otherwise, `undefined`. */
 	public searchResults?: Response;
@@ -150,7 +139,7 @@ export class SearchStore {
 		// manually handle the `searchWithin` selection, as this doesn't usually behave like a normal facet selection
 		// but instead a field on the search request
 		if (SearchWithin) {
-			const facet = facets.find(f => f.selectionField === 'searchWithin');
+			const facet = facets.find((f) => f.selectionField === 'searchWithin');
 
 			if (facet) {
 				selections.searchWithin = {
@@ -170,7 +159,7 @@ export class SearchStore {
 			return selections;
 		}
 
-		Object.keys(clientSelections).forEach(fieldName => {
+		Object.keys(clientSelections).forEach((fieldName) => {
 			const selectionValues = clientSelections[fieldName];
 
 			if (!selectionValues) {
@@ -178,7 +167,7 @@ export class SearchStore {
 				return;
 			}
 
-			const facet = facets.find(f => f.selectionField === fieldName);
+			const facet = facets.find((f) => f.selectionField === fieldName);
 
 			if (!facet) {
 				// if there's no matching facet from the server, we can't show this since we'll have no labels
@@ -191,7 +180,7 @@ export class SearchStore {
 				// if the facet this selection is for is a range, there won't be a matching value and thus there won't be a label.
 				// so because of this we'll just use the selection value as the label
 
-				selectionValues.forEach(selectionValue => {
+				selectionValues.forEach((selectionValue) => {
 					items.push({
 						label: selectionValue,
 						value: selectionValue,
@@ -203,7 +192,7 @@ export class SearchStore {
 			} else {
 				// for other types of facets, try to find a matching value
 
-				selectionValues.forEach(selectionValue => {
+				selectionValues.forEach((selectionValue) => {
 					const matchingVal = this.findMatchingValue(selectionValue, facet.Values, negativeFacetValuePrefix);
 
 					if (!matchingVal || !matchingVal.Label) {

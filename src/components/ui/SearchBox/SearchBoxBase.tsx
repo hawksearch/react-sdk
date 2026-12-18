@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { DownshiftState, StateChangeOptions, ControllerStateAndHelpers } from 'downshift';
 
-import SearchSuggestions from 'components/ui/SearchBox/SearchSuggestions';
-import { Suggestion, SuggestionStrategyMatch } from 'models/Autocomplete/Suggestion';
+import SearchSuggestions from './SearchSuggestions';
+import { Suggestion, SuggestionStrategyMatch } from '../../../models/Autocomplete/Suggestion';
 import { getAutocompleteStrategies } from '../Facets/Overrides';
-import { useHawkConfig } from 'components/ConfigProvider';
-import { Product } from 'models/Autocomplete';
-import { useHawksearch } from 'components/StoreProvider';
+import { useHawkConfig } from '../../ConfigProvider';
+import { Product } from '../../../models/Autocomplete';
+import { useHawksearch } from '../../StoreProvider';
 import { useTranslation } from 'react-i18next';
-import { CustomSuggestionListProps } from 'components/ui/AutoComplete/CustomSuggestionList';
+import { CustomSuggestionListProps } from '../AutoComplete/CustomSuggestionList';
 
 import Downshift from 'downshift';
 
@@ -24,9 +24,10 @@ function SearchBoxBase({ initialValue, onSubmit, onViewMatches, SuggestionList }
 	const strategies = getAutocompleteStrategies(config.autocompleteStrategies || []);
 	const { t, i18n } = useTranslation();
 	const {
-		store: { pendingSearch, searchResults, IsAutocompleteRecommendationEnabled },
+		store: { pendingSearch, searchResults },
 	} = useHawksearch();
 	const [initialInput, setInitialInput] = useState('');
+	const showOnFocus = config.showSuggestionsOnFocus === true;
 
 	// Will update the suggested selected keyword in the autocomplete input box
 	useEffect(() => {
@@ -72,7 +73,7 @@ function SearchBoxBase({ initialValue, onSubmit, onViewMatches, SuggestionList }
 			return;
 		}
 
-		const matchedStrategy = strategies.find(strategy => strategy.SuggestionType === item.SuggestionType);
+		const matchedStrategy = strategies.find((strategy) => strategy.SuggestionType === item.SuggestionType);
 		if (!matchedStrategy) {
 			return;
 		}
@@ -84,7 +85,7 @@ function SearchBoxBase({ initialValue, onSubmit, onViewMatches, SuggestionList }
 		if (!item) {
 			return '';
 		}
-		const matchedStrategy = strategies.find(strategy => strategy.SuggestionType === item.SuggestionType);
+		const matchedStrategy = strategies.find((strategy) => strategy.SuggestionType === item.SuggestionType);
 		if (!matchedStrategy) {
 			return '';
 		}
@@ -102,19 +103,18 @@ function SearchBoxBase({ initialValue, onSubmit, onViewMatches, SuggestionList }
 			>
 				{(options: ControllerStateAndHelpers<Suggestion>) => {
 					const { isOpen, inputValue, getInputProps, openMenu, closeMenu } = options;
-					const showSuggestions =
-						isOpen && ((inputValue && inputValue.length > 0) || IsAutocompleteRecommendationEnabled);
+					const showSuggestions = isOpen && ((inputValue && inputValue.length > 0) || showOnFocus);
 
 					return (
 						<div className="hawk__searchBox__searchInput" aria-labelledby="autocomplete-search-box">
 							<div id="autocomplete-search-box" className="hidden-label">
-								Autocomplete search box
+								{t('Autocomplete search box')}
 							</div>
 							<input
 								type="text"
 								style={{ width: '100%' }}
 								{...getInputProps({
-									onKeyDown: event => {
+									onKeyDown: (event) => {
 										if (onSubmit) {
 											onSubmit(event, options);
 											closeMenu();
@@ -126,7 +126,7 @@ function SearchBoxBase({ initialValue, onSubmit, onViewMatches, SuggestionList }
 										if (inputValue && inputValue.length > 0) {
 											openMenu();
 										} else {
-											if (IsAutocompleteRecommendationEnabled === true) {
+											if (showOnFocus) {
 												openMenu();
 											} else {
 												closeMenu();
@@ -134,7 +134,7 @@ function SearchBoxBase({ initialValue, onSubmit, onViewMatches, SuggestionList }
 										}
 									},
 
-									onChange: event => {
+									onChange: (event) => {
 										setInitialInput(event.target.value);
 										// if(event.target.value.length > 0){
 										// 	openMenu();

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
 import OpenRangeDatetime from './OpenRangeDatetime';
 import OpenRangeNumber from './OpenRangeNumber';
 

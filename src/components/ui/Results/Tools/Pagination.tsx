@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
+import { useHawksearch } from '../../../StoreProvider';
 import Pager from './Pager';
 import ItemsPerPage from './ItemsPerPage';
 

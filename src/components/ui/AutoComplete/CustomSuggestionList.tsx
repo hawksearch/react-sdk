@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { DownshiftProps, ControllerStateAndHelpers } from 'downshift';
 import { ResponseProps } from '../../../models/Autocomplete/Response';
 import { Suggestion } from '../../../models/Autocomplete/Suggestion';
-import axios, { CancelToken } from 'axios';
 import { AutocompleteResponse } from '../../../models/Autocomplete/AutocompleteResponse';
 import TrackingEvent from '../../TrackingEvent';
-import { useHawksearch } from 'components/StoreProvider';
-import { useHawkConfig } from 'components/ConfigProvider';
-import { history } from '../../../util/History';
-import HawkClient from 'net/HawkClient';
+import { useHawksearch } from '../../StoreProvider';
+import { useHawkConfig } from '../../ConfigProvider';
+import HawkClient, { isAbortError } from '../../../net/HawkClient';
+import { isSearchPagePath } from '../../../util/Config';
+import { getSearchQueryString } from '../../../util/QueryString';
+import { useTranslation } from 'react-i18next';
 
 export interface CustomSuggestionListProps {
 	downshift: any;
@@ -44,6 +45,7 @@ function strip_html_tags(str: string) {
 }
 
 function ProductsComponent({
+	t,
 	products,
 	ProductHeading,
 	getItemProps,
@@ -65,20 +67,19 @@ function ProductsComponent({
 								index: `Product_${index}`,
 								key: `Product_${index}`,
 								onClick: () => {
-									if(item.IsRecommended){
+									if (item.IsRecommended) {
 										TrackingEvent.track('autocompleteitemclick', {
 											itemId: item.Results.DocId,
-											url: item.Url
-										})
+											url: item.Url,
+										});
 									}
-								
+
 									TrackingEvent.track('autocompleteclick', {
 										keyword: downshift.inputValue,
 										suggestType: SuggestType.TopProductMatches,
 										name: item.ProductName,
 										url: item.Url,
 									});
-									console.log(item);
 									redirectItemDetails(item.Results.DocId, item.Url);
 								},
 							})}
@@ -93,7 +94,7 @@ function ProductsComponent({
 					))}
 					{isAtleastOneExist && (products[0].IsRecommended === false || !products[0].IsRecommended) ? (
 						<div className="view-matches" onClick={() => onViewMatches(downshift)}>
-							View all matches
+							{t('View all matches')}
 						</div>
 					) : null}
 				</ul>
@@ -126,19 +127,20 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 	const { getItemProps, getMenuProps, highlightedIndex, getInputProps } = downshift;
 	const isAtleastOneExist = getAtLeastOneExist(popular, categories, products, content);
 	const isSuggestionChangeEnabled = config.isSuggestionChangeEnabled;
+	const { t } = useTranslation();
 
 	useEffect(() => {
-		const cts = axios.CancelToken.source();
+		const controller = new AbortController();
 		if (hoverKeyword) {
-			doAutocomplete(hoverKeyword, cts.token);
+			doAutocomplete(hoverKeyword, controller.signal);
 		}
 
 		return () => {
-			cts.cancel();
+			controller.abort();
 		};
 	}, [hoverKeyword]);
 
-	async function doAutocomplete(input: string, cancellationToken?: CancelToken) {
+	async function doAutocomplete(input: string, signal?: AbortSignal) {
 		setSearchedKeyword(input);
 		const client = new HawkClient(config);
 		let response: any;
@@ -150,13 +152,11 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 					IndexName: config.indexName,
 					DisplayFullResponse: true,
 					FacetSelections: store.pendingSearch.FacetSelections,
-					IsInPreview: config.isInPreview,
-					PreviewDate: store.previewDate || undefined,
 				},
-				cancellationToken
+				signal
 			);
 		} catch (error) {
-			if (axios.isCancel(error)) {
+			if (isAbortError(error)) {
 				// if the request was cancelled, it's because this component was updated
 				return;
 			}
@@ -174,9 +174,8 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 	}
 
 	function redirectItemDetails(id: string, url: string | null) {
-
-		if(url){
-			window.location.assign(url)
+		if (url) {
+			window.location.assign(url);
 		}
 
 		// const getProducts = products.find(productItem => productItem.Results.DocId === id);
@@ -201,11 +200,11 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 		item: { Value: string; Url: string; RawValue: string } | {}
 	) {
 		const getDYMproductSearch = dymProductSearch
-			? dymProductSearch.find(dymProductItem => dymProductItem.Value === item)
+			? dymProductSearch.find((dymProductItem) => dymProductItem.Value === item)
 			: undefined;
 		getDYMproductSearch === undefined
 			? searchProduct(searchKeyword, typeId, getDYMproductSearch)
-			: window.location.assign(getDYMproductSearch.Url); 
+			: window.location.assign(getDYMproductSearch.Url);
 		downshift.toggleMenu();
 	}
 
@@ -223,28 +222,32 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 			url: item!.Url,
 		});
 
-		item!.FieldQSName
-			? actor.setSearch({
-					PageId: undefined,
-					CustomUrl: undefined,
+		const request = item!.FieldQSName
+			? {
 					FacetSelections: {
 						[item!.FieldQSName]: [decodeURI(item!.FieldQSValue)],
 					},
 					Keyword: item!.RawValue,
-			  })
-			: actor.setSearch({
-					PageId: undefined,
-					CustomUrl: undefined,
-					Keyword: item!.RawValue,
-			  });
+				}
+			: { Keyword: item!.RawValue };
 		downshift.toggleMenu();
+
+		if (!isSearchPagePath(location.pathname, config.siteDirectory || '')) {
+			// a search box on another page (GlobalSearchBox): go to the search page
+			window.location.assign(
+				(config.searchPageUrl || '/search') + getSearchQueryString({ ...request, IndexName: config.indexName })
+			);
+			return;
+		}
+		actor.setSearch(request, true, /*fromInput*/ true);
 	}
 
 	return (
 		<ul className="dropdown-menu autosuggest-menu__list" {...getMenuProps()}>
-			{isLoading && <li className="autosuggest-menu__item loading-label">Loading...</li>}
+			{isLoading && <li className="autosuggest-menu__item loading-label">{t('Loading...')}</li>}
 			{hoverProducts && hoverProducts.length ? (
 				<ProductsComponent
+					t={t}
 					products={hoverProducts}
 					ProductHeading={ProductHeading}
 					getItemProps={getItemProps}
@@ -256,6 +259,7 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 				/>
 			) : (
 				<ProductsComponent
+					t={t}
 					products={products}
 					ProductHeading={ProductHeading}
 					getItemProps={getItemProps}
@@ -278,16 +282,16 @@ function CustomSuggestionList({ downshift, searchResults, onViewMatches, isLoadi
 										? 'autosuggest-menu__item autosuggest-menu__item--highlighted'
 										: 'autosuggest-menu__item'
 								}
-								onClick={() => {searchProduct(searchedKeyword, SuggestType.TopCategories, item);
-									if(item.IsRecommended === true){
+								onClick={() => {
+									searchProduct(searchedKeyword, SuggestType.TopCategories, item);
+									if (item.IsRecommended === true) {
 										TrackingEvent.track('autocompletecategoryclick', {
 											field: item.FieldQSValue,
 											value: item.Value,
-											url: item.Url
-										})
+											url: item.Url,
+										});
 									}
-								}
-								}
+								}}
 								{...getInputProps({
 									onMouseOver: () => {
 										if (isSuggestionChangeEnabled) {

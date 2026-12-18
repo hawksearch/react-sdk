@@ -1,29 +1,31 @@
 import React from 'react';
 import PlaceholderItem from './PlaceholderItem';
-import Spinner from 'components/ui/Spinner';
+import Spinner from '../Spinner';
 import { default as DefaultResultItem, ResultItemProps } from './ResultItem';
-import { useHawksearch } from 'components/StoreProvider';
+import { useHawksearch } from '../../StoreProvider';
+import { useTranslation } from 'react-i18next';
 
 export interface ResultsListingProps {
-	ResultItem: React.ComponentType<ResultItemProps>;
+	ResultItem?: React.ComponentType<ResultItemProps>;
 }
 
 function ResultListing({ ResultItem = DefaultResultItem }: ResultsListingProps) {
 	const {
 		store: { isLoading, searchResults },
 	} = useHawksearch();
+	const { t } = useTranslation();
 
 	const results = searchResults ? searchResults.Results : [];
 
 	return (
-		<ul className="hawk-results__listing" aria-label="search result">
+		<ul className="hawk-results__listing" aria-label={t('Search results')}>
 			<Spinner isVisible={isLoading} />
 
 			{results.length
 				? // if we have results, display them
-				  results.map(result => <ResultItem key={result.DocId} item={result} />)
+					results.map((result) => <ResultItem key={result.DocId} item={result} />)
 				: // otherwise display placeholder items as we're loading
-				  [...Array(12)].map((_, i) => <PlaceholderItem key={i} />)}
+					[...Array(12)].map((_, i) => <PlaceholderItem key={i} />)}
 		</ul>
 	);
 }

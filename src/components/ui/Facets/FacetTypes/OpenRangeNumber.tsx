@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
-import { addToRangeFacets } from 'util/QueryString';
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
+import { addToRangeFacets } from '../../../../util/QueryString';
 
 function OpenRangeNumber() {
+	const { t } = useTranslation();
 	const { actor: hawkActor } = useHawksearch();
 
 	const {
@@ -63,14 +65,14 @@ function OpenRangeNumber() {
 						data-type="currency"
 						value={minValue}
 						onChange={onRangeStartChange}
-						aria-label="min range"
+						aria-label={t('min range')}
 					/>
 					<input
 						type="text"
 						className="hawk-text-input value-end"
 						onChange={onRangeEndChange}
 						value={maxValue}
-						aria-label="max range"
+						aria-label={t('max range')}
 					/>
 				</div>
 			</div>

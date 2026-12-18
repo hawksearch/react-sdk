@@ -1,11 +1,9 @@
-import React, { useContext, useState, useRef, MouseEvent, useEffect } from 'react';
-import { useCookies } from 'react-cookie';
-import { Facet as FacetModel, Value } from 'models/Facets';
-import { useHawksearch } from 'components/StoreProvider';
-import PlusSVG from 'components/svg/PlusSVG';
-import MinusSVG from 'components/svg/MinusSVG';
-import QuestionmarkSVG from 'components/svg/QuestionmarkSVG';
-import { useHawkConfig } from 'components/ConfigProvider';
+import React, { useContext, useState, useRef, MouseEvent } from 'react';
+import { Facet as FacetModel, Value } from '../../../models/Facets';
+import { useHawksearch } from '../../StoreProvider';
+import PlusSVG from '../../svg/PlusSVG';
+import MinusSVG from '../../svg/MinusSVG';
+import QuestionmarkSVG from '../../svg/QuestionmarkSVG';
 
 const FacetContext = React.createContext({} as FacetContextValue);
 
@@ -76,30 +74,20 @@ export interface FacetRenderer {
 	 * Conditionally renders the default truncation UI (the "Show More"/"Show Less" buttons). Nothing will render
 	 * if the facet is configured to not be truncated.
 	 */
-	renderTruncation();
-}
-
-function getInitialCollapsibleState(facet: FacetModel, cookies: { [key: string]: string }) {
-	const cookieValue = cookies[facet.Field];
-	// if (cookieValue !== undefined) {
-	// 	return cookieValue === 'true'; // Convert string to boolean
-	// }
-	return facet.IsCollapsedDefault;
+	renderTruncation(): React.ReactNode;
 }
 
 function Facet({ facet, children }: FacetProps) {
-	const { actor: searchActor, store } = useHawksearch();
+	const { actor: searchActor } = useHawksearch();
 	const wrapperRef = useRef<HTMLInputElement>(null);
 	const [filter, setFilter] = useState('');
 	const [isTruncated, setTruncated] = useState(facet.shouldTruncate);
-	const [cookies, setCookie] = useCookies([facet.Field]);
-	const [isCollapsed, setCollapsed] = useState(getInitialCollapsibleState(facet, cookies));
-	const { t, i18n } = useTranslation();
-	const { config } = useHawkConfig();
+	const [isCollapsed, setCollapsed] = useState(Boolean(facet.IsCollapsedDefault));
+	const { t } = useTranslation();
 
 	function selectFacet(facetValue: Value | string): void {
 		setFilter('');
-		searchActor.toggleFacetValue(facet, facetValue, undefined, undefined, store.negativeFacetValuePrefix);
+		searchActor.toggleFacetValue(facet, facetValue);
 	}
 
 	function setFacets(values: Value[] | string[]): void {
@@ -109,15 +97,7 @@ function Facet({ facet, children }: FacetProps) {
 
 	function negateFacet(facetValue: Value | string): void {
 		setFilter('');
-		searchActor.toggleFacetValue(
-			facet,
-			facetValue,
-			/* negate */ true,
-			{
-				ClientGuid: config.clientGuid,
-			},
-			store.negativeFacetValuePrefix
-		);
+		searchActor.toggleFacetValue(facet, facetValue, /* negate */ true);
 	}
 
 	function renderTruncation() {
@@ -126,8 +106,12 @@ function Facet({ facet, children }: FacetProps) {
 		return (
 			<>
 				{facet.shouldTruncate && !filter && (
-					<button onClick={() => actor.setTruncated(!isTruncated)} className="hawk-facet-rail__show-more-btn">
-						{isTruncated ? `(+) Show ${remainingFacets} More` : '(-) Show Less'}
+					<button
+						type="button"
+						onClick={() => actor.setTruncated(!isTruncated)}
+						className="hawk-facet-rail__show-more-btn"
+					>
+						{isTruncated ? t('(+) Show {{count}} More', { count: remainingFacets }) : t('(-) Show Less')}
 					</button>
 				)}
 			</>
@@ -139,7 +123,7 @@ function Facet({ facet, children }: FacetProps) {
 
 	// first, perform any filtering if enabled and a filter has been typed in
 	if (facet.shouldSearch && filter) {
-		facetValues = facet.Values.filter(val => {
+		facetValues = facet.Values.filter((val) => {
 			if (!val.Label) {
 				// if a facet value doesn't have a label, we can't really filter down to it
 				// so exclude it
@@ -187,7 +171,6 @@ function Facet({ facet, children }: FacetProps) {
 		if (wrapperRef.current && wrapperRef.current.contains(event.target as Node)) {
 			return;
 		}
-		setCookie(facet.Field, !isCollapsed);
 		setCollapsed(!isCollapsed);
 	}
 
@@ -195,10 +178,10 @@ function Facet({ facet, children }: FacetProps) {
 		<FacetContext.Provider value={{ facet, state, actor, renderer }}>
 			<li className="hawk-facet-rail__facet">
 				<button
+					type="button"
 					className="hawk-facet-rail__facet-heading"
-					aria-label={facet.Name}
 					tabIndex={0}
-					onClick={event => facet.IsCollapsible && toggleCollapsible(event)}
+					onClick={(event) => facet.IsCollapsible && toggleCollapsible(event)}
 					aria-expanded={!isCollapsed}
 				>
 					<h4>{facet.Name}</h4>
@@ -214,11 +197,11 @@ function Facet({ facet, children }: FacetProps) {
 					{facet.IsCollapsible &&
 						(isCollapsed ? (
 							<>
-								<PlusSVG /> <span className="visually-hidden">Expand facet category</span>{' '}
+								<PlusSVG /> <span className="visually-hidden">{t('Expand facet category')}</span>{' '}
 							</>
 						) : (
 							<>
-								<MinusSVG /> <span className="visually-hidden">Collapse facet category</span>
+								<MinusSVG /> <span className="visually-hidden">{t('Collapse facet category')}</span>
 							</>
 						))}
 				</button>
@@ -229,7 +212,7 @@ function Facet({ facet, children }: FacetProps) {
 							<div className="hawk-facet-rail__facet__quick-lookup">
 								<input
 									value={filter}
-									onChange={e => setFilter(e.currentTarget.value)}
+									onChange={(e) => setFilter(e.currentTarget.value)}
 									type="text"
 									placeholder={t('Quick Lookup')}
 								/>

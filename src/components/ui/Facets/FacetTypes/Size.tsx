@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
-import { FacetSelectionState } from 'store/Store';
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
+import { FacetSelectionState } from '../../../../store/Store';
 import SizeItem from './SizeItem';
 
 function Size() {
@@ -21,7 +21,7 @@ function Size() {
 			<div className="hawk-facet-rail__facet-values-size">
 				<ul className="hawk-facet-rail__facet-list col-sm-8">
 					{facet.Values &&
-						facetValues.map(value => {
+						facetValues.map((value) => {
 							const selectionState = store.isFacetSelected(facet, value).state;
 							const isNegated = selectionState === FacetSelectionState.Negated;
 							return (
