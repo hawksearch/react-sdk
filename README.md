@@ -1,58 +1,97 @@
 # HawkSearch React SDK
 
-The HawkSearch React SDK for websites: React components for a search page, a search box, facets, results and landing
-pages on HawkSearch.
+React components for a HawkSearch search page on your website: search box with suggestions, facets, results, tabs,
+landing pages, spelling suggestions and tracking.
 
-- **Docs and working examples:** https://hawksearch-react-sdk.vercel.app (to move to developerdocs.hawksearch.com).
-- **Started from** [hawksearch/react-hawksearch](https://github.com/hawksearch/react-hawksearch) at its `latest` tag
-  (`039af09`, May 2023), history included. That repository stays with the Workbench's search Preview; websites
-  installed from it keep working. New fixes and releases for websites happen here.
-- **Package name:** `@hawksearch/react` (the old one is `react-hawksearch`).
+- **Docs and working examples:** https://hawksearch-react-sdk.vercel.app
+- **Package:** `@hawksearch/react` · React 18 or 19 · TypeScript types included · Apache-2.0
+- **Coming from `react-hawksearch`?** See [MIGRATING.md](MIGRATING.md). Changes are listed in
+  [CHANGELOG.md](CHANGELOG.md).
 
-The notes below are from the original repository and will be updated as the SDK is.
+## Install
 
+```sh
+npm install github:hawksearch/react-sdk#v2.0.0
+```
 
-This repository contains the source code for the Hawksearch React component library. This can be utilized for building rich Hawksearch experiences using modern UI components.
+The package is installed from this repository (tag `v2.0.0`), under the name `@hawksearch/react`.
 
-## Builds & Bundles
+## A search page
 
-The Hawksearch React SDK is built into two bundles:
+```jsx
+import { Hawksearch, QueryStringListener, SearchBox, FacetRail, Results } from '@hawksearch/react';
+import '@hawksearch/react/style.css';
 
--   Minified JS
--   ES6 Module
+const config = {
+	clientGuid: '<your engine Client GUID>',
+	apiUrl: 'https://<engine>.searchapi-na.hawksearch.com',
+	trackEventUrl: 'https://<engine>.tracking-na.hawksearch.com/api/trackevent',
+	searchPageUrl: '/search', // the default
+};
 
-### Minified JS
+export default function SearchPage() {
+	return (
+		<Hawksearch config={config}>
+			<QueryStringListener />
+			<div className="hawk">
+				<div className="hawk__header">
+					<SearchBox />
+				</div>
+				<div className="hawk__body">
+					<FacetRail />
+					<Results />
+				</div>
+			</div>
+		</Hawksearch>
+	);
+}
+```
 
-The minified JS is targetted a consumers that need to get up and running quickly by simply including the JS in their page. This bundle also comes with a pre-styled CSS file that contains basic stylings for the search UI components.
+- Addresses under the search page are landing pages: `/search/lighting/` shows the Workbench landing page
+  `/lighting/` (heading, page title and meta description included).
+- The search page sends HawkSearch's page-load event, every search sends the search event, and the result cards send
+  the click event. Leave out `trackEventUrl` to send nothing.
+- A search box on every other page: `<Hawksearch config={config}><GlobalSearchBox /></Hawksearch>`. Enter or a
+  suggestion opens the search page.
 
-Customization can be accomplished via additional CSS styling. For richer customization, use the ES6 Module.
+The Client GUID is the engine's public search key and fine in browser code. Never put an indexing or dashboard API key
+in front-end code.
 
-### ES6 Module
+## Your own result card
 
-The ES6 module build is for consumers with an existing webpack build process. The output of this build is a single ES6 module JS file that can be consumed by Webpack or other modern bundlers.
+```jsx
+import { ResultImage, useResultClick, decodeEntities } from '@hawksearch/react';
 
-Various React components are exported by this bundle that can be utilized by consumers. A CSS file is also provided that can additionally be included via a bundler.
+function ProductCard({ item }) {
+	const url = item.getDocumentValue('url');
+	const onClick = useResultClick(item, url); // sends the click event
+	return (
+		<li className="hawk-results__item" onClick={onClick}>
+			<a className="hawk-results__item-link" href={url}>
+				<ResultImage item={item} />
+				<div className="hawk-results__item-name">{decodeEntities(item.getDocumentValue('name'))}</div>
+			</a>
+		</li>
+	);
+}
 
-## Development
+<Results ResultItem={ProductCard} />;
+```
 
-To build the bundles, the following commands can be used:
+Or keep the SDK's card and point it at your fields:
+`resultFields: { title: 'name', url: 'url', image: 'imageurl', description: 'brand' }`.
 
--   `npm run bundle:min:prod` or `npm run bundle:min:dev` for the minified JS.
--   `npm run bundle:esm:prod` or `npm run bundle:esm:dev` for the ES6 module.
--   `npm run bundle:all:prod` or `npm run bundle:all:dev` for both.
+## Developing the SDK
 
-To run a full build (which includes checks, tests, etc):
+```sh
+npm install
+npm run check:types   # TypeScript
+npm test              # Vitest
+npm run build         # dist/index.js, dist/style.css, dist/types
+```
 
--   `npm run build:prod` or `npm run build:dev`.
+`dist/` is committed: it is what `npm install github:hawksearch/react-sdk#<tag>` installs. Build before you commit
+and tag a release.
 
-The outputs of these builds will be located in `/dist`
-
-### Checks
-
-Type checking, linting, style checking, tests:
-
--   `npm run check:lint`
--   `npm run check:types`
--   `npm run check:style`
--   `npm run check:all`
--   `npm run test`
+This repository started from [hawksearch/react-hawksearch](https://github.com/hawksearch/react-hawksearch) at its
+`latest` tag (`039af09`, May 2023), history included. That repository stays with the Workbench's search Preview.
