@@ -1,155 +1,125 @@
-import { FacetComponent } from 'types/FacetComponent';
-import { SuggestionStrategyMatch } from 'models/Autocomplete/Suggestion';
+import { FacetComponent } from './FacetComponent';
+import { SuggestionStrategyMatch } from '../models/Autocomplete/Suggestion';
+
+/** The event names `trackConfig` accepts. */
+export type TrackEventName =
+	| 'Click'
+	| 'Search'
+	| 'PageLoad'
+	| 'Sale'
+	| 'Add2Cart'
+	| 'Add2CartMultiple'
+	| 'Rate'
+	| 'RecommendationClick'
+	| 'BannerClick'
+	| 'BannerImpression'
+	| 'AutocompleteClick'
+	| 'AutoCompleteItemClick'
+	| 'AutoCompleteCategoryClick';
+
+/** Index fields the default result card shows. Each entry is a field name, or a list tried in order. */
+export interface ResultFields {
+	/** Default: `['title', 'name', 'itemname']`. */
+	title?: string | string[];
+	/** The item's page. Default: `['url', 'link']`. */
+	url?: string | string[];
+	/** Default: `['image', 'imageurl', 'thumbnail']`. */
+	image?: string | string[];
+	/** A line under the title. Default: none. */
+	description?: string | string[];
+}
 
 export interface HawksearchConfig {
-	/**
-	 * Optional URL of the Hawksearch API that will be used for all search and autocomplete requests. This can also
-	 * be the URL of a proxy server that can act as a trusted middleware between the React frontend components and the
-	 * search API.
-	 *
-	 * If not specified, this will default to `https://searchapi-dev.hawksearch.net`.
-	 */
-	apiUrl?: string;
-
-	/**
-	 * Optional URL of the Hawksearch Dashboard, that is used eg. as baseUrl for assets.
-	 *
-	 * If not specified, this will default to `http://test.hawksearch.net/`.
-	 */
-	dashboardUrl?: string;
-	/**
-	 * Relative URL of the endpoint call for getting results. It will use `/api/search` if not provided.
-	 */
-
-	searchUrl?: string;
-
-	/**
-	 * Relative URL of the endpoint call to track events.
-	 */
-
-	trackEventUrl?: string;
-
-	/**
-	 * Relative URL of the endpoint call for autocomplete. It will use `/api/autocomplete` if not provided.
-	 */
-	autocompleteUrl?: string;
-
-	/**
-	 * Id of the DOM element that the search application (facets, search results) should be rendered into.
-	 * This value is required when rendering the search application, and is optional if only rendering the
-	 * search textbox.
-	 *
-	 * This value is only required when using the minified version of the library.
-	 */
-	searchElement?: HTMLElement | string;
-
-	/**
-	 * Id of the DOM element that the search textbox should be rendered into. If not specified, the search textbox
-	 * will be rendered into the element specified by @see searchElement.
-	 *
-	 * This value is only used when using the minified version of the library.
-	 */
-	searchBoxElement?: HTMLElement | string;
-
-	/**
-	 * The public url that assets (auxilary JS files, CSS, etc) required for the library will be loaded from. This is
-	 * only required when using the minified version of the library. By default this path is `"/assets/"`, so vendor JS
-	 * will load from `//my.website.com/assets/auxilary-js-file.js`.
-	 */
-	assetPath?: string;
-
-	/**
-	 * API Client Guid. Usually comes from the "Tracking Key" in the "Account Info" section of the hawk dashboard.
-	 */
+	/** The engine's Client GUID (Workbench › Account Info › Tracking Key). Public: fine in browser code. */
 	clientGuid: string;
 
 	/**
-	 * The url of the search page for this website. Users will be redirected to this page when performing a
-	 * keyword search using the standalone search box.
-	 *
-	 * If not specified, will default to `/search`.
+	 * The Search API address, e.g. `https://<engine>.searchapi-na.hawksearch.com`, or your own proxy in front of it.
+	 * Required.
+	 */
+	apiUrl: string;
+
+	/** Path of the search call on `apiUrl`. Default: `/api/v2/search`. */
+	searchUrl?: string;
+
+	/** Path of the suggestions call on `apiUrl`. Default: `/api/autocomplete`. */
+	autocompleteUrl?: string;
+
+	/** Put in front of facet swatch and range image addresses. Default: `https://dashboard-na.hawksearch.com`. */
+	dashboardUrl?: string;
+
+	/** Searches and suggestions use this index. */
+	indexName?: string;
+
+	/** When true, no search runs until there's an index name (here or `?indexName=` in the address). */
+	indexNameRequired?: boolean;
+
+	/** Language for multi-language engines. `?language=` in the address wins. */
+	language?: string;
+
+	/**
+	 * The search page's address. `GlobalSearchBox` sends visitors to `<searchPageUrl>?keyword=…`. Default: `/search`.
 	 */
 	searchPageUrl?: string;
 
 	/**
-	 * The amount of milliseconds that autocomplete suggestions should be debounced. This is the delay inbetween
-	 * letter presses and autocomplete triggering. If not specified, will default to 200.
+	 * The search page's path. Addresses under it are landing pages: with `/search`, `/search/lighting/` shows the
+	 * landing page whose custom URL is `/lighting/`. On any other page, `Hawksearch` runs no search unless it's
+	 * given `initialSearch`. Default: the path of `searchPageUrl`.
 	 */
-	autocompleteDebounce?: number;
-
-	/**
-	 * The definition of custom autocomplete strategies that overrides default ones
-	 */
-	autocompleteStrategies?: SuggestionStrategyMatch[];
-
-	/**
-	 * The definition of custom components that overrides default ones in facets rail panel
-	 */
-	facetOverrides?: FacetComponent[];
-	/**
-	 * Additional flag that if set will request extended results data
-	 */
-	isInPreview?: boolean;
-	/**
-	 * IndexName if set will enable a query to a specific index in the search API
-	 */
-	indexName?: string;
-	/**
-	 * It will compare the properties of two or more items
-	 */
-	compareItemsURL?: string;
-	/* * IndexName if set will enable a query to a specific index in the search API
-	 */
-	indexNameRequired?: boolean | false;
-
-	/* *It will generate new token for expired token
-	 */
-	refreshTokenURL?: string;
-
-	/**
-	 * URL to update pin item. If not provided default will be /api/pinning/set-pinning/
-	 */
-	pinItemURL?: string;
-
-	/**
-	 * URL to update the sorting of pinned items. If not provided default will be /api/pinning/update-pin-order/
-	 */
-	updatePinOrderURL?: string;
-
-	/**
-	 * Rebuild the index. If not provided default will be /api/internal-preview/rebuild-percolator
-	 */
-	rebuildIndexURL?: string;
-
-	/**
-	 * Get product details. If not provided default will be api/internal-preview/item-detail
-	 */
-	productDetailsURL?: string;
-
-	/**
-	 * Enable/Disable the trackevent
-	 */
-	enableTrackEvent?: boolean;
-
-	resultItem?: object;
-
-	suggestionItem?: object;
-
-	language?: string;
-
-	tabConfig?: { alwaysOn?: boolean };
-
-	dataLayer?: string;
-
-	trackConfig?: string[];
-
-	disablePreviewBuckets?: boolean | false;
-
-	removeSearchParams?: boolean | false;
-
 	siteDirectory?: string;
 
+	/**
+	 * A keyword typed in the search box starts a fresh search (facets, tab, sort and page are cleared).
+	 * Set to false to keep them. Default: true.
+	 */
+	removeSearchParams?: boolean;
+
+	/** Milliseconds between the last key press and the suggestions call. Default: 200. */
+	autocompleteDebounce?: number;
+
+	/** Show suggestions (popular searches, trending items) when the empty search box gets focus. Default: false. */
+	showSuggestionsOnFocus?: boolean;
+
+	/** In the suggestion list, hovering over a popular search or category loads its product matches. */
 	isSuggestionChangeEnabled?: boolean;
 
-	landingPageExpiry?: string;
+	/** Replace what happens when a suggestion of one kind is picked. */
+	autocompleteStrategies?: SuggestionStrategyMatch[];
+
+	/** Replace the component for a facet type. */
+	facetOverrides?: FacetComponent[];
+
+	/** The prefix the engine uses for excluded facet values. Default: `-`. */
+	negativeFacetValuePrefix?: string;
+
+	/** `{ alwaysOn: true }` selects the first tab when none is selected. */
+	tabConfig?: { alwaysOn?: boolean };
+
+	/** A name shared by several `Hawksearch` widgets on one page (same `indexName`) so they show the same search. */
+	dataLayer?: string;
+
+	/** Follow keyword redirects set up in the Workbench. Default: true. */
+	followRedirects?: boolean;
+
+	/** Fields of the default result card. */
+	resultFields?: ResultFields;
+
+	/** Put in front of relative item and image addresses, e.g. `https://shop.example.com`. */
+	websiteUrl?: string;
+
+	/** On landing pages, set the page title and meta description from the Workbench. Default: true. */
+	updatePageMeta?: boolean;
+
+	/** The full Tracking API address: `https://<engine>.tracking-na.hawksearch.com/api/trackevent`. */
+	trackEventUrl?: string;
+
+	/** Send tracking events. Default: true when `trackEventUrl` is set. */
+	enableTrackEvent?: boolean;
+
+	/** Send the page-load event when a search page loads. Default: true. */
+	trackPageLoad?: boolean;
+
+	/** Only send these events. Default: all. */
+	trackConfig?: TrackEventName[];
 }

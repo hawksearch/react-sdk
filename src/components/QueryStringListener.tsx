@@ -1,60 +1,32 @@
 import { useEffect } from 'react';
 
 import { useHawksearch } from './StoreProvider';
-import { history } from 'util/History';
-import { parseSearchQueryString, getSearchQueryString } from 'util/QueryString';
-import AuthToken from './AuthToken';
+import { onHistoryNavigation, pushQueryString } from '../util/History';
+import { parseSearchQueryString, getSearchQueryString } from '../util/QueryString';
 
-let doSearch = true;
-
+/**
+ * Keeps the search in the address (keyword, facets, sort, page) and runs it again when the visitor goes Back or
+ * Forward. Use it once, on the search page.
+ */
 function QueryStringListener() {
 	const { store, actor } = useHawksearch();
 
 	useEffect(() => {
-		// listen to history so that when we navigate backward/forward, trigger a new search based off
-		// the new query string
-		const unlisten = history.listen(location => {
-			if (!doSearch) {
-				// if the previous history change specified that we shouldn't do a search, clear the flag and bail
-				doSearch = true;
-				return;
-			}
-
-			const searchRequest = parseSearchQueryString(location.search);
-
+		return onHistoryNavigation(() => {
 			actor.setSearch(
-				searchRequest,
-				// explicitly flag this next search as not needing to push additional history, since this search
-				// _is_ the result of history.
+				parseSearchQueryString(location.search),
+				// this search comes from history: don't push another entry
 				/*doHistory*/ false
 			);
 		});
-
-		return () => {
-			unlisten();
-		};
 	});
 
 	useEffect(() => {
-		// listen to changes in the pending search so that history records can be pushed to the browser's
-		// query string
-
+		// record the new search in the address
 		if (store.doHistory) {
-			// if we're pushing history, we don't want to to trigger a search as a result of this history
-			// change
-			doSearch = false;
-
-			history.push({
-				search: getSearchQueryString(store.pendingSearch, store),
-			});
+			pushQueryString(getSearchQueryString(store.pendingSearch));
 		}
 	}, [store.pendingSearch]);
-
-	// Extract access token and refresh token from query string on load
-	useEffect(() => {
-		const params = new URLSearchParams(location.search);
-		AuthToken.setTokens(params.get('token') || '', (params.get('refreshToken') || '').replace(' ', '+') || '');
-	}, []);
 
 	return null;
 }

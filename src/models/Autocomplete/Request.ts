@@ -1,4 +1,4 @@
-import { ClientData } from 'models/Search';
+import { ClientData } from '../Search';
 
 export class Request {
 	/**

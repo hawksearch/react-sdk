@@ -10,6 +10,13 @@ export class Category extends Suggestion {
 	 */
 	public Url: string;
 
+	/** The facet value and facet parameter this category selects. */
+	public FieldQSValue: string;
+	public FieldQSName: string;
+
+	/** Whether HawkSearch recommended this category (suggestions on focus). */
+	public IsRecommended: boolean | null;
+
 	public constructor(init: Category) {
 		super(SuggestionType.Category);
 		Object.assign(this, init);
@@ -18,7 +25,9 @@ export class Category extends Suggestion {
 
 export class CategoryStrategy implements SuggestionStrategy {
 	public handleItemChange(item: Category, downshift: ControllerStateAndHelpers<Category>): void {
-		location.assign(item.Url);
+		if (item.Url) {
+			location.assign(item.Url);
+		}
 	}
 
 	public toString(item: Category): string {

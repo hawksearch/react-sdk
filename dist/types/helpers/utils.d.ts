@@ -1,0 +1,12 @@
+export declare const getVisitorExpiry: () => string;
+export declare const getVisitExpiry: () => string;
+export declare const createGuid: () => string;
+export declare const createWidgetId: () => string;
+export declare const getCookie: (name: any) => string | null;
+export declare const setCookie: (name: any, value: any, expiry: any) => void;
+export declare const getParsedObject: (facetC: string | null, siteDirectory?: string) => {};
+export declare const setRecentSearch: (siteDirectory: string | undefined, val: string) => void;
+export declare const deleteCookie: (name: any) => void;
+export declare const toBinary: (str: string) => string;
+export declare const fromBinary: (binary: any) => string;
+export declare const isBase64: (str: any) => boolean;

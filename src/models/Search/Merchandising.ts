@@ -8,7 +8,7 @@ export class FeaturedItems {
 	public constructor(init: FeaturedItems) {
 		Object.assign(this, init);
 		if (init && init.Items) {
-			this.Items = init.Items ? init.Items.map(i => new FeaturedItem(i)) : [];
+			this.Items = init.Items ? init.Items.map((i) => new FeaturedItem(i)) : [];
 		}
 	}
 }
@@ -19,7 +19,7 @@ export class Merchandising {
 	public constructor(init: Merchandising) {
 		Object.assign(this, init);
 		if (init && init.Items) {
-			this.Items = init.Items ? init.Items.map(i => new MerchandisingItem(i)) : [];
+			this.Items = init.Items ? init.Items.map((i) => new MerchandisingItem(i)) : [];
 		}
 	}
 }
@@ -59,7 +59,7 @@ export class PageContentItem {
 	public constructor(init: PageContentItem) {
 		Object.assign(this, init);
 		if (init.FeaturedItems) {
-			this.FeaturedItems = init.FeaturedItems.map(i => new Result(i));
+			this.FeaturedItems = init.FeaturedItems.map((i) => new Result(i));
 		}
 		if (init.Trigger) {
 			this.Trigger = new BannerTrigger(init.Trigger);
@@ -73,7 +73,7 @@ export class FeaturedItem extends PageContentItem {
 	public constructor(init: FeaturedItem) {
 		super(init);
 		Object.assign(this, init);
-		this.Items = init.Items.map(i => new Result(i));
+		this.Items = init.Items.map((i) => new Result(i));
 	}
 }
 

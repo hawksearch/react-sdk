@@ -1,0 +1,108 @@
+// Page layout and pieces the older stylesheet left to each site.
+
+// Filters on the left (fixed width), results on the right; stacked on phones (≤ 767px).
+.hawk__body {
+	gap: 24px;
+	align-items: flex-start;
+
+	> .hawk-facet-rail,
+	> .hawk-sticky {
+		flex: 0 0 280px;
+		max-width: 280px;
+	}
+	> .hawk-results {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+
+	@media only screen and (max-width: 767px) {
+		flex-direction: column;
+		> .hawk-facet-rail,
+		> .hawk-sticky,
+		> .hawk-results {
+			flex: none;
+			width: 100%;
+			max-width: none;
+		}
+	}
+}
+
+// The "Filter By" heading is a button on phones (folds the filters)
+button.hawk-facet-rail__heading {
+	display: block;
+	width: 100%;
+	border: 0;
+	text-align: left;
+	font-family: inherit;
+}
+
+// Result cards are list items: no bullets; the default card is one link
+.hawk-results__listing > li {
+	list-style: none;
+}
+.hawk-results__item-link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+
+	&:hover .hawk-results__item-name,
+	&:focus-visible .hawk-results__item-name {
+		text-decoration: underline;
+	}
+}
+.hawk-results__item-description {
+	margin: 6px auto 0;
+	width: 75%;
+	color: #5f6b7a;
+	font-size: 14px;
+	text-align: center;
+}
+
+// Landing page heading (PageHeading from the Workbench)
+.hawk-landing-page__heading h1 {
+	margin: 0 0 14px;
+	font-size: 28px;
+}
+
+.hawk-results__no-results,
+.hawk-results__error {
+	margin: 0 0 16px;
+}
+
+// Tabs (the engine's Tab facet)
+.hawk-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+.hawk-tabs__link {
+	display: block;
+	padding: 8px 16px;
+	border: 0;
+	border-radius: 4px;
+	background: #e9eaec;
+	color: #1f2933;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.hawk-tabs__item.active .hawk-tabs__link {
+	background: $hawk-facet-rail-heading-bg;
+	color: $white;
+}
+.hawk-tabs__count {
+	font-weight: 400;
+}
+
+// StickyComponent: the header stays at the top of the screen on phones
+@media only screen and (max-width: 767px) {
+	.hawk-sticky__header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		background: $white;
+	}
+}

@@ -1,30 +1,20 @@
-import { Response as CompareDataResponse, Request as CompareItemRequest } from 'models/CompareItems';
-import { Facet, Value } from 'models/Facets';
+import { Facet, Value } from '../models/Facets';
 import { FacetSelectionState, SearchStore } from './Store';
-import { FacetSelections, Request, Response, Result } from 'models/Search';
-import { Request as ProductDetailsRequest, Response as ProductDetailsResponse } from 'models/ProductDetails';
-import TrackingEvent, { SearchType } from 'components/TrackingEvent';
-import axios, { CancelToken } from 'axios';
-import { createGuid, getCookie, getVisitExpiry, getVisitorExpiry, setCookie, setRecentSearch } from 'helpers/utils';
-
-import { Request as ClientIdRequest } from 'components/ui/MessageBox/Request';
+import { FacetSelections, Request, Response } from '../models/Search';
+import TrackingEvent, { SearchType } from '../components/TrackingEvent';
+import { createGuid, getCookie, getVisitExpiry, getVisitorExpiry, setCookie, setRecentSearch } from '../helpers/utils';
 import { ClientSelectionValue } from './ClientSelections';
-import { FacetType } from 'models/Facets/FacetType';
-import HawkClient from 'net/HawkClient';
-import { Request as PinItemRequest } from 'models/PinItems';
-import React from 'react'
-import { Request as RebuildIndexRequest } from 'models/RebuildIndex';
-import { Request as SortingOrderRequest } from 'models/PinItemsOrder';
-import { parseLocation } from 'util/QueryString';
+import { FacetType } from '../models/Facets/FacetType';
+import HawkClient, { isAbortError } from '../net/HawkClient';
+import { parseLocation } from '../util/QueryString';
 import { useEffect } from 'react';
-import { useHawkConfig } from 'components/ConfigProvider';
-import { useMergableState } from 'util/MergableState';
+import { useHawkConfig } from '../components/ConfigProvider';
+import { useMergableState } from '../util/MergableState';
 
 interface ClientData {
 	VisitorId: string;
 	VisitId: string;
 	UserAgent: string;
-	PreviewBuckets?: number[];
 	Custom?: {
 		language: string;
 	};
@@ -32,40 +22,40 @@ interface ClientData {
 
 export interface SearchActor {
 	/**
-	 * Performs a search with the currently configured pending search request. The search request can be
-	 * configured via the `setSearch` method. This method usually doesn't need to be called directly, as
-	 * the `StoreProvider` component will usually trigger searches directly in response to calls to
-	 * `setSearch`.
-	 * @returns A promise that resolves when the search request has been completed.
+	 * Performs a search with the currently configured pending search request. This usually doesn't need to be
+	 * called directly: changing the pending search with `setSearch` runs it.
+	 * @param signal Cancels the request.
 	 */
-	search(cancellationToken?: CancelToken): Promise<void>;
+	search(signal?: AbortSignal): Promise<void>;
 
 	/**
 	 * Configures the next search request that will be executed. This will also execute a search in response to
 	 * the next search request changing.
-	 * @param search The partial search request object. This will be merged with previous calls to `setSearch`.
+	 * @param search The partial search request object. Merged with the previous request, unless `fromInput` and
+	 * 				the configuration's `removeSearchParams` (default) start a fresh search.
 	 * @param doHistory Whether or not this search request will push a history entry into the browser. If
 	 * 					not specified, the default is `true`.
+	 * @param fromInput True for a keyword typed in the search box.
 	 */
 	setSearch(search: Partial<Request>, doHistory?: boolean, fromInput?: boolean): void;
 
 	/**
-	 * Toggles a facet value for the next search request that will be executed. If the given facet had previously
-	 * been selected, it will be unselected. If the negation state of a selected facet is changed, the selection
-	 * will have its negation state changed. Internally, this will call `setSearch` to configure the next search
-	 * with this selected facet.
+	 * Toggles a facet value for the next search request. If the given facet value had previously been selected,
+	 * it will be unselected. If the negation state of a selected facet value is changed, the selection will have
+	 * its negation state changed.
 	 * @param facet The facet for which the value is being selected.
 	 * @param facetValue The facet value being selected.
-	 * @param negate  Whether or not this selection is considered a negation.
+	 * @param negate Whether or not this selection is an exclusion.
+	 * @param symbolForNegate The exclusion prefix. Default: the configuration's `negativeFacetValuePrefix`.
 	 */
 	toggleFacetValue(
 		facet: Facet | string,
 		facetValue: Value | string,
 		negate?: boolean,
-		request?: ClientIdRequest,
 		symbolForNegate?: string
 	): void;
 
+	/** Replaces the selected values of a facet. */
 	setFacetValues(facet: Facet | string, facetValues: Value[] | string[]): void;
 
 	/**
@@ -81,47 +71,40 @@ export interface SearchActor {
 	 */
 	clearFacetValue(facet: Facet | string, facetValue?: Value | string): void;
 
-	/**
-	 * Clears all selected facets from the current selection.
-	 */
+	/** Clears all selected facets from the current selection. */
 	clearAllFacets(): void;
 
-	// Store items to make comparision via request
-	setItemsToCompare(resultItem: Result, isCheck: boolean): void;
-
-	// To store items after getting the results from compare request
-	setComparedResults(comparedResults: Result[]): void;
-
-	// To store items after getting the results from compare request
-	setProductDetailsResults(detailsResult: Result): void;
-
-	// Clear stored compared items
-	clearItemsToCompare(): void;
-
-	// Get comparision of items from request
-	getComparedItems(request: CompareItemRequest, cancellationToken?: CancelToken): Promise<CompareDataResponse>;
-
-	// Pin items
-	pinItem(payload: PinItemRequest, cancellationToken?: CancelToken): Promise<string | null>;
-
-	// update sorting order of pinned items
-	updatePinOrder(payload: SortingOrderRequest, cancellationToken?: CancelToken): Promise<string | null>;
-
-	// rebuild Index
-	rebuildIndex(request: RebuildIndexRequest, cancellationToken?: CancelToken): Promise<string | null>;
-
-	// Get product details
-	getProductDetails(request: ProductDetailsRequest, cancellationToken?: CancelToken): Promise<ProductDetailsResponse>;
-
+	/** Replaces the whole store (used to keep widgets that share a `dataLayer` in step). */
 	setStore(store: SearchStore): void;
 
-	setPreviewDate(previewDate: string): void;
-
-	setSmartBar(data: { [key: string]: string }): void;
-
-	getLandingPageData(request: ClientIdRequest): object;
-
+	/** The visitor, visit and language data sent with searches. */
 	getClientData(): ClientData;
+}
+
+/** Decodes a value that may or may not be URI-encoded, without throwing on a lone % ("50%"). */
+function safeDecode(value: string): string {
+	try {
+		return decodeURIComponent(value);
+	} catch {
+		return value;
+	}
+}
+
+/** Sets document.title and the meta description from a landing page's settings in the Workbench. */
+function applyPageMeta(results: Response) {
+	const title = results.HeaderTitle || results.PageHeading || results.Name;
+	if (title) {
+		document.title = title;
+	}
+	if (results.MetaDescription) {
+		let meta = document.querySelector('meta[name="description"]');
+		if (!meta) {
+			meta = document.createElement('meta');
+			meta.setAttribute('name', 'description');
+			document.head.appendChild(meta);
+		}
+		meta.setAttribute('content', results.MetaDescription);
+	}
 }
 
 export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, SearchActor] {
@@ -132,71 +115,54 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 	const [store, setStore] = useMergableState(
 		new SearchStore({
 			pendingSearch: initialSearch || {},
-			isLoading: true,
-			isLandingPageExpired: false,
-			negativeFacetValuePrefix: '',
-			itemsToCompare: [],
-			comparedResults: [],
-			itemsToCompareIds: [],
-			previewDate: '',
-			productDetails: {},
+			isLoading: Boolean(initialSearch && Object.keys(initialSearch).length),
+			negativeFacetValuePrefix: config.negativeFacetValuePrefix || '-',
 			language: getInitialLanguage(),
-			smartBar: {},
-			IsAutocompleteRecommendationEnabled: false,
 		}),
 		SearchStore
 	);
 
 	useEffect(() => {
 		// when the pending search changes, trigger a search
-
-		const cts = axios.CancelToken.source();
+		const controller = new AbortController();
 
 		if (Object.keys(store.pendingSearch).length) {
-			search(cts.token);
+			search(controller.signal);
 		}
 
 		return () => {
-			cts.cancel();
+			controller.abort();
 		};
 	}, [store.pendingSearch]);
 
 	/**
-	 * Performs a search with the currently configured pending search request. The search request can be
-	 * configured via the `setSearch` method. This method usually doesn't need to be called directly, as
-	 * the `StoreProvider` component will usually trigger searches directly in response to calls to
-	 * `setSearch`.
-	 * @returns A promise that resolves when the search request has been completed.
+	 * Performs a search with the currently configured pending search request.
+	 * @param signal Cancels the request (a newer search replaces this one).
 	 */
-	async function search(cancellationToken?: CancelToken): Promise<void> {
+	async function search(signal?: AbortSignal): Promise<void> {
 		setStore({ isLoading: true });
 
 		let searchResults: Response | null = null;
-		let parsedLocation = parseLocation(location, config.siteDirectory ? config.siteDirectory : '');
-		const searchParams = {
-			// the search request being executed is spread from the pendingSearch
+		const parsedLocation = parseLocation(location, config.siteDirectory || '');
+		const searchParams: Partial<Request> = {
 			...store.pendingSearch,
-			// pass parameter for extended response
-			IsInPreview: config.isInPreview,
-			// and override some of the request fields with config values
 			ClientGuid: config.clientGuid,
 			ClientData: getClientData(),
 			Keyword: store.pendingSearch.Keyword
-				? decodeURIComponent(store.pendingSearch.Keyword || '')
+				? safeDecode(store.pendingSearch.Keyword)
 				: store.pendingSearch.Keyword,
 			SearchWithin: store.pendingSearch.SearchWithin
-				? decodeURIComponent(decodeURIComponent(store.pendingSearch.SearchWithin || ''))
+				? safeDecode(safeDecode(store.pendingSearch.SearchWithin))
 				: store.pendingSearch.SearchWithin,
-			SmartBar: store.pendingSearch.SmartBar,
 		};
 
-		if(parsedLocation.CustomUrl) {
-			Object.assign(searchParams, { CustomUrl: parsedLocation.CustomUrl });
+		if (parsedLocation.CustomUrl) {
+			searchParams.CustomUrl = parsedLocation.CustomUrl;
 		}
 
 		// The index name in the configuration takes priority over the one supplied from the URL
 		if (config.indexName) {
-			Object.assign(searchParams, { IndexName: config.indexName });
+			searchParams.IndexName = config.indexName;
 		}
 
 		// If the index name is required and no value is provided from the config or the URL, the request is canceled
@@ -206,113 +172,62 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 		}
 
 		try {
-			searchResults = await client.search(searchParams, cancellationToken);
+			searchResults = await client.search(searchParams as Request, signal);
 		} catch (error) {
-			if (axios.isCancel(error)) {
-				// if the request was cancelled, it's because this component was updated
+			if (isAbortError(error)) {
+				// cancelled because a newer search replaced this one
 				return;
 			}
 
 			console.error('Search request error:', error);
-			setStore({ requestError: true });
-		}
-
-		setStore({ isLoading: false });
-
-		if (searchResults) {
-			if (!searchResults.Success) {
-				console.error('Search result error:', searchResults);
-				setStore({ requestError: true });
-			} else {
-				const selectedFacets = searchParams.FacetSelections ? Object.keys(searchParams.FacetSelections) : [];
-
-				TrackingEvent.setLanguage(store.language);
-
-				if (
-					searchParams.SortBy ||
-					searchParams.PageNo ||
-					searchParams.MaxPerPage ||
-					selectedFacets.length ||
-					searchParams.SearchWithin
-				) {
-					TrackingEvent.track('searchtracking', {
-						trackingId: searchResults.TrackingId,
-						typeId: SearchType.Refinement,
-						keyword: searchParams.Keyword,
-					});
-				} else {
-					TrackingEvent.track('searchtracking', {
-						trackingId: searchResults.TrackingId,
-						typeId: SearchType.Initial,
-						keyword: searchParams.Keyword,
-					});
-				}
-
-				setStore({
-					searchResults: new Response(searchResults),
-					requestError: false,
-				});
-			}
-		} else {
+			setStore({ requestError: true, isLoading: false });
 			return;
 		}
-	}
 
-	/**
-	 * Performs a comparision between two or more than two products based on ID
-	 * user can use this method from view application.
-	 * @returns A promise that resolves when the compare request has been completed.
-	 */
-	async function getComparedItems(
-		request: CompareItemRequest,
-		cancellationToken?: CancelToken
-	): Promise<CompareDataResponse> {
-		return await client.getComparedItems(request, cancellationToken);
-	}
-
-	async function pinItem(request: PinItemRequest, cancellationToken?: CancelToken): Promise<string | null> {
-		return await client.pinItem(request, cancellationToken);
-	}
-
-	async function updatePinOrder(
-		request: SortingOrderRequest,
-		cancellationToken?: CancelToken
-	): Promise<string | null> {
-		return await client.updatePinOrder(request, cancellationToken);
-	}
-
-	async function rebuildIndex(request: RebuildIndexRequest, cancellationToken?: CancelToken): Promise<string | null> {
-		return await client.rebuildIndex(request);
-	}
-
-	/**
-	 * Get product details by ID
-	 * @returns A promise that resolves when the product details request has been completed.
-	 */
-	async function getProductDetails(
-		request: ProductDetailsRequest,
-		cancellationToken?: CancelToken
-	): Promise<ProductDetailsResponse> {
-		return await client.getProductDetails(request, cancellationToken);
-	}
-
-	async function getLandingPageData(request: ClientIdRequest) {
-		const searchParams = new URLSearchParams(window.location.search);
-		const checkParams = searchParams.has('lp') ? searchParams.get('lp') : searchParams.get('PageId');
-		const landingPageResults = await client.getLandingPage(checkParams, request);
-		const isLandingPageExpired: boolean = landingPageResults?.IsLandingPageExpired;
-		if (isLandingPageExpired !== undefined) {
-			setStore({ isLandingPageExpired });
+		if (!searchResults) {
+			setStore({ isLoading: false });
+			return;
 		}
-		const negativeFacetValuePrefix: string = landingPageResults?.NegativeFacetValuePrefix
-			? landingPageResults.NegativeFacetValuePrefix
-			: '-';
-		if (negativeFacetValuePrefix !== undefined) {
-			setStore({ negativeFacetValuePrefix });
+
+		if (!searchResults.Success) {
+			console.error('Search result error:', searchResults);
+			setStore({ requestError: true, isLoading: false });
+			return;
 		}
-		const IsAutocompleteRecommendationEnabled: boolean = landingPageResults?.IsAutocompleteRecommendationEnabled;
-		if (IsAutocompleteRecommendationEnabled !== undefined) {
-			setStore({ IsAutocompleteRecommendationEnabled });
+
+		// A keyword redirect set up in the Workbench (Merchandising › Redirects)
+		const redirect = searchResults.Redirect && searchResults.Redirect.Location;
+		if (redirect && config.followRedirects !== false) {
+			window.location.assign(redirect);
+			return;
+		}
+
+		const selectedFacets = searchParams.FacetSelections ? Object.keys(searchParams.FacetSelections) : [];
+
+		TrackingEvent.setLanguage(store.language);
+
+		const isRefinement = Boolean(
+			searchParams.SortBy ||
+			searchParams.PageNo ||
+			searchParams.MaxPerPage ||
+			selectedFacets.length ||
+			searchParams.SearchWithin
+		);
+		TrackingEvent.track('searchtracking', {
+			trackingId: searchResults.TrackingId,
+			typeId: isRefinement ? SearchType.Refinement : SearchType.Initial,
+			keyword: searchParams.Keyword,
+		});
+
+		const response = new Response(searchResults);
+		setStore({
+			searchResults: response,
+			requestError: false,
+			isLoading: false,
+		});
+
+		if (config.updatePageMeta !== false && searchParams.CustomUrl) {
+			applyPageMeta(response);
 		}
 	}
 
@@ -333,7 +248,7 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 		// only the entered term is used for the request.
 		const removeSearchParams = config.removeSearchParams && fromInput;
 
-		setStore(prevState => {
+		setStore((prevState) => {
 			/** 
 				const tab = prevState.searchResults?.Facets.find(f => f.FieldType === 'tab');
 				const facetValue = (tab || {}).Values ? tab?.Values.find(v => v.Selected) : undefined;
@@ -363,7 +278,7 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 			} else if (pendingSearch.Keyword !== undefined) {
 				setRecentSearch(config.siteDirectory, pendingSearch.Keyword);
 			}
-			
+
 			return newState;
 		});
 	}
@@ -388,7 +303,7 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 	// NOTE: It will return the difference from 1st array
 	// i.e ['a', 'b', 'c'] - ['c', 'd', 'f'] => ['a', 'b']
 	function differenceOfArrays(array1: string[], array2: string[]) {
-		return array1.filter(i => {
+		return array1.filter((i) => {
 			return array2.indexOf(i) < 0;
 		});
 	}
@@ -404,11 +319,13 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 		facet: Facet | string,
 		facetValue: Value | string,
 		negate?: boolean,
-		request?: ClientIdRequest,
 		symbolForNegate?: string
 	): void {
 		if (negate === undefined) {
 			negate = false;
+		}
+		if (symbolForNegate === undefined) {
+			symbolForNegate = store.negativeFacetValuePrefix;
 		}
 
 		const facetName: string = typeof facet === 'string' ? facet : facet.Name;
@@ -492,7 +409,12 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 		setSearchSelections(facetSelections, store.pendingSearch.SearchWithin);
 	}
 
-	function removeExcludedSelectionInHierarchy(facet: Facet | string, facetValue: Value | string, facetSelections: FacetSelections | [], symbolForNegate: string) {
+	function removeExcludedSelectionInHierarchy(
+		facet: Facet | string,
+		facetValue: Value | string,
+		facetSelections: FacetSelections | [],
+		symbolForNegate: string
+	) {
 		const facetPath = Object(facetValue).Path;
 		const selectedFacetValues = Object(facet).Values;
 		if (facet) {
@@ -500,22 +422,29 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 			function children(selectedFacetValues) {
 				selectedFacetValues.forEach((values) => {
 					if (values.Children.length > 0) {
-						const findSelectedValues = values.Children.filter(findChild => facetSelections[facetField].includes(`${symbolForNegate}${findChild.Value}`));
+						const findSelectedValues = values.Children.filter((findChild) =>
+							facetSelections[facetField].includes(`${symbolForNegate}${findChild.Value}`)
+						);
 						if (findSelectedValues.length) {
 							findSelectedValues.forEach((findSelectedValue) => {
-								if (facetPath.indexOf(findSelectedValue.Path) === 0 || findSelectedValue.Path.indexOf(facetPath) === 0) {
-									const findIndex = facetSelections[facetField].indexOf(`${symbolForNegate}${findSelectedValue.Value}`);
+								if (
+									facetPath.indexOf(findSelectedValue.Path) === 0 ||
+									findSelectedValue.Path.indexOf(facetPath) === 0
+								) {
+									const findIndex = facetSelections[facetField].indexOf(
+										`${symbolForNegate}${findSelectedValue.Value}`
+									);
 									facetSelections[facetField]?.splice(findIndex, 1);
 								}
-							})
+							});
 						}
 						if (facetSelections[facetField].length && values.Children) {
-							children(values.Children)
+							children(values.Children);
 						}
 					}
-				})
+				});
 			}
-			children(selectedFacetValues)
+			children(selectedFacetValues);
 		}
 	}
 
@@ -528,18 +457,20 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 
 		if (facet) {
 			function children(selectedFacetValues: Value[]) {
-				selectedFacetValues.forEach(value => {
+				selectedFacetValues.forEach((value) => {
 					if (value.Children.length > 0) {
 						const findSelectedValue = value.Children.find(
-							findChild => findChild.Value === Object(facetValue).Value
+							(findChild) => findChild.Value === Object(facetValue).Value
 						);
 						if (findSelectedValue === undefined) {
 							children(value.Children);
 						} else {
 							const facetField = typeof facet === 'string' ? facet : facet.selectionField;
-							facetSelections[facetField].forEach(element => {
+							facetSelections[facetField].forEach((element) => {
 								const findIndex = facetSelections[facetField].indexOf(element);
-								const parentInChildren = value.Children.find(findChild => findChild.Value === element);
+								const parentInChildren = value.Children.find(
+									(findChild) => findChild.Value === element
+								);
 								if (parentInChildren === undefined) {
 									facetSelections[facetField]?.splice(findIndex);
 								}
@@ -663,47 +594,6 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 		setSearchSelections(undefined, undefined);
 	}
 
-	function setItemsToCompare(resultItem: Result, isCheck: boolean): void {
-		let itemsArray = [...store.itemsToCompare];
-		if (isCheck) {
-			// append
-			itemsArray = [...itemsArray, ...[resultItem]];
-		} else {
-			// filter out
-			itemsArray = itemsArray.filter(item => item.DocId !== resultItem.DocId);
-		}
-		// setStore({ itemsToCompare: itemsArray });
-		setStore({
-			itemsToCompare: itemsArray,
-			itemsToCompareIds: itemsArray.map(item => item.DocId),
-		});
-	}
-
-	function setComparedResults(data: Result[]): void {
-		setStore({
-			comparedResults: data,
-		});
-	}
-
-	function setProductDetailsResults(data: Result): void {
-		setStore({
-			productDetails: data,
-		});
-	}
-
-	function clearItemsToCompare() {
-		setStore({
-			itemsToCompare: [],
-			itemsToCompareIds: [],
-		});
-	}
-
-	function setPreviewDate(previewDate: string) {
-		setStore({
-			previewDate,
-		});
-	}
-
 	function getClientData() {
 		let visitId = getCookie('hawk_visit_id');
 		let visitorId = getCookie('hawk_visitor_id');
@@ -718,21 +608,11 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 			visitorId = getCookie('hawk_visitor_id');
 		}
 
-		let clientData: ClientData = {
+		const clientData: ClientData = {
 			VisitorId: visitorId || '',
 			VisitId: visitId || '',
 			UserAgent: navigator.userAgent,
-			PreviewBuckets:
-				store.searchResults && !config.disablePreviewBuckets
-					? store.searchResults.VisitorTargets.map(v => v.Id)
-					: [],
 		};
-		if (store.pendingSearch.ClientData) {
-			clientData = {
-				...clientData,
-				PreviewBuckets: store.pendingSearch.ClientData.PreviewBuckets,
-			};
-		}
 		const language = store.language;
 
 		if (language) {
@@ -750,12 +630,6 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 		return language;
 	}
 
-	function setSmartBar(data: { [key: string]: string }): void {
-		setStore({
-			smartBar: data,
-		});
-	}
-
 	const actor: SearchActor = {
 		search,
 		setSearch,
@@ -764,19 +638,7 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 		clearFacet,
 		clearFacetValue,
 		clearAllFacets,
-		setItemsToCompare,
-		setComparedResults,
-		clearItemsToCompare,
-		getComparedItems,
-		pinItem,
-		updatePinOrder,
-		rebuildIndex,
-		getProductDetails,
-		setProductDetailsResults,
 		setStore,
-		setPreviewDate,
-		setSmartBar,
-		getLandingPageData,
 		getClientData,
 	};
 

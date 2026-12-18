@@ -1,4 +1,4 @@
-import { Facet } from 'models/Facets';
+import { Facet } from '../models/Facets';
 
 export interface ClientSelections {
 	[field: string]: ClientSelection;

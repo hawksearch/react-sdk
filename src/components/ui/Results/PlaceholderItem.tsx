@@ -4,7 +4,7 @@ import PlaceholderImage from './PlaceholderImage';
 
 function PlaceholderItem() {
 	return (
-		<div className="hawk-results__item">
+		<li className="hawk-results__item hawk-results__item--placeholder" aria-hidden="true">
 			<div className="hawk-results__item-image">
 				<PlaceholderImage showSpinner={false} />
 			</div>
@@ -12,7 +12,7 @@ function PlaceholderItem() {
 			<div className="hawk-results__item-name">
 				<div className="hawk-results__item-name-placeholder" />
 			</div>
-		</div>
+		</li>
 	);
 }
 

@@ -1,11 +1,12 @@
 import React from 'react';
 import { ControllerStateAndHelpers } from 'downshift';
 
-import { useHawkConfig } from 'components/ConfigProvider';
-import { Product } from 'models/Autocomplete';
-import SearchBoxBase from 'components/ui/SearchBox/SearchBoxBase';
-import { useHawksearch } from 'components/StoreProvider';
-import { CustomSuggestionListProps } from 'components/ui/AutoComplete/CustomSuggestionList';
+import { useHawkConfig } from '../../ConfigProvider';
+import { Product } from '../../../models/Autocomplete';
+import SearchBoxBase from './SearchBoxBase';
+import { getSearchQueryString } from '../../../util/QueryString';
+import { useHawksearch } from '../../StoreProvider';
+import { CustomSuggestionListProps } from '../AutoComplete/CustomSuggestionList';
 
 interface SearchBoxProps {
 	SuggestionList?: React.ComponentType<CustomSuggestionListProps>;
@@ -18,20 +19,15 @@ interface SearchBoxProps {
  */
 function GlobalSearchBox({ SuggestionList }: SearchBoxProps) {
 	const { config } = useHawkConfig();
-	const { store, actor } = useHawksearch();
-	const searchUrl = config.searchPageUrl;
+	const { store } = useHawksearch();
 
 	function redirectToPage(inputValue: string | null) {
-		let redirect = `${searchUrl}?keyword=${inputValue}`;
-		if (config.indexName) {
-			redirect += '&indexName=' + config.indexName;
-		}
-
-		if (store.language) {
-			redirect += '&language=' + store.language;
-		}
-
-		location.assign(redirect);
+		const query = getSearchQueryString({
+			Keyword: inputValue || undefined,
+			IndexName: config.indexName,
+			Language: store.language || undefined,
+		});
+		location.assign((config.searchPageUrl || '/search') + (query === '?' ? '' : query));
 	}
 
 	function handleSubmit(event: React.KeyboardEvent<HTMLInputElement>, downshift: ControllerStateAndHelpers<Product>) {

@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
+import { useHawksearch } from '../../../StoreProvider';
 
 function ItemsPerPage() {
+	const { t } = useTranslation();
 	const {
 		store: { searchResults, pendingSearch },
 		actor,
@@ -15,21 +17,21 @@ function ItemsPerPage() {
 		});
 	}
 
+	const items = searchResults ? searchResults.Pagination.Items : [];
+	const selected = items.find((item) => item.Selected);
+	const value = pendingSearch.MaxPerPage || (selected ? selected.PageSize : items.length ? items[0].PageSize : 12);
+
 	return (
 		<div className="hawk-items-per-page">
-			<select value={pendingSearch.MaxPerPage} onChange={onChange}>
+			<select value={value} onChange={onChange} aria-label={t('Items per page')}>
 				{searchResults ? (
-					searchResults.Pagination.Items.map(paginationItem => (
-						<option
-							key={paginationItem.PageSize}
-							value={paginationItem.PageSize}
-							selected={paginationItem.Selected}
-						>
+					searchResults.Pagination.Items.map((paginationItem) => (
+						<option key={paginationItem.PageSize} value={paginationItem.PageSize}>
 							{paginationItem.Label}
 						</option>
 					))
 				) : (
-					<option>12 Items Per Page</option>
+					<option value={12}>{t('12 Items Per Page')}</option>
 				)}
 			</select>
 		</div>

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
-import { Value } from 'models/Facets/Value';
-import { Swatch } from 'models/Facets';
-import { useHawkConfig } from 'components/ConfigProvider';
+import { Value } from '../../../../models/Facets/Value';
+import { Swatch } from '../../../../models/Facets';
+import { useHawkConfig } from '../../../ConfigProvider';
 
 export interface SwatchItemProps {
 	swatchValue: Value;
@@ -34,7 +34,7 @@ function SwatchItem(item: SwatchItemProps) {
 	return (
 		<li key={item.facetSwatch.Value} className={listItemClassNames}>
 			<button
-				onClick={e => item.onSwatchSelected(facetValue, false)}
+				onClick={(e) => item.onSwatchSelected(facetValue, false)}
 				className="hawk-facet-rail__facet-btn hawk-styleSwatch"
 				aria-pressed={item.isSelected}
 			>
@@ -47,7 +47,7 @@ function SwatchItem(item: SwatchItemProps) {
 				</span>
 			</button>
 			<button className="hawk-negativeIcon">
-				<i className="hawkIcon-blocked" onClick={e => item.onSwatchSelected(facetValue, true)} />
+				<i className="hawkIcon-blocked" onClick={(e) => item.onSwatchSelected(facetValue, true)} />
 			</button>
 		</li>
 	);

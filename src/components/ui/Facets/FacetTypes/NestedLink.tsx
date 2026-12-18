@@ -1,10 +1,10 @@
 import React from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { FacetSelectionState } from 'store/Store';
-import { useFacet } from 'components/ui/Facets/Facet';
+import { useHawksearch } from '../../../StoreProvider';
+import { FacetSelectionState } from '../../../../store/Store';
+import { useFacet } from '../Facet';
 import NestedLinkItem from './NestedLinkItem';
-import { Value } from 'models/Facets/Value';
+import { Value } from '../../../../models/Facets/Value';
 
 function NestedLink() {
 	const { store } = useHawksearch();
@@ -23,7 +23,7 @@ function NestedLink() {
 		<div className="hawk-facet-rail__facet-values">
 			<div className="hawk-facet-rail__facet-values-linklist">
 				<ul className="hawk-facet-rail__facet-list">
-					{facetValues.map(value => {
+					{facetValues.map((value) => {
 						// facets can be selected or negated, so explicitly check that the facet is not selected
 						const selectionState = store.isFacetSelected(facet, value).state;
 						const isSelected = selectionState !== FacetSelectionState.NotSelected;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { useHawksearch } from 'components/StoreProvider';
+import { useHawksearch } from '../StoreProvider';
 
 function RelatedSearch() {
 	const {
@@ -9,7 +9,7 @@ function RelatedSearch() {
 	const relatedFacet =
 		searchResults &&
 		searchResults.Facets.length &&
-		searchResults.Facets.find(facet => facet.FacetType === 'related');
+		searchResults.Facets.find((facet) => facet.FacetType === 'related');
 
 	function searchWithKeyword(keyword) {
 		hawkActor.setSearch({

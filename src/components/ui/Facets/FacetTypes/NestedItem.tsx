@@ -1,13 +1,14 @@
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { FacetSelectionState } from 'store/Store';
-import { useFacet } from 'components/ui/Facets/Facet';
-import CheckmarkSVG from 'components/svg/CheckmarkSVG';
-import { Value } from 'models/Facets';
-import PlusCircleSVG from 'components/svg/PlusCircleSVG';
-import DashCircleSVG from 'components/svg/DashCircleSVG';
-import { ClientSelectionValue } from 'store/ClientSelections';
+import { useHawksearch } from '../../../StoreProvider';
+import { FacetSelectionState } from '../../../../store/Store';
+import { useFacet } from '../Facet';
+import CheckmarkSVG from '../../../svg/CheckmarkSVG';
+import { Value } from '../../../../models/Facets';
+import PlusCircleSVG from '../../../svg/PlusCircleSVG';
+import DashCircleSVG from '../../../svg/DashCircleSVG';
+import { ClientSelectionValue } from '../../../../store/ClientSelections';
 
 export interface NestedItemProps {
 	hierarchyValue: Value;
@@ -24,6 +25,7 @@ function checkChildSelections(facetArray, matchValue) {
 }
 
 function NestedItem(item: NestedItemProps) {
+	const { t } = useTranslation();
 	const { store } = useHawksearch();
 	const { facet } = useFacet();
 	const [isExpanded, setIsExpanded] = useState(false);
@@ -125,7 +127,7 @@ function NestedItem(item: NestedItemProps) {
 				</button>
 
 				<button
-					onClick={e => item.onValueSelected(hierarchyValue, true)}
+					onClick={(e) => item.onValueSelected(hierarchyValue, true)}
 					className="hawk-facet-rail__facet-btn-exclude"
 					aria-describedby="visually-hidden"
 				>
@@ -133,14 +135,14 @@ function NestedItem(item: NestedItemProps) {
 						<>
 							<PlusCircleSVG class="hawk-facet-rail__facet-btn-include" />
 							<span id="visually-hidden" className="visually-hidden">
-								Include facet
+								{t('Include facet')}
 							</span>
 						</>
 					) : (
 						<>
 							<DashCircleSVG />
 							<span id="visually-hidden" className="visually-hidden">
-								Exclude facet
+								{t('Exclude facet')}
 							</span>
 						</>
 					)}
@@ -158,9 +160,12 @@ function NestedItem(item: NestedItemProps) {
 			{isExpanded && hierarchyChildren ? (
 				<div className="hawk-facet-rail__w-100">
 					<ul className="hawkFacet-group-inside">
-						{hierarchyChildren.map(value => {
-							const selectionState = store.isFacetSelected(facet, value, store.negativeFacetValuePrefix)
-								.state;
+						{hierarchyChildren.map((value) => {
+							const selectionState = store.isFacetSelected(
+								facet,
+								value,
+								store.negativeFacetValuePrefix
+							).state;
 							const isNegated = selectionState === FacetSelectionState.Negated;
 							const isSelected = selectionState !== FacetSelectionState.NotSelected;
 							return (

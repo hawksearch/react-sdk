@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
 import { useTranslation } from 'react-i18next';
 
 function Search() {
@@ -42,7 +42,7 @@ function Search() {
 				<div className="hawk-facet-rail__facet-values__search">
 					<input
 						value={getInputValue()}
-						onChange={e => setInput(e.currentTarget.value)}
+						onChange={(e) => setInput(e.currentTarget.value)}
 						onKeyDown={onKeyDown}
 					/>
 				</div>

@@ -2,6 +2,6 @@ interface String {
 	clearMultipleSlashes(): string;
 }
 
-String.prototype.clearMultipleSlashes = function() {
+String.prototype.clearMultipleSlashes = function () {
 	return this.replace(/\/\/+/g, '/');
 };

@@ -1,9 +1,9 @@
 import React from 'react';
-import moment from 'moment';
-import { useHawksearch } from 'components/StoreProvider';
-import XCircleSVG from 'components/svg/XCircleSVG';
-import { ClientSelectionValue, ClientSelection } from 'store/ClientSelections';
-import { Facet, Range } from 'models/Facets';
+import { formatDateTime } from '../../../util/Dates';
+import { useHawksearch } from '../../StoreProvider';
+import XCircleSVG from '../../svg/XCircleSVG';
+import { ClientSelectionValue, ClientSelection } from '../../../store/ClientSelections';
+import { Facet, Range } from '../../../models/Facets';
 import { useTranslation } from 'react-i18next';
 
 function Selections() {
@@ -15,7 +15,7 @@ function Selections() {
 	const { t, i18n } = useTranslation();
 
 	// Added filter to hide selection for Tabs
-	const keys = Object.keys(facetSelections).filter(key => key !== 'it');
+	const keys = Object.keys(facetSelections).filter((key) => key !== 'it');
 	if (keys.length === 0) {
 		// no selections, so render nothing
 		return null;
@@ -55,8 +55,8 @@ function Selections() {
 	function renderLabel(selection, item) {
 		if (selection.facet.FacetType === 'openRange' && selection.facet.DataType === 'datetime') {
 			let [startDate, endDate] = (item.label || ',').split(',');
-			startDate = moment(startDate.replace(/\//g, '-')).format('LLLL');
-			endDate = moment(endDate.replace(/\//g, '-')).format('LLLL');
+			startDate = formatDateTime(startDate, pendingSearch.Language);
+			endDate = formatDateTime(endDate, pendingSearch.Language);
 			return `${startDate} - ${endDate}`;
 		} else if (selection.facet.FieldType === 'range') {
 			return renderRange(item, selection.facet);
@@ -70,7 +70,7 @@ function Selections() {
 		<div className="hawk-facet-rail__selections">
 			<h4>{t("You've Selected")}</h4>
 			<ul className="hawk-selections">
-				{keys.map(key => {
+				{keys.map((key) => {
 					const selection = facetSelections[key];
 					return (
 						<li key={key} className="hawk-selections__category">
@@ -78,7 +78,7 @@ function Selections() {
 								<span className="hawk-selections__category-name">{selection.label}:</span>
 
 								<ul className="hawk-selections__item-list">
-									{selection.items.map(item => {
+									{selection.items.map((item) => {
 										const negation = item.value.startsWith(negativeFacetValuePrefix);
 										return (
 											<li key={item.value} className="hawk-selections__item">

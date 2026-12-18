@@ -1,5 +1,5 @@
-import { parseSearchQueryString, getSearchQueryString, checkIfUrlRefsLandingPage } from 'util/QueryString';
-import { Request } from 'models/Search';
+import { parseSearchQueryString, getSearchQueryString, landingPageUrl, parseLocation } from '../QueryString';
+import { Request } from '../../models/Search';
 
 describe('parseSearchQueryString', () => {
 	it('parses facets into arrays', () => {
@@ -82,113 +82,73 @@ describe('parseSearchQueryString', () => {
 
 describe('getSearchQueryString', () => {
 	it('turns arrays into query string', () => {
-		// arrange
-		const obj: Partial<Request> = {
-			FacetSelections: {
-				color: ['black'],
-				brand: ['cool'],
-			},
-		};
-
-		// act
-		const queryString = getSearchQueryString(obj);
-
-		// assert
-		expect(queryString).toMatchSnapshot();
+		expect(getSearchQueryString({ FacetSelections: { color: ['black'], brand: ['cool'] } })).toBe(
+			'?color=black&brand=cool'
+		);
 	});
 
 	it('turns arrays with multiple values into query string', () => {
-		// arrange
-		const obj: Partial<Request> = {
-			FacetSelections: {
-				color: ['black'],
-				brand: ['cool', 'kinda-cool'],
-			},
-		};
-
-		// act
-		const queryString = getSearchQueryString(obj);
-
-		// assert
-		expect(queryString).toMatchSnapshot();
+		expect(getSearchQueryString({ FacetSelections: { color: ['black'], brand: ['cool', 'kinda-cool'] } })).toBe(
+			'?color=black&brand=cool,kinda-cool'
+		);
 	});
 
-	it('turns arrays with multiple values into query string and handles keyword', () => {
-		// arrange
-		const obj: Partial<Request> = {
-			FacetSelections: {
-				color: ['black'],
-				brand: ['cool', 'kinda-cool'],
-			},
-			Keyword: decodeURIComponent('this is my keyword'),
+	it('encodes the keyword', () => {
+		const request: Partial<Request> = {
+			FacetSelections: { color: ['black'], brand: ['cool', 'kinda-cool'] },
+			Keyword: 'this is my keyword',
 		};
+		expect(getSearchQueryString(request)).toBe(
+			'?keyword=this%20is%20my%20keyword&color=black&brand=cool,kinda-cool'
+		);
+	});
 
-		// act
-		const queryString = getSearchQueryString(obj);
-
-		// assert
-		expect(queryString).toMatchSnapshot();
+	it('encodes a keyword only once, typed or already encoded', () => {
+		expect(getSearchQueryString({ Keyword: 'a&b=c #1' })).toBe('?keyword=a%26b%3Dc%20%231');
+		expect(getSearchQueryString({ Keyword: 'a%26b' })).toBe('?keyword=a%26b');
+		expect(getSearchQueryString({ Keyword: '50%' })).toBe('?keyword=50%25');
 	});
 
 	it('escapes commas', () => {
-		// arrange
-		const obj: Partial<Request> = {
-			FacetSelections: {
-				priceslider: ['123,456'],
-			},
+		const request: Partial<Request> = {
+			FacetSelections: { priceslider: ['123,456'] },
 			Keyword: 'this is my keyword',
 		};
+		expect(getSearchQueryString(request)).toBe('?keyword=this%20is%20my%20keyword&priceslider=123%2C456');
+	});
 
-		// act
-		const queryString = getSearchQueryString(obj);
-
-		// assert
-		expect(queryString).toMatchSnapshot();
+	it('round-trips through parseSearchQueryString', () => {
+		const request: Partial<Request> = { Keyword: 'drill & bits', FacetSelections: { brand: ['GE Industrial'] } };
+		const parsed = parseSearchQueryString(getSearchQueryString(request));
+		expect(decodeURIComponent(parsed.Keyword || '')).toBe('drill & bits');
+		expect(parsed.FacetSelections).toEqual({ brand: ['GE Industrial'] });
 	});
 });
 
-describe('checkIfUrlRefsLandingPage', () => {
-	it('matches exactly', () => {
-		// arrange
-		const path = '/search';
-		const searchPage = '/search';
+describe('parseSearchQueryString with = in a value', () => {
+	it('keeps everything after the first =', () => {
+		expect(parseSearchQueryString('?keyword=a%3Db&type=x=y').FacetSelections).toEqual({ type: ['x=y'] });
+	});
+});
 
-		// act
-		const isLandingPage = checkIfUrlRefsLandingPage(path, searchPage);
-
-		// assert
-		expect(isLandingPage).toBe(false);
+describe('landingPageUrl', () => {
+	it('is the path under the search directory, trailing slash kept', () => {
+		expect(landingPageUrl('/search/lighting/', '/search')).toBe('/lighting/');
+		expect(landingPageUrl('/search/philips-lighting/', '/search/')).toBe('/philips-lighting/');
 	});
 
-	it('does not match for different paths', () => {
-		// arrange
-		const path = '/my-search-page';
-		const searchPage = '/search';
-
-		// act
-		const isLandingPage = checkIfUrlRefsLandingPage(path, searchPage);
-
-		// assert
-		expect(isLandingPage).toBe(true);
+	it('is nothing on the search page itself or elsewhere', () => {
+		expect(landingPageUrl('/search', '/search')).toBeUndefined();
+		expect(landingPageUrl('/search/', '/search')).toBeUndefined();
+		expect(landingPageUrl('/about/', '/search')).toBeUndefined();
+		expect(landingPageUrl('/searching/x/', '/search')).toBeUndefined();
 	});
+});
 
-	it('does not match for subfolders', () => {
-		// arrange
-		const path = '/my-site/search';
-		const searchPage = '/search';
-
-		// act
-		const isLandingPage = checkIfUrlRefsLandingPage(path, searchPage);
-
-		// assert
-		expect(isLandingPage).toBe(true);
-	});
-
-	it('matches without regard to slashes', () => {
-		// arrange, act, assert
-		expect(checkIfUrlRefsLandingPage('/search/', '/search')).toBe(false);
-		expect(checkIfUrlRefsLandingPage('/search', '/search/')).toBe(false);
-		expect(checkIfUrlRefsLandingPage('/search/', '/search/')).toBe(false);
-		expect(checkIfUrlRefsLandingPage('/search', '/search')).toBe(false);
+describe('parseLocation', () => {
+	it('keeps the keyword on a landing page', () => {
+		const request = parseLocation({ pathname: '/search/lighting/', search: '?keyword=lamp' }, '/search');
+		expect(request.Keyword).toBe('lamp');
+		expect(request.CustomUrl).toBe('/lighting/');
 	});
 });

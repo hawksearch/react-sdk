@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { FacetSelectionState } from 'store/Store';
-import { useFacet } from 'components/ui/Facets/Facet';
-import { Value } from 'models/Facets';
+import { useHawksearch } from '../../../StoreProvider';
+import { FacetSelectionState } from '../../../../store/Store';
+import { useFacet } from '../Facet';
+import { Value } from '../../../../models/Facets';
 export interface NestedLinkItemProps {
 	hierarchyValue: Value;
 	isNegated: boolean;
@@ -83,7 +83,7 @@ function NestedLinkItem(item: NestedLinkItemProps) {
 			{isExpanded && hierarchyChildren ? (
 				<div className="hawk-facet-rail__w-100">
 					<ul className="hawkFacet-group-inside">
-						{hierarchyChildren.map(value => {
+						{hierarchyChildren.map((value) => {
 							const selectionState = store.isFacetSelected(facet, value).state;
 							const isNegated = selectionState === FacetSelectionState.Negated;
 							const isSelected = selectionState !== FacetSelectionState.NotSelected;

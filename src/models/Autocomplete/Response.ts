@@ -68,10 +68,10 @@ export class Response {
 	public constructor(init: Response) {
 		Object.assign(this, init);
 
-		this.Categories = init.Categories.map(r => new Category(r));
-		this.Products = init.Products.map(r => new Product(r));
-		this.Popular = init.Popular.map(r => new Popular(r));
-		this.Content = init.Content.map(r => new Content(r));
+		this.Categories = init.Categories.map((r) => new Category(r));
+		this.Products = init.Products.map((r) => new Product(r));
+		this.Popular = init.Popular.map((r) => new Popular(r));
+		this.Content = init.Content.map((r) => new Content(r));
 	}
 }
 

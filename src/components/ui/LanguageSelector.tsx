@@ -37,13 +37,8 @@ function LanguageSelector({ title, languages, facetName }: LanguageSelectorProps
 			<span className="hawk-language__label">{title}</span>
 
 			<select value={selectedValue} onChange={onChange}>
-				{[{ value: 'sl', label: title }].concat(languages).map(language => (
-					<option
-						key={language.value}
-						value={language.value}
-						selected={selectedValue === language.value}
-						disabled={language.value === 'sl'}
-					>
+				{[{ value: 'sl', label: title }].concat(languages).map((language) => (
+					<option key={language.value} value={language.value} disabled={language.value === 'sl'}>
 						{language.label}
 					</option>
 				))}

@@ -1,7 +1,7 @@
 import { Value } from './Value';
 import { Swatch } from './Swatch';
 import { Range } from './Range';
-import { FacetType } from 'models/Facets/FacetType';
+import { FacetType } from './FacetType';
 
 export class Facet {
 	/** Unique identifier of the facet. */
@@ -144,8 +144,8 @@ export class Facet {
 	public constructor(init: Facet) {
 		Object.assign(this, init);
 
-		this.SwatchData = init.SwatchData.map(s => new Swatch(s));
-		this.Ranges = init.Ranges.map(r => new Range(r));
-		this.Values = init.Values.map(v => new Value(v));
+		this.SwatchData = init.SwatchData.map((s) => new Swatch(s));
+		this.Ranges = init.Ranges.map((r) => new Range(r));
+		this.Values = init.Values.map((v) => new Value(v));
 	}
 }

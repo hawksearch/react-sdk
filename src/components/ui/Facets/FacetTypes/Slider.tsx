@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { useFacet } from 'components/ui/Facets/Facet';
+import { useFacet } from '../Facet';
 import SliderDate from './SliderDate';
 import SliderNumeric from './SliderNumeric';
 

@@ -1,10 +1,11 @@
 .hawk__adjusted-keyword {
+	margin: 0 0 8px;
 	color: rgb(204, 0, 0);
-	b:nth-child(2) {
+	strong {
 		color: #000;
-		&:hover {
-			text-decoration: underline;
-			cursor: pointer;
-		}
 	}
+}
+
+.hawk__adjusted-keyword-original {
+	@include link-button;
 }

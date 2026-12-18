@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { PublicState } from 'rheostat';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
-import SliderNumericInputs from 'components/ui/Facets/SliderNumericInputs';
-const Rheostat = React.lazy(() => import(/* webpackChunkName: "rheostat" */ 'rheostat'));
+import { useHawksearch } from '../../../StoreProvider';
+import { useFacet } from '../Facet';
+import SliderNumericInputs from '../SliderNumericInputs';
+import RangeSlider, { RangeSliderState as PublicState } from '../RangeSlider';
 
-import { addToRangeFacets } from 'util/QueryString';
+import { addToRangeFacets } from '../../../../util/QueryString';
 
 function SliderNumeric() {
 	const {
@@ -139,29 +138,27 @@ function SliderNumeric() {
 	return (
 		<div className="hawk-facet-rail__facet-values">
 			<div className="hawk-facet-rail__facet-values-link">
-				<React.Suspense fallback={<div>Loading...</div>}>
-					<SliderNumericInputs
-						min={rangeMin}
-						max={rangeMax}
-						currencySymbol={currencySymbol}
-						isCurrency={isCurency}
-						values={[
-							minValue === undefined ? rangeStart : Math.max(minValue, rangeMin),
-							maxValue === undefined ? rangeEnd : Math.min(maxValue, rangeMax),
-						]}
-						onValueChange={onValueChange}
-						decimalPrecision={decimalPrecision}
-					/>
-					<Rheostat
-						min={rangeMin}
-						max={rangeMax}
-						values={[
-							Math.floor(minValue === undefined ? rangeStart : Math.max(minValue, rangeMin)),
-							Math.ceil(maxValue === undefined ? rangeEnd : Math.min(maxValue, rangeMax)),
-						]}
-						onChange={onSliderValueChange}
-					/>
-				</React.Suspense>
+				<SliderNumericInputs
+					min={rangeMin}
+					max={rangeMax}
+					currencySymbol={currencySymbol}
+					isCurrency={isCurency}
+					values={[
+						minValue === undefined ? rangeStart : Math.max(minValue, rangeMin),
+						maxValue === undefined ? rangeEnd : Math.min(maxValue, rangeMax),
+					]}
+					onValueChange={onValueChange}
+					decimalPrecision={decimalPrecision}
+				/>
+				<RangeSlider
+					min={rangeMin}
+					max={rangeMax}
+					values={[
+						Math.floor(minValue === undefined ? rangeStart : Math.max(minValue, rangeMin)),
+						Math.ceil(maxValue === undefined ? rangeEnd : Math.min(maxValue, rangeMax)),
+					]}
+					onChange={onSliderValueChange}
+				/>
 			</div>
 		</div>
 	);

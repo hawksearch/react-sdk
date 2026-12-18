@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
-import { LeftChevronSVG, RightChevronSVG } from 'components/svg';
+import { LeftChevronSVG, RightChevronSVG } from '../../../svg';
 
 interface PagerProps {
 	page: number;
@@ -12,6 +13,7 @@ interface PagerProps {
 function Pager({ page, totalPages, onPageChange }: PagerProps) {
 	const [inputValue, setInputValue] = useState<string | undefined>(undefined);
 	const [hasError, setHasError] = useState(false);
+	const { t } = useTranslation();
 
 	function goToPreviousPage() {
 		goToPage(page - 1);
@@ -63,10 +65,13 @@ function Pager({ page, totalPages, onPageChange }: PagerProps) {
 	}
 
 	function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-		const wantedPageNo = parseInt(event.currentTarget.value, 10);
-
+		// page numbers are whole and positive: block signs, decimals and exponents
+		if (['+', '-', '.', 'e', 'E'].includes(event.key)) {
+			event.preventDefault();
+			return;
+		}
 		if (event.key === 'Enter') {
-			goToPage(wantedPageNo);
+			goToPage(parseInt(event.currentTarget.value, 10));
 		}
 	}
 
@@ -74,30 +79,6 @@ function Pager({ page, totalPages, onPageChange }: PagerProps) {
 		if (Number(event.currentTarget.value) !== page) {
 			const wantedPageNo = parseInt(event.currentTarget.value, 10);
 			goToPage(wantedPageNo);
-		}
-	}
-
-	function onKeyPress(event: React.KeyboardEvent<HTMLInputElement>) {
-		const keyCode = event.keyCode || event.which;
-		const keyValue = String.fromCharCode(keyCode);
-		if (keyValue.match(/[+-.e]+/g)) {
-			event.preventDefault();
-		}
-	}
-
-	function onInput(event: React.KeyboardEvent<HTMLInputElement>) {
-		let wantedPageNo = parseInt(event.currentTarget.value, 10);
-
-		if (wantedPageNo > totalPages) {
-			wantedPageNo = totalPages;
-			event.currentTarget.value = '';
-			event.preventDefault();
-		}
-
-		if (wantedPageNo < 1) {
-			wantedPageNo = 1;
-			event.currentTarget.value = '';
-			event.preventDefault();
 		}
 	}
 
@@ -116,27 +97,25 @@ function Pager({ page, totalPages, onPageChange }: PagerProps) {
 
 	return (
 		<div className="hawk-pagination__controls">
-			<button className="hawk-pagination__item" onClick={goToPreviousPage}>
+			<button type="button" className="hawk-pagination__item" onClick={goToPreviousPage}>
 				<LeftChevronSVG class="hawk-pagination__left" />
-				<span className="visually-hidden">Previous page</span>
+				<span className="visually-hidden">{t('Previous page')}</span>
 			</button>
 			<input
 				type="number"
 				value={getInputValue()}
 				onChange={onChange}
-				onInput={onInput}
 				onKeyDown={onKeyDown}
-				onKeyPress={onKeyPress}
 				onBlur={onBlur}
 				min="1"
 				max={totalPages}
-				aria-label={`${getInputValue()} of ${totalPages}`}
+				aria-label={t('Page {{page}} of {{total}}', { page: getInputValue(), total: totalPages })}
 				className={hasError ? 'hawk-pagination__input error' : 'hawk-pagination__input'}
 			/>
 			<span className="hawk-pagination__total-text">&nbsp; of {totalPages}</span>
-			<button className="hawk-pagination__item" onClick={goToNextPage}>
+			<button type="button" className="hawk-pagination__item" onClick={goToNextPage}>
 				<RightChevronSVG class="hawk-pagination__right" />
-				<span className="visually-hidden">Next page</span>
+				<span className="visually-hidden">{t('Next page')}</span>
 			</button>
 		</div>
 	);

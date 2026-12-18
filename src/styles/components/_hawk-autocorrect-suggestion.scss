@@ -1,11 +1,17 @@
 .hawk-autocorrect-suggestion {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 12px;
+	margin: 0 0 16px;
+
 	h3 {
+		margin: 0;
 		color: rgb(204, 0, 0);
 		font-size: 16px;
 	}
-	span {
-		cursor: pointer;
-		margin-left: 5px;
-		text-decoration: underline;
-	}
+}
+
+.hawk-autocorrect-suggestion__keyword {
+	@include link-button;
 }

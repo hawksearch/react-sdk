@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
-import TestRenderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 
-import { useMergableState } from 'util/MergableState';
+import { useMergableState } from '../MergableState';
 
 describe('MergableState', () => {
 	class MergableStore {
@@ -26,10 +26,10 @@ describe('MergableState', () => {
 
 			return <div>{JSON.stringify(state)}</div>;
 		}
-		const renderer = TestRenderer.create(<MergableState />);
+		const { container } = render(<MergableState />);
 
 		// act & assert
-		expect(renderer.toJSON()).toMatchSnapshot();
+		expect(container.innerHTML).toMatchSnapshot();
 	});
 
 	it('merges new state', () => {
@@ -52,13 +52,10 @@ describe('MergableState', () => {
 			return <div>{JSON.stringify(state)}</div>;
 		}
 
-		const renderer = TestRenderer.create(<MergableState />);
-
-		// trigger an update so that the `useEffect` is triggered
-		renderer.update(<MergableState />);
+		const { container } = render(<MergableState />);
 
 		// assert
-		expect(renderer.toJSON()).toMatchSnapshot();
+		expect(container.innerHTML).toMatchSnapshot();
 	});
 
 	it('merges new state with function pattern', () => {
@@ -73,7 +70,7 @@ describe('MergableState', () => {
 
 			// act
 			useEffect(() => {
-				setState(prevState => {
+				setState((prevState) => {
 					return {
 						otherState: 'other value',
 					};
@@ -83,13 +80,10 @@ describe('MergableState', () => {
 			return <div>{JSON.stringify(state)}</div>;
 		}
 
-		const renderer = TestRenderer.create(<MergableState />);
-
-		// trigger an update so that the `useEffect` is triggered
-		renderer.update(<MergableState />);
+		const { container } = render(<MergableState />);
 
 		// assert
-		expect(renderer.toJSON()).toMatchSnapshot();
+		expect(container.innerHTML).toMatchSnapshot();
 	});
 
 	it('merges existing state', () => {
@@ -113,13 +107,10 @@ describe('MergableState', () => {
 			return <div>{JSON.stringify(state)}</div>;
 		}
 
-		const renderer = TestRenderer.create(<MergableState />);
-
-		// trigger an update so that the `useEffect` is triggered
-		renderer.update(<MergableState />);
+		const { container } = render(<MergableState />);
 
 		// assert
-		expect(renderer.toJSON()).toMatchSnapshot();
+		expect(container.innerHTML).toMatchSnapshot();
 	});
 
 	it('merges existing state with function pattern', () => {
@@ -135,7 +126,7 @@ describe('MergableState', () => {
 
 			// act
 			useEffect(() => {
-				setState(prevState => {
+				setState((prevState) => {
 					return {
 						otherState: 'other value',
 						initial: 'should be different',
@@ -147,13 +138,10 @@ describe('MergableState', () => {
 			return <div>{JSON.stringify(state)}</div>;
 		}
 
-		const renderer = TestRenderer.create(<MergableState />);
-
-		// trigger an update so that the `useEffect` is triggered
-		renderer.update(<MergableState />);
+		const { container } = render(<MergableState />);
 
 		// assert
-		expect(renderer.toJSON()).toMatchSnapshot();
+		expect(container.innerHTML).toMatchSnapshot();
 	});
 
 	it('merges existing state multiple times', () => {
@@ -181,13 +169,10 @@ describe('MergableState', () => {
 			return <div>{JSON.stringify(state)}</div>;
 		}
 
-		const renderer = TestRenderer.create(<MergableState />);
-
-		// trigger an update so that the `useEffect` is triggered
-		renderer.update(<MergableState />);
+		const { container } = render(<MergableState />);
 
 		// assert
-		expect(renderer.toJSON()).toMatchSnapshot();
+		expect(container.innerHTML).toMatchSnapshot();
 	});
 
 	it('retains methods on the state object', () => {
@@ -228,12 +213,9 @@ describe('MergableState', () => {
 			);
 		}
 
-		const renderer = TestRenderer.create(<MergableState />);
-
-		// trigger an update so that the `useEffect` is triggered
-		renderer.update(<MergableState />);
+		const { container } = render(<MergableState />);
 
 		// assert
-		expect(renderer.toJSON()).toMatchSnapshot();
+		expect(container.innerHTML).toMatchSnapshot();
 	});
 });

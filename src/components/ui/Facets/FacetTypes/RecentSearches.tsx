@@ -1,10 +1,12 @@
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
-import { useHawksearch } from 'components/StoreProvider';
-import { useHawkConfig } from 'components/ConfigProvider';
-import { useFacet } from 'components/ui/Facets/Facet';
-import { deleteCookie, getCookie, getParsedObject } from 'helpers/utils';
+import { useHawksearch } from '../../../StoreProvider';
+import { useHawkConfig } from '../../../ConfigProvider';
+import { useFacet } from '../Facet';
+import { deleteCookie, getCookie, getParsedObject } from '../../../../helpers/utils';
 
 function RecentSearches() {
+	const { t } = useTranslation();
 	const { facet } = useFacet();
 	const {
 		actor,
@@ -57,10 +59,12 @@ function RecentSearches() {
 							</div>
 						);
 					})}
-					<button onClick={() => clearRecentSearch()}>Clear All</button>
+					<button type="button" onClick={() => clearRecentSearch()}>
+						{t('Clear All')}
+					</button>
 				</div>
 			) : (
-				<div>Recent searches are empty</div>
+				<div>{t('Recent searches are empty')}</div>
 			)}
 		</div>
 	);

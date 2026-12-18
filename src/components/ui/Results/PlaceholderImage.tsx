@@ -1,5 +1,5 @@
 import React from 'react';
-import PlaceHolderSVG from 'components/svg/PlaceholderSVG';
+import PlaceHolderSVG from '../../svg/PlaceholderSVG';
 
 export interface PlaceholderImageProps {
 	/** Whether or not to display a spinner in the center of the placeholder. */

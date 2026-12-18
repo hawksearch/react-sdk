@@ -1,9 +1,9 @@
 import React from 'react';
 
-import { useHawksearch } from 'components/StoreProvider';
-import { ContentType } from 'models/Search/ContentType';
+import { useHawksearch } from '../../StoreProvider';
+import { ContentType } from '../../../models/Search/ContentType';
 import { PageContentItem } from '../../../models/Search/Merchandising';
-import { default as TrackingEvent } from 'components/TrackingEvent';
+import { default as TrackingEvent } from '../../TrackingEvent';
 
 export interface MerchandisingBannerProps {
 	BannerZone: string;
@@ -21,11 +21,11 @@ function MerchandisingBanner({ BannerZone }: MerchandisingBannerProps) {
 	} = useHawksearch();
 
 	let matchedMerchandisingItems: PageContentItem[] = searchResults
-		? searchResults.Merchandising.Items.filter(i => i.Zone === BannerZone)
+		? searchResults.Merchandising.Items.filter((i) => i.Zone === BannerZone)
 		: [];
 
 	matchedMerchandisingItems = matchedMerchandisingItems.concat(
-		searchResults ? searchResults.FeaturedItems.Items.filter(i => i.Zone === BannerZone) : []
+		searchResults ? searchResults.FeaturedItems.Items.filter((i) => i.Zone === BannerZone) : []
 	);
 	function getBannerHtml(matchedMerchandisingItem: PageContentItem) {
 		return { __html: matchedMerchandisingItem.Output };

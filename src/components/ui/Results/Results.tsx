@@ -1,13 +1,15 @@
 import React from 'react';
-import { useHawksearch } from 'components/StoreProvider';
-import ToolRow from 'components/ui/Results/ToolRow';
-import ResultListing from 'components/ui/Results/ResultListing';
-import Selections from 'components/ui/Facets/Selections';
-import { default as DefaultResultItem, ResultItemProps } from 'components/ui/Results/ResultItem';
-import SearchResultsLabel from 'components/ui/Facets/SearchResultsLabel';
+import { useHawksearch } from '../../StoreProvider';
+import ToolRow from './ToolRow';
+import ResultListing from './ResultListing';
+import Selections from '../Facets/Selections';
+import { default as DefaultResultItem, ResultItemProps } from './ResultItem';
+import SearchResultsLabel from '../Facets/SearchResultsLabel';
 import { useTranslation } from 'react-i18next';
 import MerchandisingBanner from './MerchandisingBanner';
 import Tabs from './Tabs';
+import AdjustedKeyword from '../AdjustedKeyword';
+import AutoCorrectSuggestion from '../AutoCorrect/AutoCorrectSuggestion';
 
 export interface ResultsProps {
 	ResultItem?: React.ComponentType<ResultItemProps>;
@@ -18,20 +20,31 @@ function Results({ ResultItem = DefaultResultItem }: ResultsProps) {
 		store: { isLoading, searchResults, requestError },
 	} = useHawksearch();
 
-	const { t, i18n } = useTranslation();
+	const { t } = useTranslation();
 
 	if (requestError) {
-		return <span>An error occurred while searching for your results. Please contact the site administrator.</span>;
+		return (
+			<p className="hawk-results__error" role="alert">
+				{t('An error occurred while searching for your results. Please contact the site administrator.')}
+			</p>
+		);
 	}
 
 	// end of overrides
 	if ((!searchResults || searchResults.Results.length === 0) && !isLoading) {
-		return <span>{t('No Results')}</span>;
+		return (
+			<div className="hawk-results hawk-results--empty">
+				<p className="hawk-results__no-results">{t('No Results')}</p>
+				<AutoCorrectSuggestion />
+			</div>
+		);
 	}
 
 	return (
 		<div className="hawk-results">
 			<SearchResultsLabel />
+			<AdjustedKeyword />
+			<AutoCorrectSuggestion />
 
 			<div className="hawk-preview__bannerTop">
 				<MerchandisingBanner BannerZone="Top" />
