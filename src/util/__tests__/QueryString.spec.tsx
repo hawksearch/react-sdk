@@ -1,4 +1,11 @@
-import { parseSearchQueryString, getSearchQueryString, landingPageUrl, parseLocation } from '../QueryString';
+import {
+	parseSearchQueryString,
+	getSearchQueryString,
+	landingPageUrl,
+	parseLocation,
+	otherLandingPageUrl,
+	isUnknownLandingPage,
+} from '../QueryString';
 import { Request } from '../../models/Search';
 
 describe('parseSearchQueryString', () => {
@@ -150,5 +157,26 @@ describe('parseLocation', () => {
 		const request = parseLocation({ pathname: '/search/lighting/', search: '?keyword=lamp' }, '/search');
 		expect(request.Keyword).toBe('lamp');
 		expect(request.CustomUrl).toBe('/lighting/');
+	});
+});
+
+describe('otherLandingPageUrl', () => {
+	it('adds or removes the trailing slash', () => {
+		expect(otherLandingPageUrl('/lighting')).toBe('/lighting/');
+		expect(otherLandingPageUrl('/lighting/')).toBe('/lighting');
+		expect(otherLandingPageUrl('/a/b//')).toBe('/a/b');
+	});
+});
+
+describe('isUnknownLandingPage', () => {
+	it('is an answer with no page name, no heading and no results', () => {
+		expect(isUnknownLandingPage({ Pagination: { NofResults: 0 } })).toBe(true);
+		expect(isUnknownLandingPage({})).toBe(true);
+	});
+
+	it('is not a real page, even an empty one', () => {
+		expect(isUnknownLandingPage({ Name: 'Lighting', Pagination: { NofResults: 0 } })).toBe(false);
+		expect(isUnknownLandingPage({ PageHeading: 'Lighting' })).toBe(false);
+		expect(isUnknownLandingPage({ Pagination: { NofResults: 205 } })).toBe(false);
 	});
 });

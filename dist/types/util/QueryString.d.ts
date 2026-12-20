@@ -9,6 +9,22 @@ export declare function addToRangeFacets(facetName: string): void;
  */
 export declare function landingPageUrl(pathname: string, siteDirectory: string): string | undefined;
 /**
+ * The same landing page address with the trailing slash added or removed ("/lighting" ↔ "/lighting/"). Workbench
+ * custom URLs usually end in "/", but some sites drop it (Next.js does by default) and some engines' pages have none.
+ */
+export declare function otherLandingPageUrl(customUrl: string): string;
+/**
+ * True when HawkSearch didn't recognise the landing page: it answers an unknown custom URL with success, no results
+ * and no page name or heading.
+ */
+export declare function isUnknownLandingPage(response: {
+    Name?: string;
+    PageHeading?: string;
+    Pagination?: {
+        NofResults?: number;
+    };
+}): boolean;
+/**
  * Turns the page's address into a search request: the query string (keyword, facets, page…) plus the landing
  * page's custom URL when the path is under the search page.
  * @param location The page's location.

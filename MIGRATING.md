@@ -1,6 +1,6 @@
 # Moving from react-hawksearch to @hawksearch/react 2.0
 
-1. **Install:** `npm uninstall react-hawksearch` and `npm install github:hawksearch/react-sdk#v2.0.0`.
+1. **Install:** `npm uninstall react-hawksearch` and `npm install github:hawksearch/react-sdk#v2.0.1`.
 2. **Imports:** `from 'react-hawksearch'` → `from '@hawksearch/react'`. Styles:
    `import 'react-hawksearch/dist/esm/react-hawksearch.css'` → `import '@hawksearch/react/style.css'`.
 3. **Remove the workarounds** the old package needed:

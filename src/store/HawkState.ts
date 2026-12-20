@@ -6,7 +6,7 @@ import { createGuid, getCookie, getVisitExpiry, getVisitorExpiry, setCookie, set
 import { ClientSelectionValue } from './ClientSelections';
 import { FacetType } from '../models/Facets/FacetType';
 import HawkClient, { isAbortError } from '../net/HawkClient';
-import { parseLocation } from '../util/QueryString';
+import { isUnknownLandingPage, otherLandingPageUrl, parseLocation } from '../util/QueryString';
 import { useEffect } from 'react';
 import { useHawkConfig } from '../components/ConfigProvider';
 import { useMergableState } from '../util/MergableState';
@@ -193,6 +193,23 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 			console.error('Search result error:', searchResults);
 			setStore({ requestError: true, isLoading: false });
 			return;
+		}
+
+		// An unknown landing page address: try it once with the trailing slash added or removed
+		if (searchParams.CustomUrl && isUnknownLandingPage(searchResults)) {
+			try {
+				const retry = await client.search(
+					{ ...searchParams, CustomUrl: otherLandingPageUrl(searchParams.CustomUrl) } as Request,
+					signal
+				);
+				if (retry && retry.Success && !isUnknownLandingPage(retry)) {
+					searchResults = retry;
+				}
+			} catch (error) {
+				if (isAbortError(error)) {
+					return;
+				}
+			}
 		}
 
 		// A keyword redirect set up in the Workbench (Merchandising › Redirects)
