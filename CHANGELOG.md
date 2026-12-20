@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.0.1 (2026-12-19)
+
+### Fixed
+- Next.js and other server-rendered sites: `Hawksearch` rendered on the server, where it read the page address
+  (`location` doesn't exist there) and made a random id; Next.js 16 stopped the build. It now renders in the browser
+  only, and on the server renders nothing or the new `fallback` prop. Server HTML hydrates without mismatches. Sites
+  rendered only in the browser see no change.
+- Landing pages whose address lacks the Workbench's trailing slash (`/search/lighting`, Next.js's default) found
+  nothing. An unknown landing page address is now tried once more with the slash added or removed.
+- The page-load event was sent only once per browser tab, so client-side navigation (Next.js links) sent none for
+  later pages. It is now sent once per page address.
+- The widget id comes from React's `useId`.
+
 ## 2.0.0 (2026-12-18)
 
 First release as `@hawksearch/react`, from `react-hawksearch` (tag `latest`). See [MIGRATING.md](MIGRATING.md).

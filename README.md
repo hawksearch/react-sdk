@@ -11,10 +11,10 @@ landing pages, spelling suggestions and tracking.
 ## Install
 
 ```sh
-npm install github:hawksearch/react-sdk#v2.0.0
+npm install github:hawksearch/react-sdk#v2.0.1
 ```
 
-The package is installed from this repository (tag `v2.0.0`), under the name `@hawksearch/react`.
+The package is installed from this repository (tag `v2.0.1`), under the name `@hawksearch/react`.
 
 ## A search page
 
@@ -53,6 +53,19 @@ export default function SearchPage() {
   the click event. Leave out `trackEventUrl` to send nothing.
 - A search box on every other page: `<Hawksearch config={config}><GlobalSearchBox /></Hawksearch>`. Enter or a
   suggestion opens the search page.
+
+## Next.js and other server-rendered sites
+
+Put the search page in a client component (`'use client'` at the top of the file) and use the components as above.
+`Hawksearch` renders in the browser only: on the server it renders nothing, or its `fallback`:
+
+```jsx
+<Hawksearch config={config} fallback={<p>Loading search…</p>}>
+```
+
+Landing page addresses work with or without the trailing slash (`/search/lighting` and `/search/lighting/`), so
+Next.js's default address style needs no setting. Results are fetched in the browser: landing pages you want search
+engines to index need their content rendered on the server.
 
 The Client GUID is the engine's public search key and fine in browser code. Never put an indexing or dashboard API key
 in front-end code.

@@ -106,6 +106,26 @@ export function landingPageUrl(pathname: string, siteDirectory: string): string 
 }
 
 /**
+ * The same landing page address with the trailing slash added or removed ("/lighting" ↔ "/lighting/"). Workbench
+ * custom URLs usually end in "/", but some sites drop it (Next.js does by default) and some engines' pages have none.
+ */
+export function otherLandingPageUrl(customUrl: string): string {
+	return customUrl.endsWith('/') ? customUrl.replace(/\/+$/, '') : customUrl + '/';
+}
+
+/**
+ * True when HawkSearch didn't recognise the landing page: it answers an unknown custom URL with success, no results
+ * and no page name or heading.
+ */
+export function isUnknownLandingPage(response: {
+	Name?: string;
+	PageHeading?: string;
+	Pagination?: { NofResults?: number };
+}): boolean {
+	return !response.Name && !response.PageHeading && !(response.Pagination && response.Pagination.NofResults);
+}
+
+/**
  * Turns the page's address into a search request: the query string (keyword, facets, page…) plus the landing
  * page's custom URL when the path is under the search page.
  * @param location The page's location.
