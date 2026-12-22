@@ -11,10 +11,10 @@ landing pages, spelling suggestions and tracking.
 ## Install
 
 ```sh
-npm install github:hawksearch/react-sdk#v2.0.1
+npm install github:hawksearch/react-sdk#v2.0.2
 ```
 
-The package is installed from this repository (tag `v2.0.1`), under the name `@hawksearch/react`.
+The package is installed from this repository (tag `v2.0.2`), under the name `@hawksearch/react`.
 
 ## A search page
 

@@ -4,7 +4,7 @@ import { absoluteUrl, DEFAULT_RESULT_FIELDS } from './ResultFields';
 interface SuggestionItem {
 	Url?: string;
 	Thumb?: string | { Url?: string };
-	Results?: { Document?: { [field: string]: any[] } };
+	Results?: { DocId?: string; Document?: { [field: string]: any[] } };
 }
 
 function documentValue(item: SuggestionItem, fields: string | string[] | undefined): string | undefined {
@@ -48,4 +48,15 @@ export function suggestionUrl(item: SuggestionItem, config?: HawksearchConfig): 
 		item.Url ||
 		documentValue(item, (config && config.resultFields && config.resultFields.url) || DEFAULT_RESULT_FIELDS.url);
 	return absoluteUrl(address, config && config.websiteUrl);
+}
+
+/**
+ * The unique ID of a product suggestion, for the trending-item click event. Autocomplete answers have no `DocId`,
+ * so it comes from the `resultFields.id` field of the full result (DisplayFullResponse); undefined if there is none.
+ */
+export function suggestionItemId(item: SuggestionItem, config?: HawksearchConfig): string | undefined {
+	if (item.Results && item.Results.DocId) {
+		return item.Results.DocId;
+	}
+	return documentValue(item, (config && config.resultFields && config.resultFields.id) || DEFAULT_RESULT_FIELDS.id);
 }

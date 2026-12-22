@@ -386,6 +386,11 @@ class TrackingEvent {
 	}
 
 	private writeAutoCompleteClick(keyword, suggestType, name, url) {
+		// Instant Engage: nothing was typed. The Tracking API requires Keyword (an empty one gets HTTP 400); the
+		// trending item and trending category events record these clicks.
+		if (!keyword || !String(keyword).trim()) {
+			return;
+		}
 		const pl = {
 			EventType: E_T.autoCompleteClick,
 			EventData: btoa(
@@ -415,6 +420,10 @@ class TrackingEvent {
 	}
 
 	private writeAutoCompleteItemClick(itemId, url) {
+		// ItemId is required (HTTP 400 without it): see resultFields.id
+		if (!itemId) {
+			return;
+		}
 		const pl = {
 			EventType: E_T.autoCompleteItemClick,
 			EventData: btoa(

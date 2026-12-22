@@ -27,6 +27,11 @@ export interface ResultFields {
 	image?: string | string[];
 	/** A line under the title. Default: none. */
 	description?: string | string[];
+	/**
+	 * The item's unique ID (the engine's primary key). Autocomplete answers don't include `DocId`, so the Instant
+	 * Engage trending-item click event reads the ID from this field. Default: `['id', 'key']`.
+	 */
+	id?: string | string[];
 }
 
 export interface HawksearchConfig {

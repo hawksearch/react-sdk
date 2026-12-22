@@ -461,6 +461,7 @@ var C = /* @__PURE__ */ function(e) {
 		this.mr(i);
 	}
 	writeAutoCompleteClick(e, t, n, r) {
+		if (!e || !String(e).trim()) return;
 		let i = {
 			EventType: 11,
 			EventData: btoa(JSON.stringify({
@@ -484,6 +485,7 @@ var C = /* @__PURE__ */ function(e) {
 		this.mr(r);
 	}
 	writeAutoCompleteItemClick(e, t) {
+		if (!e) return;
 		let n = {
 			EventType: 18,
 			EventData: btoa(JSON.stringify({
@@ -1052,7 +1054,8 @@ var G = /* @__PURE__ */ function(e) {
 		"imageurl",
 		"thumbnail"
 	],
-	description: void 0
+	description: void 0,
+	id: ["id", "key"]
 };
 function ii(e, t) {
 	if (t) for (let n of Array.isArray(t) ? t : [t]) {
@@ -1154,7 +1157,9 @@ function aa({ t: e, products: t, ProductHeading: n, getItemProps: r, redirectIte
 				onClick: () => {
 					let t = si(e, l);
 					e.IsRecommended && I.track("autocompleteitemclick", {
-						itemId: e.Results && e.Results.DocId,
+						itemId: function(e, t) {
+							return e.Results && e.Results.DocId ? e.Results.DocId : ai(e, t && t.resultFields && t.resultFields.id || ri.id);
+						}(e, l),
 						url: t
 					}), I.track("autocompleteclick", {
 						keyword: s.inputValue,
