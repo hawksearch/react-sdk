@@ -4,7 +4,7 @@ import { ResponseProps } from '../../../models/Autocomplete/Response';
 import { Suggestion } from '../../../models/Autocomplete/Suggestion';
 import { AutocompleteResponse } from '../../../models/Autocomplete/AutocompleteResponse';
 import TrackingEvent from '../../TrackingEvent';
-import { suggestionImage, suggestionUrl } from '../../../util/Suggestions';
+import { suggestionImage, suggestionItemId, suggestionUrl } from '../../../util/Suggestions';
 import { decodeEntities } from '../../../util/ResultFields';
 import { useHawksearch } from '../../StoreProvider';
 import { useHawkConfig } from '../../ConfigProvider';
@@ -81,7 +81,7 @@ function ProductsComponent({
 									const url = suggestionUrl(item, config);
 									if (item.IsRecommended) {
 										TrackingEvent.track('autocompleteitemclick', {
-											itemId: item.Results && item.Results.DocId,
+											itemId: suggestionItemId(item, config),
 											url,
 										});
 									}

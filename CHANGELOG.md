@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.2 (2026-12-22)
+
+### Fixed
+- Instant Engage (`showSuggestionsOnFocus`) clicks were rejected by the Tracking API (HTTP 400). The trending-item
+  click event had no `ItemId`: autocomplete answers have no `DocId`, so the ID now comes from the new
+  `resultFields.id` field (default `id`, then `key`). The autocomplete click event was sent with an empty `Keyword`
+  when nothing had been typed; it's now left out then, and the trending-item and trending-category events record
+  those clicks.
+- On phones the facet rail (z-index 100) showed through the HawkSearch Assistant window (z-index 50). It's now 40:
+  still above the results.
+- Next.js links from one search page address to another (e.g. from `/search?keyword=breaker` to the landing page
+  `/search/lighting`) searched with the old address's keyword: React renders the new page before Next.js changes the
+  address, and `Hawksearch` read the address while rendering. It now reads it once the page is committed.
+
 ## 2.0.1 (2026-12-19)
 
 ### Fixed

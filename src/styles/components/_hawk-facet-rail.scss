@@ -2,7 +2,8 @@
 	border: 1px solid $primary;
 	background-color: $grey2;
 	width: 100%;
-	z-index: 100;
+	// Above the results (10), below overlays such as the HawkSearch Assistant widget (50) and suggestions (110)
+	z-index: 40;
 
 	@include md {
 		width: auto;

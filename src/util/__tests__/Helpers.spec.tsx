@@ -1,5 +1,5 @@
 import { absoluteUrl, decodeEntities, firstValue, resultField } from '../ResultFields';
-import { suggestionImage, suggestionUrl } from '../Suggestions';
+import { suggestionImage, suggestionItemId, suggestionUrl } from '../Suggestions';
 import { formatNumber, parseNumber } from '../../components/ui/Facets/SliderNumericInputs';
 import { toDateTimeLocal } from '../Dates';
 import { isSearchPagePath, withDefaults } from '../Config';
@@ -96,5 +96,26 @@ describe('configuration', () => {
 		expect(isSearchPagePath('/search', '/search')).toBe(true);
 		expect(isSearchPagePath('/search/lighting/', '/search')).toBe(true);
 		expect(isSearchPagePath('/about/', '/search')).toBe(false);
+	});
+});
+
+describe('suggestion item id (Instant Engage trending-item clicks)', () => {
+	// made-up suggestions: autocomplete answers have no DocId, only the full Document
+	const withKey = { ProductName: 'Lamp', Results: { Document: { key: ['126'], name: ['Lamp'] } } };
+	const withId = { ProductName: 'Lamp', Results: { Document: { id: ['Item_1'], key: ['126'] } } };
+
+	it('reads id, then key, by default', () => {
+		expect(suggestionItemId(withId)).toBe('Item_1');
+		expect(suggestionItemId(withKey)).toBe('126');
+	});
+
+	it('uses DocId when there is one, and resultFields.id when set', () => {
+		expect(suggestionItemId({ Results: { DocId: 'd1', Document: { key: ['126'] } } })).toBe('d1');
+		const config = { clientGuid: 'x', apiUrl: 'y', resultFields: { id: 'sku' } };
+		expect(suggestionItemId({ Results: { Document: { sku: ['S-1'], id: ['Item_1'] } } }, config)).toBe('S-1');
+	});
+
+	it('is undefined without a full result', () => {
+		expect(suggestionItemId({ ProductName: 'Lamp' } as any)).toBeUndefined();
 	});
 });

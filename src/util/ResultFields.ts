@@ -6,6 +6,7 @@ export const DEFAULT_RESULT_FIELDS: Required<Omit<ResultFields, 'description'>> 
 	url: ['url', 'link'],
 	image: ['image', 'imageurl', 'thumbnail'],
 	description: undefined,
+	id: ['id', 'key'],
 };
 
 /** The first of the given fields that has a value on this result. */
