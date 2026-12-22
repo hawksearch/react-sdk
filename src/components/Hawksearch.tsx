@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useState, useSyncExternalStore } from 'react';
+import React, { useId, useLayoutEffect, useMemo, useState, useSyncExternalStore } from 'react';
 
 import ConfigProvider from './ConfigProvider';
 import StoreProvider from './StoreProvider';
@@ -56,15 +56,16 @@ function HawksearchInBrowser(props: HawksearchProps) {
 	// Tracking settings are shared by every widget on the page
 	TrackingEvent.configure(config);
 
-	const onSearchPage = isSearchPagePath(location.pathname, config.siteDirectory || '');
-	const [initialSearch] = useState<Partial<Request>>(() => {
-		if (props.initialSearch) {
-			return props.initialSearch;
-		}
-		return onSearchPage ? parseLocation(location, config.siteDirectory || '') : {};
-	});
+	// The first search, from the address. It is read once the page is committed, not while rendering: with
+	// client-side navigation (Next.js links) React renders the new page before the address changes.
+	const [initialSearch, setInitialSearch] = useState<Partial<Request> | null>(props.initialSearch ?? null);
 
-	useEffect(() => {
+	useLayoutEffect(() => {
+		const onSearchPage = isSearchPagePath(location.pathname, config.siteDirectory || '');
+		if (!props.initialSearch) {
+			setInitialSearch(onSearchPage ? parseLocation(location, config.siteDirectory || '') : {});
+		}
+
 		// The page-load event, once per page, from the search page or a landing page
 		const page = location.pathname + location.search;
 		if (!onSearchPage || config.trackPageLoad === false || pageLoadSentFor === page) {
@@ -74,6 +75,10 @@ function HawksearchInBrowser(props: HawksearchProps) {
 		const isLanding = Boolean(landingPageUrl(location.pathname, config.siteDirectory || ''));
 		TrackingEvent.track('pageload', { pageType: isLanding ? 'landing' : 'custom' });
 	}, []);
+
+	if (!initialSearch) {
+		return <>{props.fallback ?? null}</>;
+	}
 
 	return (
 		<ConfigProvider config={props.config}>

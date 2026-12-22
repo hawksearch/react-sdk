@@ -10,6 +10,9 @@
   those clicks.
 - On phones the facet rail (z-index 100) showed through the HawkSearch Assistant window (z-index 50). It's now 40:
   still above the results.
+- Next.js links from one search page address to another (e.g. from `/search?keyword=breaker` to the landing page
+  `/search/lighting`) searched with the old address's keyword: React renders the new page before Next.js changes the
+  address, and `Hawksearch` read the address while rendering. It now reads it once the page is committed.
 
 ## 2.0.1 (2026-12-19)
 
