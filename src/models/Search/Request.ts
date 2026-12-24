@@ -2,6 +2,13 @@ import { ClientData } from './ClientData';
 import { SmartBar } from './SmartBar';
 import { VariantOptions } from './VariantOptions';
 
+/**
+ * The kind of search (Smart Search). `DefaultSearch` is the keyword search. `ConceptSearch` matches the meaning of the
+ * words, `UnifiedSearch` combines keyword and concept results, and `ImageSearch` finds items that look like an image
+ * (`ImageData`) or a description of one (`Keyword`). Each needs to be turned on for the engine.
+ */
+export type RequestType = 'DefaultSearch' | 'ConceptSearch' | 'UnifiedSearch' | 'ImageSearch';
+
 export class Request {
 	/**
 	 * API Client Guid. Usually comes from the "Tracking Key" in the "Account Info" section of the hawk dashboard.
@@ -124,6 +131,15 @@ export class Request {
 	public negativeFacetValuePrefix?: string;
 	public IsAutocompleteRecommendationEnabled?: boolean;
 	public Language?: string;
+
+	/** The kind of search. Default: `DefaultSearch` (or the `requestType` setting). */
+	public RequestType?: RequestType;
+
+	/**
+	 * The image to search with, as a data URL (`data:image/jpeg;base64,…`), with `RequestType: 'ImageSearch'`.
+	 * `imageToDataUrl()` makes one from a file and shrinks it first.
+	 */
+	public ImageData?: string;
 }
 
 export interface FacetSelections {

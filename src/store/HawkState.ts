@@ -154,7 +154,16 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 			SearchWithin: store.pendingSearch.SearchWithin
 				? safeDecode(safeDecode(store.pendingSearch.SearchWithin))
 				: store.pendingSearch.SearchWithin,
+			RequestType: store.pendingSearch.RequestType || config.requestType,
 		};
+
+		if (searchParams.RequestType !== 'ImageSearch') {
+			// an image only belongs to an image search
+			delete searchParams.ImageData;
+		}
+		if (!searchParams.RequestType || searchParams.RequestType === 'DefaultSearch') {
+			delete searchParams.RequestType;
+		}
 
 		if (parsedLocation.CustomUrl) {
 			searchParams.CustomUrl = parsedLocation.CustomUrl;
@@ -289,6 +298,11 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 				pendingSearch: removeSearchParams ? pendingSearch : { ...prevState.pendingSearch, ...pendingSearch },
 				doHistory,
 			};
+
+			// a keyword search needs no request type (nor one in the address), unless the site made another the default
+			if (newState.pendingSearch.RequestType === 'DefaultSearch' && !config.requestType) {
+				newState.pendingSearch = { ...newState.pendingSearch, RequestType: undefined };
+			}
 
 			if (newState.pendingSearch.Keyword === '') {
 				newState.pendingSearch.Keyword = undefined;

@@ -5,6 +5,7 @@ import { useHawksearch } from '../../StoreProvider';
 import SearchBoxBase from './SearchBoxBase';
 import { Product } from '../../../models/Autocomplete';
 import { CustomSuggestionListProps } from '../AutoComplete/CustomSuggestionList';
+import { RequestType } from '../../../models/Search/Request';
 
 /**
  * This component is the search input box (with autosuggest) that should be utilized on search pages. For a simple
@@ -13,9 +14,14 @@ import { CustomSuggestionListProps } from '../AutoComplete/CustomSuggestionList'
 
 interface SearchBoxProps {
 	SuggestionList?: React.ComponentType<CustomSuggestionListProps>;
+	/**
+	 * The kind of search this box runs (Smart Search), for example `'ConceptSearch'`. Default: the `requestType`
+	 * setting, or a keyword search.
+	 */
+	requestType?: RequestType;
 }
 
-function SearchBox({ SuggestionList }: SearchBoxProps) {
+function SearchBox({ SuggestionList, requestType }: SearchBoxProps) {
 	const { store, actor } = useHawksearch();
 
 	function handleSubmit(event: React.KeyboardEvent<HTMLInputElement>, downshift: ControllerStateAndHelpers<Product>) {
@@ -25,6 +31,7 @@ function SearchBox({ SuggestionList }: SearchBoxProps) {
 				{
 					Keyword: encodeURIComponent(event.currentTarget.value),
 					IgnoreSpellcheck: false,
+					RequestType: requestType,
 				},
 				true,
 				true
@@ -40,6 +47,7 @@ function SearchBox({ SuggestionList }: SearchBoxProps) {
 				PageId: undefined,
 				CustomUrl: undefined,
 				Keyword: inputValue || '',
+				RequestType: requestType,
 			},
 			true,
 			true

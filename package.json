@@ -1,6 +1,6 @@
 {
 	"name": "@hawksearch/react",
-	"version": "2.0.2",
+	"version": "2.0.3",
 	"description": "HawkSearch React SDK for websites",
 	"license": "Apache-2.0",
 	"repository": {

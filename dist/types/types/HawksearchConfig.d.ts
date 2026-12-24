@@ -1,5 +1,6 @@
 import { FacetComponent } from './FacetComponent';
 import { SuggestionStrategyMatch } from '../models/Autocomplete/Suggestion';
+import { RequestType } from '../models/Search/Request';
 /** The event names `trackConfig` accepts. */
 export type TrackEventName = 'Click' | 'Search' | 'PageLoad' | 'Sale' | 'Add2Cart' | 'Add2CartMultiple' | 'Rate' | 'RecommendationClick' | 'BannerClick' | 'BannerImpression' | 'AutocompleteClick' | 'AutoCompleteItemClick' | 'AutoCompleteCategoryClick';
 /** Index fields the default result card shows. Each entry is a field name, or a list tried in order. */
@@ -53,6 +54,11 @@ export interface HawksearchConfig {
      * Set to false to keep them. Default: true.
      */
     removeSearchParams?: boolean;
+    /**
+     * The kind of search for keyword searches that don't name one, for example `'UnifiedSearch'` to use Unified Search
+     * everywhere. The engine must have it turned on. Default: `'DefaultSearch'` (keyword search).
+     */
+    requestType?: RequestType;
     /** Milliseconds between the last key press and the suggestions call. Default: 200. */
     autocompleteDebounce?: number;
     /** Show suggestions (popular searches, trending items) when the empty search box gets focus. Default: false. */

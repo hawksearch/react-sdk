@@ -1,4 +1,5 @@
 import { FacetSelections, Request } from '../models/Search/Request';
+import { recallImage, rememberImage, toRequestType } from './SmartSearch';
 
 /** Represents parts of the browser query string that are fixed and are always single strings. */
 
@@ -15,6 +16,8 @@ enum DefaultParams {
 	indexName = 'indexName',
 	ignoreSpellcheck = 'ignoreSpellcheck',
 	language = 'language',
+	requestType = 'requestType',
+	image = 'image',
 }
 
 type DefaultParsed = {
@@ -151,10 +154,20 @@ export function parseSearchQueryString(search: string): Partial<Request> {
 	const { defaul, facet } = parseQueryStringToObject(search);
 
 	// extract out components, including facet selections
-	const { keyword, sort, pg, mpp, lp, PageId, lpurl, searchWithin, indexName, ignoreSpellcheck } = defaul;
+	const { keyword, sort, pg, mpp, lp, PageId, lpurl, searchWithin, indexName, ignoreSpellcheck, requestType, image } =
+		defaul;
 
 	// ignore landing pages if keyword is passed
 	const pageId = lp || PageId;
+
+	// Smart Search: the image itself isn't in the address, only its id (see rememberImage)
+	let RequestType = toRequestType(requestType);
+	const ImageData = RequestType === 'ImageSearch' ? recallImage(image) : undefined;
+	if (RequestType === 'ImageSearch' && !ImageData && !keyword) {
+		// the image is gone (another tab, or the tab was closed): show the normal results instead
+		RequestType = undefined;
+	}
+
 	return {
 		Keyword: lpurl || pageId ? '' : keyword,
 		SortBy: sort,
@@ -166,6 +179,8 @@ export function parseSearchQueryString(search: string): Partial<Request> {
 		FacetSelections: facet,
 		IndexName: indexName,
 		IgnoreSpellcheck: ignoreSpellcheck ? ignoreSpellcheck === 'true' : undefined,
+		RequestType,
+		ImageData,
 	};
 }
 
@@ -245,6 +260,11 @@ export function getSearchQueryString(searchRequest: Partial<Request>) {
 				!searchRequest.IgnoreSpellcheck || !searchRequest.IgnoreSpellcheck
 					? undefined
 					: String(searchRequest.IgnoreSpellcheck),
+			requestType: searchRequest.RequestType,
+			image:
+				searchRequest.RequestType === 'ImageSearch' && searchRequest.ImageData
+					? rememberImage(searchRequest.ImageData)
+					: undefined,
 		},
 		facet: {
 			...searchRequest.FacetSelections,

@@ -57,6 +57,11 @@ export { default as AutoCorrectSuggestion } from './components/ui/AutoCorrect/Au
 export { default as RelatedSearch } from './components/ui/RelatedSearch';
 export { default as LanguageSelector } from './components/ui/LanguageSelector';
 
+// Smart Search
+export { imageToDataUrl } from './util/SmartSearch';
+export type { ImageOptions } from './util/SmartSearch';
+export type { RequestType } from './models/Search/Request';
+
 // landing pages
 export { default as CustomPageHtml } from './components/ui/CustomPage/CustomPageHtml';
 
