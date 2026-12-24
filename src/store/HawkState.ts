@@ -299,6 +299,11 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 				doHistory,
 			};
 
+			// a keyword search needs no request type (nor one in the address), unless the site made another the default
+			if (newState.pendingSearch.RequestType === 'DefaultSearch' && !config.requestType) {
+				newState.pendingSearch = { ...newState.pendingSearch, RequestType: undefined };
+			}
+
 			if (newState.pendingSearch.Keyword === '') {
 				newState.pendingSearch.Keyword = undefined;
 			} else if (pendingSearch.Keyword !== undefined) {

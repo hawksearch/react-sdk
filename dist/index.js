@@ -905,7 +905,10 @@ function ni(e) {
 				},
 				doHistory: n
 			};
-			return i.pendingSearch.Keyword === "" ? i.pendingSearch.Keyword = void 0 : e.Keyword !== void 0 && rn(t.siteDirectory, e.Keyword), i;
+			return i.pendingSearch.RequestType === "DefaultSearch" && !t.requestType && (i.pendingSearch = {
+				...i.pendingSearch,
+				RequestType: void 0
+			}), i.pendingSearch.Keyword === "" ? i.pendingSearch.Keyword = void 0 : e.Keyword !== void 0 && rn(t.siteDirectory, e.Keyword), i;
 		});
 	}
 	function c(e, t) {
