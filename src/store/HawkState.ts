@@ -154,7 +154,16 @@ export function useHawkState(initialSearch?: Partial<Request>): [SearchStore, Se
 			SearchWithin: store.pendingSearch.SearchWithin
 				? safeDecode(safeDecode(store.pendingSearch.SearchWithin))
 				: store.pendingSearch.SearchWithin,
+			RequestType: store.pendingSearch.RequestType || config.requestType,
 		};
+
+		if (searchParams.RequestType !== 'ImageSearch') {
+			// an image only belongs to an image search
+			delete searchParams.ImageData;
+		}
+		if (!searchParams.RequestType || searchParams.RequestType === 'DefaultSearch') {
+			delete searchParams.RequestType;
+		}
 
 		if (parsedLocation.CustomUrl) {
 			searchParams.CustomUrl = parsedLocation.CustomUrl;

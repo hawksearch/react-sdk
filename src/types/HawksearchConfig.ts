@@ -1,5 +1,6 @@
 import { FacetComponent } from './FacetComponent';
 import { SuggestionStrategyMatch } from '../models/Autocomplete/Suggestion';
+import { RequestType } from '../models/Search/Request';
 
 /** The event names `trackConfig` accepts. */
 export type TrackEventName =
@@ -79,6 +80,12 @@ export interface HawksearchConfig {
 	 * Set to false to keep them. Default: true.
 	 */
 	removeSearchParams?: boolean;
+
+	/**
+	 * The kind of search for keyword searches that don't name one, for example `'UnifiedSearch'` to use Unified Search
+	 * everywhere. The engine must have it turned on. Default: `'DefaultSearch'` (keyword search).
+	 */
+	requestType?: RequestType;
 
 	/** Milliseconds between the last key press and the suggestions call. Default: 200. */
 	autocompleteDebounce?: number;

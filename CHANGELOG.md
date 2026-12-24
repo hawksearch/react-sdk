@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.3 (2026-12-24)
+
+### New
+- Smart Search: `RequestType` (`'DefaultSearch'`, `'ConceptSearch'`, `'UnifiedSearch'`, `'ImageSearch'`) and
+  `ImageData` on the search request, a `requestType` setting (e.g. `'UnifiedSearch'` for every keyword search) and a
+  `requestType` prop on `SearchBox` and `GlobalSearchBox`. The type is kept in the address (`requestType=…`, the same
+  name Rapid UI uses), so Back, Forward and reload run the same kind of search.
+- Image search: `imageToDataUrl(file)` turns a photo into the `ImageData` string and shrinks it to 1024 px first (the
+  Search API refuses images over about 3 MB; phone photos are bigger). The image never goes in the address: it gets a
+  short id there (`image=…`) and is kept in the tab's sessionStorage (the last five), so Back and reload work.
+
 ## 2.0.2 (2026-12-22)
 
 ### Fixed

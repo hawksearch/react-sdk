@@ -7,9 +7,12 @@ import SearchBoxBase from './SearchBoxBase';
 import { getSearchQueryString } from '../../../util/QueryString';
 import { useHawksearch } from '../../StoreProvider';
 import { CustomSuggestionListProps } from '../AutoComplete/CustomSuggestionList';
+import { RequestType } from '../../../models/Search/Request';
 
 interface SearchBoxProps {
 	SuggestionList?: React.ComponentType<CustomSuggestionListProps>;
+	/** The kind of search the search page runs (Smart Search), for example `'ConceptSearch'`. */
+	requestType?: RequestType;
 }
 
 /**
@@ -17,7 +20,7 @@ interface SearchBoxProps {
  * This search box is intended to be used on non-search pages. On search pages, the `SearchBox` component should be
  * used instead.
  */
-function GlobalSearchBox({ SuggestionList }: SearchBoxProps) {
+function GlobalSearchBox({ SuggestionList, requestType }: SearchBoxProps) {
 	const { config } = useHawkConfig();
 	const { store } = useHawksearch();
 
@@ -26,6 +29,7 @@ function GlobalSearchBox({ SuggestionList }: SearchBoxProps) {
 			Keyword: inputValue || undefined,
 			IndexName: config.indexName,
 			Language: store.language || undefined,
+			RequestType: requestType,
 		});
 		location.assign((config.searchPageUrl || '/search') + (query === '?' ? '' : query));
 	}

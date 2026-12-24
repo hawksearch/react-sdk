@@ -11,10 +11,10 @@ landing pages, spelling suggestions and tracking.
 ## Install
 
 ```sh
-npm install github:hawksearch/react-sdk#v2.0.2
+npm install github:hawksearch/react-sdk#v2.0.3
 ```
 
-The package is installed from this repository (tag `v2.0.2`), under the name `@hawksearch/react`.
+The package is installed from this repository (tag `v2.0.3`), under the name `@hawksearch/react`.
 
 ## A search page
 
@@ -69,6 +69,27 @@ engines to index need their content rendered on the server.
 
 The Client GUID is the engine's public search key and fine in browser code. Never put an indexing or dashboard API key
 in front-end code.
+
+## Smart Search
+
+Concept, Unified and image search need to be turned on for the engine. Then:
+
+```jsx
+// Unified Search for every keyword search
+<Hawksearch config={{ ...config, requestType: 'UnifiedSearch' }}>
+
+// or one search box with its own kind of search
+<SearchBox requestType="ConceptSearch" />
+
+// image search: shrink the photo, then search with it
+import { imageToDataUrl, useHawksearch } from '@hawksearch/react';
+
+const { actor } = useHawksearch();
+const imageData = await imageToDataUrl(file); // from <input type="file" accept="image/*">
+actor.setSearch({ RequestType: 'ImageSearch', ImageData: imageData }, true, true);
+```
+
+Concept and image searches return about ten items on one page. Facets work with all of them.
 
 ## Your own result card
 

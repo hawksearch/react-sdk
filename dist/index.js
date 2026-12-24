@@ -51,7 +51,7 @@ function C() {
 // src/store/Store.ts
 var w = /* @__PURE__ */ function(e) {
 	return e[e.NotSelected = 0] = "NotSelected", e[e.Selected = 1] = "Selected", e[e.Negated = 2] = "Negated", e;
-}({}), T = class {
+}({}), ee = class {
 	constructor(e) {
 		Object.assign(this, e);
 	}
@@ -124,15 +124,15 @@ var w = /* @__PURE__ */ function(e) {
 		for (let i of t) if (r = i.Value !== e && `${n}${i.Value}` !== e ? this.findMatchingValue(e, i.Children, n) : i) return r;
 		return r;
 	}
-}, E = class {
+}, T = class {
 	constructor(e) {
-		Object.assign(this, e), this.Items = e.Items.map((e) => new ee(e));
+		Object.assign(this, e), this.Items = e.Items.map((e) => new te(e));
 	}
-}, ee = class {
+}, te = class {
 	constructor(e) {
 		Object.assign(this, e);
 	}
-}, D = class {
+}, E = class {
 	getDocumentValue(e) {
 		if (this.Document) {
 			let t = this.Document[e];
@@ -149,34 +149,26 @@ var w = /* @__PURE__ */ function(e) {
 	constructor(e) {
 		Object.assign(this, e);
 	}
-}, te = class {
-	constructor(e) {
-		Object.assign(this, e), this.Items = e.Items.map((e) => new O(e));
-	}
-}, O = class {
-	constructor(e) {
-		Object.assign(this, e);
-	}
 }, ne = class {
 	constructor(e) {
-		Object.assign(this, e), Object.keys(e).forEach((t) => {
-			let n = e[t];
-			this[t] = new k(n);
-		});
+		Object.assign(this, e), this.Items = e.Items.map((e) => new D(e));
 	}
-}, k = class {
+}, D = class {
 	constructor(e) {
-		Object.assign(this, e), this.Items = e.Items.map((e) => new re(e));
+		Object.assign(this, e);
 	}
 }, re = class {
 	constructor(e) {
-		Object.assign(this, e);
+		Object.assign(this, e), Object.keys(e).forEach((t) => {
+			let n = e[t];
+			this[t] = new O(n);
+		});
+	}
+}, O = class {
+	constructor(e) {
+		Object.assign(this, e), this.Items = e.Items.map((e) => new ie(e));
 	}
 }, ie = class {
-	constructor(e) {
-		Object.assign(this, e);
-	}
-}, A = class {
 	constructor(e) {
 		Object.assign(this, e);
 	}
@@ -184,7 +176,15 @@ var w = /* @__PURE__ */ function(e) {
 	constructor(e) {
 		Object.assign(this, e);
 	}
+}, k = class {
+	constructor(e) {
+		Object.assign(this, e);
+	}
 }, oe = class {
+	constructor(e) {
+		Object.assign(this, e);
+	}
+}, se = class {
 	get shouldTruncate() {
 		return this.DisplayType === "truncating" && this.Values.length > this.TruncateThreshold;
 	}
@@ -195,55 +195,55 @@ var w = /* @__PURE__ */ function(e) {
 		return this.ParamName ? this.ParamName : this.Field;
 	}
 	constructor(e) {
-		Object.assign(this, e), this.SwatchData = e.SwatchData.map((e) => new A(e)), this.Ranges = e.Ranges.map((e) => new ae(e)), this.Values = e.Values.map((e) => new ie(e));
+		Object.assign(this, e), this.SwatchData = e.SwatchData.map((e) => new k(e)), this.Ranges = e.Ranges.map((e) => new oe(e)), this.Values = e.Values.map((e) => new ae(e));
 	}
-}, se = class e {
+}, ce = class e {
 	constructor(t) {
 		Object.assign(this, t), t.Parent && (this.Parent = new e(t.Parent)), this.Rules = t.Rules ? t.Rules.map((t) => new e(t)) : [];
 	}
-}, ce = /* @__PURE__ */ function(e) {
+}, le = /* @__PURE__ */ function(e) {
 	return e[e.Group = 0] = "Group", e[e.Eval = 1] = "Eval", e;
-}({}), le = /* @__PURE__ */ function(e) {
+}({}), ue = /* @__PURE__ */ function(e) {
 	return e[e.All = 0] = "All", e[e.Any = 1] = "Any", e[e.None = 2] = "None", e;
-}({}), ue = class {
+}({}), A = class {
 	constructor(e) {
-		Object.assign(this, e), this.Rule = new se(this.Rule);
-	}
-}, j = class {
-	constructor(e) {
-		Object.assign(this, e), e && e.Items && (this.Items = e.Items ? e.Items.map((e) => new et(e)) : []);
+		Object.assign(this, e), this.Rule = new ce(this.Rule);
 	}
 }, de = class {
 	constructor(e) {
 		Object.assign(this, e), e && e.Items && (this.Items = e.Items ? e.Items.map((e) => new tt(e)) : []);
 	}
-}, M = class {
+}, et = class {
 	constructor(e) {
-		Object.assign(this, e), e.FeaturedItems && (this.FeaturedItems = e.FeaturedItems.map((e) => new D(e))), e.Trigger && (this.Trigger = new ue(e.Trigger));
+		Object.assign(this, e), e && e.Items && (this.Items = e.Items ? e.Items.map((e) => new nt(e)) : []);
 	}
-}, et = class extends M {
+}, j = class {
 	constructor(e) {
-		super(e), Object.assign(this, e), this.Items = e.Items.map((e) => new D(e));
+		Object.assign(this, e), e.FeaturedItems && (this.FeaturedItems = e.FeaturedItems.map((e) => new E(e))), e.Trigger && (this.Trigger = new A(e.Trigger));
 	}
-}, tt = class extends M {
+}, tt = class extends j {
+	constructor(e) {
+		super(e), Object.assign(this, e), this.Items = e.Items.map((e) => new E(e));
+	}
+}, nt = class extends j {
 	constructor(e) {
 		super(e), Object.assign(this, e);
 	}
-}, nt = class {
-	constructor(e) {
-		Object.assign(this, e), this.Items = e.Items.map((e) => new M(e));
-	}
 }, rt = class {
 	constructor(e) {
-		Object.assign(this, e), this.Pagination = new E(e.Pagination), this.Merchandising = new de(e.Merchandising), this.FeaturedItems = new j(e.FeaturedItems), this.Results = e.Results.map((e) => new D(e)), this.Facets = e.Facets.map((e) => new oe(e)), this.PageContent = e.PageContent ? e.PageContent.map((e) => new nt(e)) : [], this.Selections = new ne(e.Selections), this.Sorting = new te(e.Sorting);
+		Object.assign(this, e), this.Items = e.Items.map((e) => new j(e));
 	}
-}, N = /* @__PURE__ */ function(e) {
+}, it = class {
+	constructor(e) {
+		Object.assign(this, e), this.Pagination = new T(e.Pagination), this.Merchandising = new et(e.Merchandising), this.FeaturedItems = new de(e.FeaturedItems), this.Results = e.Results.map((e) => new E(e)), this.Facets = e.Facets.map((e) => new se(e)), this.PageContent = e.PageContent ? e.PageContent.map((e) => new rt(e)) : [], this.Selections = new re(e.Selections), this.Sorting = new ne(e.Sorting);
+	}
+}, M = /* @__PURE__ */ function(e) {
 	return e.Image = "image", e.Widget = "widget", e.Featured = "featured", e.Custom = "custom", e.LandingPage = "landingPage", e;
-}({}), it = /* @__PURE__ */ function(e) {
+}({}), at = /* @__PURE__ */ function(e) {
 	return e[e.item = 1] = "item", e[e.landing = 2] = "landing", e[e.cart = 3] = "cart", e[e.order = 4] = "order", e[e.custom = 5] = "custom", e;
-}(it || {}), at = /* @__PURE__ */ function(e) {
+}(at || {}), ot = /* @__PURE__ */ function(e) {
 	return e[e.Initial = 1] = "Initial", e[e.Refinement = 2] = "Refinement", e;
-}({}), ot = {
+}({}), st = {
 	Click: "click",
 	Cart: "",
 	CopyRequestTracking: "",
@@ -262,7 +262,7 @@ var w = /* @__PURE__ */ function(e) {
 	Add2Cart: "add2cart",
 	AutoCompleteItemClick: "autocompleteitemclick",
 	AutoCompleteCategoryClick: "autocompletecategoryclick"
-}, st = [
+}, ct = [
 	"add2cartmultiple",
 	"rate",
 	"recommendationclick",
@@ -276,7 +276,7 @@ var w = /* @__PURE__ */ function(e) {
 	"add2cart",
 	"autocompleteitemclick",
 	"autocompletecategoryclick"
-], P = class e {
+], N = class e {
 	constructor() {}
 	static getInstance(t) {
 		return e.instance ||= new e(), e.instance;
@@ -335,7 +335,7 @@ var w = /* @__PURE__ */ function(e) {
 	}
 	writePageLoad(e, t = void 0) {
 		let n = document.documentElement, r = {
-			PageTypeId: it[e],
+			PageTypeId: at[e],
 			RequestPath: window.location.pathname,
 			Qs: window.location.search,
 			ViewportHeight: n.clientHeight,
@@ -530,21 +530,21 @@ var w = /* @__PURE__ */ function(e) {
 		}
 	}
 	isEnabled(e) {
-		return !(!st.includes(String(e).toLowerCase()) || this.trackConfig && !this.trackConfig.find((t) => ot[t] === String(e).toLowerCase()));
+		return !(!ct.includes(String(e).toLowerCase()) || this.trackConfig && !this.trackConfig.find((t) => st[t] === String(e).toLowerCase()));
 	}
-}.getInstance(), F = /* @__PURE__ */ function(e) {
+}.getInstance(), P = /* @__PURE__ */ function(e) {
 	return e.Checkbox = "checkbox", e.NestedCheckbox = "nestedcheckbox", e.Link = "link", e.Nestedlink = "nestedlinklist", e.Slider = "slider", e.Swatch = "swatch", e.Rating = "rating", e.Size = "size", e.SearchWithin = "search", e.RecentSearches = "recentsearches", e.RelatedSearches = "related", e.OpenRange = "openRange", e.Distance = "distance", e;
-}({}), ct = () => {
+}({}), lt = () => {
 	let e = /* @__PURE__ */ new Date();
 	return e.setTime(e.getTime() + 31104e6), e.toUTCString();
-}, lt = () => {
+}, ut = () => {
 	let e = /* @__PURE__ */ new Date();
 	return e.setTime(e.getTime() + 144e5), e.toUTCString();
-}, ut = () => {
+}, dt = () => {
 	let e = [], t = "0123456789abcdef";
 	for (let n = 0; n < 36; n++) e[n] = t.substr(Math.floor(Math.random() * 16), 1);
 	return e[14] = "4", e[19] = t.substr(e[19] & 3 | 8, 1), e[8] = e[13] = e[18] = e[23] = "-", e.join("");
-}, I = (e) => {
+}, F = (e) => {
 	let t = e + "=", n = document.cookie.split(";");
 	for (let e = 0; e < n.length; e++) {
 		let r = n[e];
@@ -552,15 +552,15 @@ var w = /* @__PURE__ */ function(e) {
 		if (r.indexOf(t) === 0) return r.substring(t.length, r.length);
 	}
 	return null;
-}, L = (e, t, n) => {
+}, I = (e, t, n) => {
 	let r;
 	r = n ? "; expires=" + n : "", document.cookie = e + "=" + t + r + "; path=/";
 };
-function dt() {
+function en() {
 	let e = /* @__PURE__ */ new Date();
 	return e.setTime(e.getTime() + 432e5), e.toUTCString();
 }
-var en = (e, t) => {
+var tn = (e, t) => {
 	if (!e) return {};
 	let n = {};
 	return (e || "").split(",").forEach((e) => {
@@ -568,7 +568,7 @@ var en = (e, t) => {
 		t ? r.length > 2 && (n[r[0]] = n[r[0]] || {}, n[r[0]][r[1]] = r[2]) : n[r[0]] = r[1];
 	}), n;
 };
-function tn(e) {
+function nn(e) {
 	let t = [];
 	return Object.keys(e).forEach((n) => {
 		if (typeof e[n] == "object") Object.keys(e[n]).forEach((r, i) => {
@@ -581,13 +581,13 @@ function tn(e) {
 		}
 	}), t.join(",");
 }
-var nn = (e, t) => {
-	let n = I(F.RecentSearches);
+var rn = (e, t) => {
+	let n = F(P.RecentSearches);
 	if (!n) {
-		e ? L(F.RecentSearches, `${e}|${t}|1`, dt()) : L(F.RecentSearches, `${t}|1`, dt());
+		e ? I(P.RecentSearches, `${e}|${t}|1`, en()) : I(P.RecentSearches, `${t}|1`, en());
 		return;
 	}
-	let r = en(n, e);
+	let r = tn(n, e);
 	e ? (r[e] = r[e] && typeof r[e] == "object" ? r[e] : {}, r[e][t] ? r[e][t] = Number(r[e][t]) + 1 : r[e] = {
 		...r[e],
 		[t]: 1
@@ -595,16 +595,16 @@ var nn = (e, t) => {
 		...r,
 		[t]: 1
 	};
-	let i = tn(r);
-	L(F.RecentSearches, i, dt());
-}, rn = (e) => {
+	let i = nn(r);
+	I(P.RecentSearches, i, en());
+}, an = (e) => {
 	document.cookie = e + "=;expires=Thu, 01 Jan 1970 00:00:01 GMT;";
 };
 // src/net/HawkClient.ts
-function R(e) {
+function L(e) {
 	return e?.name === "AbortError";
 }
-var an = class {
+var on = class {
 	constructor(e) {
 		this.baseUrl = e.apiUrl, this.searchUrl = e.searchUrl || "/api/v2/search", this.autocompleteUrl = e.autocompleteUrl || "/api/autocomplete";
 	}
@@ -625,13 +625,65 @@ var an = class {
 		if (!r.ok) throw Error(`HawkSearch ${e} answered ${r.status} ${r.statusText}`);
 		return await r.json();
 	}
-}, z = /* @__PURE__ */ function(e) {
-	return e.keyword = "keyword", e.sort = "sort", e.pg = "pg", e.lp = "lp", e.PageId = "PageId", e.lpurl = "lpurl", e.mpp = "mpp", e.searchWithin = "searchWithin", e.is100Coverage = "is100Coverage", e.indexName = "indexName", e.ignoreSpellcheck = "ignoreSpellcheck", e.language = "language", e;
-}(z || {}), on = [];
-function B(e) {
-	on.includes(e) || on.push(e);
+}, sn = [
+	"DefaultSearch",
+	"ConceptSearch",
+	"UnifiedSearch",
+	"ImageSearch"
+], R = "hawksearch-image:", cn = 5;
+function ln() {
+	try {
+		return typeof window < "u" ? window.sessionStorage : void 0;
+	} catch {}
 }
-function sn(e) {
+function un(e) {
+	let t = 0x811c9dc5;
+	for (let n = 0; n < e.length; n++) t ^= e.charCodeAt(n), t = Math.imul(t, 16777619);
+	return (t >>> 0).toString(36);
+}
+function dn(e) {
+	let t = un(e), n = ln();
+	if (n) try {
+		let r = (n.getItem(R + "ids") || "").split(",").filter((e) => e && e !== t);
+		for (r.push(t); r.length > cn;) n.removeItem(R + r.shift());
+		n.setItem(R + t, e), n.setItem(R + "ids", r.join(","));
+	} catch {}
+	return t;
+}
+async function er(e, t = {}) {
+	let n = t.maxSize || 1024, r = t.quality || .85, i, a, o;
+	if (e.type && !e.type.startsWith("image/")) throw Error("Not an image: " + e.type);
+	if (typeof createImageBitmap == "function") {
+		let t = await createImageBitmap(e, { imageOrientation: "from-image" });
+		i = t, a = t.width, o = t.height;
+	} else {
+		let t = await tr(e);
+		i = t, a = t.naturalWidth, o = t.naturalHeight;
+	}
+	let s = Math.min(1, n / Math.max(a, o)), c = document.createElement("canvas");
+	c.width = Math.max(1, Math.round(a * s)), c.height = Math.max(1, Math.round(o * s));
+	let l = c.getContext("2d");
+	if (!l) throw Error("This browser cannot read images");
+	return l.fillStyle = "#fff", l.fillRect(0, 0, c.width, c.height), l.drawImage(i, 0, 0, c.width, c.height), "close" in i && typeof i.close == "function" && i.close(), c.toDataURL("image/jpeg", r);
+}
+function tr(e) {
+	return new Promise((t, n) => {
+		let r = URL.createObjectURL(e), i = new Image();
+		i.onload = () => {
+			URL.revokeObjectURL(r), t(i);
+		}, i.onerror = () => {
+			URL.revokeObjectURL(r), n(/* @__PURE__ */ Error("This image could not be read"));
+		}, i.src = r;
+	});
+}
+// src/util/QueryString.ts
+var z = /* @__PURE__ */ function(e) {
+	return e.keyword = "keyword", e.sort = "sort", e.pg = "pg", e.lp = "lp", e.PageId = "PageId", e.lpurl = "lpurl", e.mpp = "mpp", e.searchWithin = "searchWithin", e.is100Coverage = "is100Coverage", e.indexName = "indexName", e.ignoreSpellcheck = "ignoreSpellcheck", e.language = "language", e.requestType = "requestType", e.image = "image", e;
+}(z || {}), nr = [];
+function B(e) {
+	nr.includes(e) || nr.push(e);
+}
+function rr(e) {
 	let t = new URLSearchParams(function(e) {
 		return e && typeof e == "string" && e.length ? (e[0] === "?" && (e = e.slice(1)), e.split("&").map((e) => {
 			let t = e.split("=");
@@ -655,57 +707,63 @@ function sn(e) {
 		facet: r
 	};
 }
-function cn(e, t) {
+function ir(e, t) {
 	let n = (t || "").replace(/\/+$/, "");
 	if (n && e !== n && !e.startsWith(n + "/")) return;
 	let r = e.slice(n.length);
 	return r && r !== "/" ? r : void 0;
 }
-function ln(e) {
+function ar(e) {
 	return e.endsWith("/") ? e.replace(/\/+$/, "") : e + "/";
 }
-function un(e) {
+function or(e) {
 	return !e.Name && !e.PageHeading && !(e.Pagination && e.Pagination.NofResults);
 }
-function dn(e, t) {
-	let n = er(e.search), r = cn(e.pathname, t);
+function sr(e, t) {
+	let n = cr(e.search), r = ir(e.pathname, t);
 	return r && (n.CustomUrl = r), n;
 }
-function er(e) {
-	let { defaul: t, facet: n } = sn(e), { keyword: r, sort: i, pg: a, mpp: o, lp: s, PageId: c, lpurl: l, searchWithin: u, indexName: d, ignoreSpellcheck: f } = t, p = s || c;
-	return {
-		Keyword: l || p ? "" : r,
+function cr(e) {
+	let { defaul: t, facet: n } = rr(e), { keyword: r, sort: i, pg: a, mpp: o, lp: s, PageId: c, lpurl: l, searchWithin: u, indexName: d, ignoreSpellcheck: f, requestType: p, image: m } = t, h = s || c, g = function(e) {
+		return sn.find((t) => t === e);
+	}(p), _ = g === "ImageSearch" ? function(e) {
+		if (e) return ln()?.getItem(R + e) || void 0;
+	}(m) : void 0;
+	return g === "ImageSearch" && !_ && !r && (g = void 0), {
+		Keyword: l || h ? "" : r,
 		SortBy: i,
 		PageNo: a ? Number(a) : void 0,
 		MaxPerPage: o ? Number(o) : void 0,
-		PageId: p ? Number(p) : void 0,
+		PageId: h ? Number(h) : void 0,
 		CustomUrl: l,
 		SearchWithin: u,
 		FacetSelections: n,
 		IndexName: d,
-		IgnoreSpellcheck: f ? f === "true" : void 0
+		IgnoreSpellcheck: f ? f === "true" : void 0,
+		RequestType: g,
+		ImageData: _
 	};
 }
-function tr(e) {
+function lr(e) {
 	let t = [];
 	for (let n in e.default) if (e.default.hasOwnProperty(n)) {
 		let r = e.default[n];
 		if (r == null) continue;
 		if (typeof n != "string") throw Error(`${n} must be a string`);
-		n === "keyword" ? t.push(n + "=" + encodeURIComponent(nr(r))) : t.push(n + "=" + encodeURIComponent(r));
+		n === "keyword" ? t.push(n + "=" + encodeURIComponent(ur(r))) : t.push(n + "=" + encodeURIComponent(r));
 	}
 	for (let n in e.facet) if (e.facet.hasOwnProperty(n)) {
 		let r = e.facet[n];
 		if (r) {
 			let e = [];
-			for (let t of r) on.includes(n) && (t = t.replace(",", "::")), e.push(encodeURIComponent(t));
+			for (let t of r) nr.includes(n) && (t = t.replace(",", "::")), e.push(encodeURIComponent(t));
 			z[n] ? t.push(n + "-facet=" + e.join(",")) : t.push(n + "=" + e.join(","));
 		}
 	}
 	return "?" + t.join("&");
 }
 function V(e) {
-	return tr({
+	return lr({
 		default: {
 			keyword: e.Keyword,
 			sort: e.SortBy,
@@ -714,12 +772,14 @@ function V(e) {
 			searchWithin: e.SearchWithin,
 			indexName: e.IndexName,
 			language: e.Language,
-			ignoreSpellcheck: !e.IgnoreSpellcheck || !e.IgnoreSpellcheck ? void 0 : String(e.IgnoreSpellcheck)
+			ignoreSpellcheck: !e.IgnoreSpellcheck || !e.IgnoreSpellcheck ? void 0 : String(e.IgnoreSpellcheck),
+			requestType: e.RequestType,
+			image: e.RequestType === "ImageSearch" && e.ImageData ? dn(e.ImageData) : void 0
 		},
 		facet: { ...e.FacetSelections }
 	});
 }
-function nr(e) {
+function ur(e) {
 	try {
 		return decodeURIComponent(e);
 	} catch {
@@ -727,7 +787,7 @@ function nr(e) {
 	}
 }
 // src/util/MergableState.ts
-function rr(e, t) {
+function dr(e, t) {
 	let [n, r] = u(new t(e));
 	return [n, function(e) {
 		r(typeof e == "function" ? (n) => {
@@ -743,27 +803,27 @@ function rr(e, t) {
 	}];
 }
 // src/store/HawkState.ts
-function ir(e) {
+function ei(e) {
 	try {
 		return decodeURIComponent(e);
 	} catch {
 		return e;
 	}
 }
-function ar(e) {
+function ti(e) {
 	let t = e.HeaderTitle || e.PageHeading || e.Name;
 	if (t && (document.title = t), e.MetaDescription) {
 		let t = document.querySelector("meta[name=\"description\"]");
 		t || (t = document.createElement("meta"), t.setAttribute("name", "description"), document.head.appendChild(t)), t.setAttribute("content", e.MetaDescription);
 	}
 }
-function or(e) {
-	let { config: t } = C(), n = new an(t), [r, i] = rr(new T({
+function ni(e) {
+	let { config: t } = C(), n = new on(t), [r, i] = dr(new ee({
 		pendingSearch: e || {},
 		isLoading: !!(e && Object.keys(e).length),
 		negativeFacetValuePrefix: t.negativeFacetValuePrefix || "-",
 		language: new URLSearchParams(location.search).get("language") || t.language
-	}), T);
+	}), ee);
 	a(() => {
 		let e = new AbortController();
 		return Object.keys(r.pendingSearch).length && o(e.signal), () => {
@@ -772,21 +832,22 @@ function or(e) {
 	}, [r.pendingSearch]);
 	async function o(e) {
 		i({ isLoading: !0 });
-		let a = null, o = dn(location, t.siteDirectory || ""), s = {
+		let a = null, o = sr(location, t.siteDirectory || ""), s = {
 			...r.pendingSearch,
 			ClientGuid: t.clientGuid,
 			ClientData: d(),
-			Keyword: r.pendingSearch.Keyword ? ir(r.pendingSearch.Keyword) : r.pendingSearch.Keyword,
-			SearchWithin: r.pendingSearch.SearchWithin ? ir(ir(r.pendingSearch.SearchWithin)) : r.pendingSearch.SearchWithin
+			Keyword: r.pendingSearch.Keyword ? ei(r.pendingSearch.Keyword) : r.pendingSearch.Keyword,
+			SearchWithin: r.pendingSearch.SearchWithin ? ei(ei(r.pendingSearch.SearchWithin)) : r.pendingSearch.SearchWithin,
+			RequestType: r.pendingSearch.RequestType || t.requestType
 		};
-		if (o.CustomUrl && (s.CustomUrl = o.CustomUrl), t.indexName && (s.IndexName = t.indexName), t.indexNameRequired && !s.IndexName) {
+		if (s.RequestType !== "ImageSearch" && delete s.ImageData, s.RequestType && s.RequestType !== "DefaultSearch" || delete s.RequestType, o.CustomUrl && (s.CustomUrl = o.CustomUrl), t.indexName && (s.IndexName = t.indexName), t.indexNameRequired && !s.IndexName) {
 			i({ isLoading: !1 });
 			return;
 		}
 		try {
 			a = await n.search(s, e);
 		} catch (e) {
-			if (R(e)) return;
+			if (L(e)) return;
 			console.error("Search request error:", e), i({
 				requestError: !0,
 				isLoading: !1
@@ -804,14 +865,14 @@ function or(e) {
 			});
 			return;
 		}
-		if (s.CustomUrl && un(a)) try {
+		if (s.CustomUrl && or(a)) try {
 			let t = await n.search({
 				...s,
-				CustomUrl: ln(s.CustomUrl)
+				CustomUrl: ar(s.CustomUrl)
 			}, e);
-			t && t.Success && !un(t) && (a = t);
+			t && t.Success && !or(t) && (a = t);
 		} catch (e) {
-			if (R(e)) return;
+			if (L(e)) return;
 		}
 		let c = a.Redirect && a.Redirect.Location;
 		if (c && t.followRedirects !== !1) {
@@ -819,19 +880,19 @@ function or(e) {
 			return;
 		}
 		let l = s.FacetSelections ? Object.keys(s.FacetSelections) : [];
-		P.setLanguage(r.language);
+		N.setLanguage(r.language);
 		let u = !!(s.SortBy || s.PageNo || s.MaxPerPage || l.length || s.SearchWithin);
-		P.track("searchtracking", {
+		N.track("searchtracking", {
 			trackingId: a.TrackingId,
-			typeId: u ? at.Refinement : at.Initial,
+			typeId: u ? ot.Refinement : ot.Initial,
 			keyword: s.Keyword
 		});
-		let f = new rt(a);
+		let f = new it(a);
 		i({
 			searchResults: f,
 			requestError: !1,
 			isLoading: !1
-		}), t.updatePageMeta !== !1 && s.CustomUrl && ar(f);
+		}), t.updatePageMeta !== !1 && s.CustomUrl && ti(f);
 	}
 	function s(e, n, r) {
 		n === void 0 && (n = !0);
@@ -844,7 +905,7 @@ function or(e) {
 				},
 				doHistory: n
 			};
-			return i.pendingSearch.Keyword === "" ? i.pendingSearch.Keyword = void 0 : e.Keyword !== void 0 && nn(t.siteDirectory, e.Keyword), i;
+			return i.pendingSearch.Keyword === "" ? i.pendingSearch.Keyword = void 0 : e.Keyword !== void 0 && rn(t.siteDirectory, e.Keyword), i;
 		});
 	}
 	function c(e, t) {
@@ -895,8 +956,8 @@ function or(e) {
 		}
 	}
 	function d() {
-		let e = I("hawk_visit_id"), t = I("hawk_visitor_id");
-		e ||= (L("hawk_visit_id", ut(), lt()), I("hawk_visit_id")), t ||= (L("hawk_visitor_id", ut(), ct()), I("hawk_visitor_id"));
+		let e = F("hawk_visit_id"), t = F("hawk_visitor_id");
+		e ||= (I("hawk_visit_id", dt(), ut()), F("hawk_visit_id")), t ||= (I("hawk_visitor_id", dt(), lt()), F("hawk_visitor_id"));
 		let n = {
 			VisitorId: t || "",
 			VisitId: e || "",
@@ -927,7 +988,7 @@ function or(e) {
 			let g = function(e, t) {
 				return e.filter((e) => t.indexOf(e) < 0);
 			}(f[o] || [], h || []), _ = n ? `${i}${s}` : s;
-			p === w.Selected || p === w.Negated ? (f[o].splice(m, 1), p === w.Selected && n || p === w.Negated && !n ? f[o].push(_) : e.FacetType === F.NestedCheckbox && (f[o] = g)) : (e.FacetType === F.NestedCheckbox && (!Object(t)?.Children?.length && !n && u(e, t, f), n && i && l(e, t, f, i)), f[o].push(_)), f[o].length === 0 && delete f[o], c(f, r.pendingSearch.SearchWithin);
+			p === w.Selected || p === w.Negated ? (f[o].splice(m, 1), p === w.Selected && n || p === w.Negated && !n ? f[o].push(_) : e.FacetType === P.NestedCheckbox && (f[o] = g)) : (e.FacetType === P.NestedCheckbox && (!Object(t)?.Children?.length && !n && u(e, t, f), n && i && l(e, t, f, i)), f[o].push(_)), f[o].length === 0 && delete f[o], c(f, r.pendingSearch.SearchWithin);
 		},
 		setFacetValues: function(e, t) {
 			let n = typeof e == "string" ? e : e.Name, i = typeof e == "string" ? e : e.selectionField, a = r.pendingSearch.FacetSelections;
@@ -969,27 +1030,27 @@ function or(e) {
 	}];
 }
 // src/util/WidgetBinding.ts
-var H = {}, sr = {};
-function cr({ dataLayer: e, widgetId: t, store: n, actor: r, config: i }) {
+var H = {}, ri = {};
+function ii({ dataLayer: e, widgetId: t, store: n, actor: r, config: i }) {
 	H.hasOwnProperty(e) || (H[e] = {}), H[e][t] = {
 		store: n,
 		actor: r
-	}, sr[t] = i;
-	for (let [r, a] of Object.entries(H[e])) r !== t && a.actor && a.store.searchResults !== n.searchResults && sr[r].indexName === i.indexName && a.actor.setStore(n);
+	}, ri[t] = i;
+	for (let [r, a] of Object.entries(H[e])) r !== t && a.actor && a.store.searchResults !== n.searchResults && ri[r].indexName === i.indexName && a.actor.setStore(n);
 }
 // src/components/StoreProvider.tsx
-var lr = r.createContext({});
-function ur({ initialSearch: e, children: t, widgetId: n }) {
-	let [r, i] = or(e), { config: o } = C(), s = o.dataLayer;
+var ai = r.createContext({});
+function oi({ initialSearch: e, children: t, widgetId: n }) {
+	let [r, i] = ni(e), { config: o } = C(), s = o.dataLayer;
 	return a(() => {
-		s && cr({
+		s && ii({
 			dataLayer: s,
 			widgetId: n,
 			store: r,
 			actor: i,
 			config: o
 		});
-	}, [r.searchResults]), /* @__PURE__ */ p(lr.Provider, {
+	}, [r.searchResults]), /* @__PURE__ */ p(ai.Provider, {
 		value: {
 			store: r,
 			actor: i
@@ -998,28 +1059,28 @@ function ur({ initialSearch: e, children: t, widgetId: n }) {
 	});
 }
 function U() {
-	return i(lr);
+	return i(ai);
 }
 // src/components/Hawksearch.tsx
-var dr = null, ei = () => () => {};
-function ti(e) {
-	return d(ei, () => !0, () => !1) ? /* @__PURE__ */ p(ni, { ...e }) : /* @__PURE__ */ p(f, { children: e.fallback ?? null });
+var si = null, ci = () => () => {};
+function li(e) {
+	return d(ci, () => !0, () => !1) ? /* @__PURE__ */ p(ui, { ...e }) : /* @__PURE__ */ p(f, { children: e.fallback ?? null });
 }
-function ni(e) {
+function ui(e) {
 	let t = o(), n = c(() => y(e.config), [e.config]);
-	P.configure(n);
+	N.configure(n);
 	let [r, i] = u(e.initialSearch ?? null);
 	return s(() => {
 		let t = b(location.pathname, n.siteDirectory || "");
-		e.initialSearch || i(t ? dn(location, n.siteDirectory || "") : {});
+		e.initialSearch || i(t ? sr(location, n.siteDirectory || "") : {});
 		let r = location.pathname + location.search;
-		if (!t || n.trackPageLoad === !1 || dr === r) return;
-		dr = r;
-		let a = !!cn(location.pathname, n.siteDirectory || "");
-		P.track("pageload", { pageType: a ? "landing" : "custom" });
+		if (!t || n.trackPageLoad === !1 || si === r) return;
+		si = r;
+		let a = !!ir(location.pathname, n.siteDirectory || "");
+		N.track("pageload", { pageType: a ? "landing" : "custom" });
 	}, []), r ? /* @__PURE__ */ p(S, {
 		config: e.config,
-		children: /* @__PURE__ */ p(ur, {
+		children: /* @__PURE__ */ p(oi, {
 			initialSearch: r,
 			widgetId: t,
 			children: e.children
@@ -1033,11 +1094,11 @@ var W = /* @__PURE__ */ function(e) {
 	constructor(e) {
 		this.SuggestionType = e;
 	}
-}, ri = class extends G {
+}, di = class extends G {
 	constructor(e) {
 		super(W.Category), Object.assign(this, e);
 	}
-}, ii = class {
+}, ea = class {
 	handleItemChange(e, t) {
 		e.Url && location.assign(e.Url);
 	}
@@ -1059,14 +1120,14 @@ var W = /* @__PURE__ */ function(e) {
 	description: void 0,
 	id: ["id", "key"]
 };
-function ai(e, t) {
+function ta(e, t) {
 	if (t) for (let n of Array.isArray(t) ? t : [t]) {
 		let t = e.getDocumentValue(n);
 		if (t != null && String(t) !== "") return String(t);
 	}
 }
 function q(e, t, n) {
-	return ai(e, n && n.resultFields && n.resultFields[t] || K[t]);
+	return ta(e, n && n.resultFields && n.resultFields[t] || K[t]);
 }
 function J(e, t) {
 	return !e || !t || /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(e) ? e : t.replace(/\/+$/, "") + (e.startsWith("/") ? "" : "/") + e;
@@ -1083,71 +1144,71 @@ function Y(e) {
 	return t;
 }
 // src/util/Suggestions.ts
-function oi(e, t) {
+function na(e, t) {
 	let n = e.Results && e.Results.Document;
 	if (n && t) for (let e of Array.isArray(t) ? t : [t]) {
 		let t = n[e];
 		if (t && t.length && t[0]) return String(t[0]);
 	}
 }
-function si(e, t) {
+function ra(e, t) {
 	let n;
 	if (e.Thumb && typeof e.Thumb == "object") n = e.Thumb.Url;
 	else if (typeof e.Thumb == "string") {
 		let t = e.Thumb.match(/src\s*=\s*["']([^"']+)["']/i);
 		n = t ? t[1] : /^(https?:)?\/\//i.test(e.Thumb.trim()) ? e.Thumb.trim() : void 0;
 	}
-	return n ||= oi(e, t && t.resultFields && t.resultFields.image || K.image), J(n, t && t.websiteUrl);
+	return n ||= na(e, t && t.resultFields && t.resultFields.image || K.image), J(n, t && t.websiteUrl);
 }
-function ci(e, t) {
-	return J(e.Url || oi(e, t && t.resultFields && t.resultFields.url || K.url), t && t.websiteUrl);
+function ia(e, t) {
+	return J(e.Url || na(e, t && t.resultFields && t.resultFields.url || K.url), t && t.websiteUrl);
 }
 // src/models/Autocomplete/Product.ts
-var li = class extends G {
+var aa = class extends G {
 	constructor(e) {
 		super(W.Product), Object.assign(this, e);
 	}
-}, ui = class {
+}, oa = class {
 	handleItemChange(e, t) {
-		let n = ci(e);
+		let n = ia(e);
 		n && location.assign(n);
 	}
 	toString(e) {
 		return this ? e.ProductName : "";
 	}
-}, di = class extends G {
+}, sa = class extends G {
 	constructor(e) {
 		super(W.Content), Object.assign(this, e);
 	}
-}, ea = class {
+}, ca = class {
 	handleItemChange(e, t) {
-		let n = ci(e);
+		let n = ia(e);
 		n && location.assign(n);
 	}
 	toString(e) {
 		return this ? e.Value : "";
 	}
-}, ta = class extends G {
+}, la = class extends G {
 	constructor(e) {
 		super(W.Popular), Object.assign(this, e);
 	}
-}, na = class {
+}, ua = class {
 	handleItemChange(e, t) {}
 	toString(e) {
 		return this ? e.Value : "";
 	}
-}, ra = class {
+}, da = class {
 	constructor(e) {
-		Object.assign(this, e), this.Categories = e.Categories.map((e) => new ri(e)), this.Products = e.Products.map((e) => new li(e)), this.Popular = e.Popular.map((e) => new ta(e)), this.Content = e.Content.map((e) => new di(e));
+		Object.assign(this, e), this.Categories = e.Categories.map((e) => new di(e)), this.Products = e.Products.map((e) => new aa(e)), this.Popular = e.Popular.map((e) => new la(e)), this.Content = e.Content.map((e) => new sa(e));
 	}
 };
-function ia(e) {
-	if (e) return e.RawValue || Y(aa(e.Value || "")).trim() || void 0;
+function eo(e) {
+	if (e) return e.RawValue || Y(to(e.Value || "")).trim() || void 0;
 }
-function aa(e) {
+function to(e) {
 	return e === null || e === "" ? "" : (e = e.toString(), (e = e.replace(/&raquo;/g, "")).replace(/<[^>]*>/g, ""));
 }
-function oa({ t: e, products: t, ProductHeading: n, getItemProps: r, redirectItemDetails: i, isAtleastOneExist: a, onViewMatches: o, downshift: s, searchedKeyword: c }) {
+function no({ t: e, products: t, ProductHeading: n, getItemProps: r, redirectItemDetails: i, isAtleastOneExist: a, onViewMatches: o, downshift: s, searchedKeyword: c }) {
 	let { config: l } = C();
 	return /* @__PURE__ */ p(f, { children: t && t.length ? /* @__PURE__ */ m("ul", { children: [
 		/* @__PURE__ */ p("h3", { children: n }),
@@ -1157,13 +1218,13 @@ function oa({ t: e, products: t, ProductHeading: n, getItemProps: r, redirectIte
 				index: `Product_${t}`,
 				key: `Product_${t}`,
 				onClick: () => {
-					let t = ci(e, l);
-					e.IsRecommended && P.track("autocompleteitemclick", {
+					let t = ia(e, l);
+					e.IsRecommended && N.track("autocompleteitemclick", {
 						itemId: function(e, t) {
-							return e.Results && e.Results.DocId ? e.Results.DocId : oi(e, t && t.resultFields && t.resultFields.id || K.id);
+							return e.Results && e.Results.DocId ? e.Results.DocId : na(e, t && t.resultFields && t.resultFields.id || K.id);
 						}(e, l),
 						url: t
-					}), P.track("autocompleteclick", {
+					}), N.track("autocompleteclick", {
 						keyword: s.inputValue,
 						suggestType: 3,
 						name: e.ProductName,
@@ -1171,11 +1232,11 @@ function oa({ t: e, products: t, ProductHeading: n, getItemProps: r, redirectIte
 					}), i(e.Results && e.Results.DocId, t);
 				}
 			}),
-			children: [si(e, l) && /* @__PURE__ */ p("div", {
+			children: [ra(e, l) && /* @__PURE__ */ p("div", {
 				className: "hawk-sqItemImage",
 				children: /* @__PURE__ */ p("img", {
 					className: "hawk-sqItemImage-thumb",
-					src: si(e, l),
+					src: ra(e, l),
 					alt: ""
 				})
 			}), /* @__PURE__ */ p("span", {
@@ -1190,134 +1251,134 @@ function oa({ t: e, products: t, ProductHeading: n, getItemProps: r, redirectIte
 		}) : null
 	] }) : null });
 }
-function sa({ downshift: e, searchResults: t, onViewMatches: r, isLoading: i }) {
-	let { Popular: o, Categories: s, Products: c, Content: l, DymContentSearch: d, DymProductsSearch: h, PopularHeading: g, CategoryHeading: _, ProductHeading: v, ContentHeading: y, DYMContentHeading: x, DYMProductHeading: S } = t, { actor: w, store: T } = U(), [E, ee] = u(""), [D, te] = u(""), [O, ne] = u([]), { config: k } = C(), { getItemProps: re, getMenuProps: ie, highlightedIndex: A, getInputProps: ae } = e, oe = function(e, t, n, r) {
+function ro({ downshift: e, searchResults: t, onViewMatches: r, isLoading: i }) {
+	let { Popular: o, Categories: s, Products: c, Content: l, DymContentSearch: d, DymProductsSearch: h, PopularHeading: g, CategoryHeading: _, ProductHeading: v, ContentHeading: y, DYMContentHeading: x, DYMProductHeading: S } = t, { actor: w, store: ee } = U(), [T, te] = u(""), [E, ne] = u(""), [D, re] = u([]), { config: O } = C(), { getItemProps: ie, getMenuProps: ae, highlightedIndex: k, getInputProps: oe } = e, se = function(e, t, n, r) {
 		let i = e && e.length > 0, a = t && t.length > 0, o = n && n.length > 0, s = r && r.length > 0;
 		return i || a || o || s;
-	}(o, s, c, l), se = k.isSuggestionChangeEnabled, { t: ce } = n();
+	}(o, s, c, l), ce = O.isSuggestionChangeEnabled, { t: le } = n();
 	a(() => {
 		let e = new AbortController();
-		return E && le(E, e.signal), () => {
+		return T && ue(T, e.signal), () => {
 			e.abort();
 		};
-	}, [E]);
-	async function le(e, t) {
-		te(e);
-		let n = new an(k), r;
+	}, [T]);
+	async function ue(e, t) {
+		ne(e);
+		let n = new on(O), r;
 		try {
 			r = await n.autocomplete({
-				ClientGuid: k.clientGuid ? k.clientGuid : "",
+				ClientGuid: O.clientGuid ? O.clientGuid : "",
 				Keyword: decodeURIComponent(e),
-				IndexName: k.indexName,
+				IndexName: O.indexName,
 				DisplayFullResponse: !0,
-				FacetSelections: T.pendingSearch.FacetSelections
+				FacetSelections: ee.pendingSearch.FacetSelections
 			}, t);
 		} catch (e) {
-			if (R(e)) return;
+			if (L(e)) return;
 			console.error("Autocomplete request error:", e);
 		}
-		r && ne(r.Products);
+		r && re(r.Products);
 	}
-	function ue(e) {
-		ee(e);
+	function A(e) {
+		te(e);
 	}
-	function j(e, t) {
+	function de(e, t) {
 		t && window.location.assign(t);
 	}
-	function de(t, n, r) {
+	function et(t, n, r) {
 		let i = h ? h.find((e) => e.Value === r) : void 0;
-		i === void 0 ? M(t, n, i) : window.location.assign(i.Url), e.toggleMenu();
+		i === void 0 ? j(t, n, i) : window.location.assign(i.Url), e.toggleMenu();
 	}
-	function M(t, n, r) {
-		P.track("autocompleteclick", {
+	function j(t, n, r) {
+		N.track("autocompleteclick", {
 			keyword: t,
 			suggestType: n,
-			name: ia(r)
+			name: eo(r)
 		});
 		let i = r.FieldQSName ? {
 			FacetSelections: { [r.FieldQSName]: [decodeURI(r.FieldQSValue)] },
-			Keyword: ia(r)
-		} : { Keyword: ia(r) };
-		e.toggleMenu(), b(location.pathname, k.siteDirectory || "") ? w.setSearch(i, !0, !0) : window.location.assign((k.searchPageUrl || "/search") + V({
+			Keyword: eo(r)
+		} : { Keyword: eo(r) };
+		e.toggleMenu(), b(location.pathname, O.siteDirectory || "") ? w.setSearch(i, !0, !0) : window.location.assign((O.searchPageUrl || "/search") + V({
 			...i,
-			IndexName: k.indexName
+			IndexName: O.indexName
 		}));
 	}
 	return /* @__PURE__ */ m("ul", {
 		className: "dropdown-menu autosuggest-menu__list",
-		...ie(),
+		...ae(),
 		children: [
 			i && /* @__PURE__ */ p("li", {
 				className: "autosuggest-menu__item loading-label",
-				children: ce("Loading...")
+				children: le("Loading...")
 			}),
-			O && O.length ? /* @__PURE__ */ p(oa, {
-				t: ce,
-				products: O,
+			D && D.length ? /* @__PURE__ */ p(no, {
+				t: le,
+				products: D,
 				ProductHeading: v,
-				getItemProps: re,
-				redirectItemDetails: j,
-				isAtleastOneExist: oe,
+				getItemProps: ie,
+				redirectItemDetails: de,
+				isAtleastOneExist: se,
 				onViewMatches: r,
 				downshift: e,
-				searchedKeyword: D
-			}) : /* @__PURE__ */ p(oa, {
-				t: ce,
+				searchedKeyword: E
+			}) : /* @__PURE__ */ p(no, {
+				t: le,
 				products: c,
 				ProductHeading: v,
-				getItemProps: re,
-				redirectItemDetails: j,
-				isAtleastOneExist: oe,
+				getItemProps: ie,
+				redirectItemDetails: de,
+				isAtleastOneExist: se,
 				onViewMatches: r,
 				downshift: e,
-				searchedKeyword: D
+				searchedKeyword: E
 			}),
 			/* @__PURE__ */ m("div", { children: [
 				s && s.length ? /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p("h3", { children: _ }), s.map((e, t) => /* @__PURE__ */ p("li", {
-					className: A === `Category_${t}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
+					className: k === `Category_${t}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
 					onClick: () => {
-						M(D, 2, e), e.IsRecommended === !0 && P.track("autocompletecategoryclick", {
+						j(E, 2, e), e.IsRecommended === !0 && N.track("autocompletecategoryclick", {
 							field: e.FieldQSValue,
 							value: e.Value,
 							url: e.Url
 						});
 					},
-					...ae({ onMouseOver: () => {
-						se && ue(aa(e.Value));
+					...oe({ onMouseOver: () => {
+						ce && A(to(e.Value));
 					} }),
 					children: /* @__PURE__ */ p("div", { dangerouslySetInnerHTML: { __html: e.Value } })
 				}, `Category_${t}`))] }) : null,
 				o && o.length ? /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p("h3", { children: g }), o.map((e, t) => /* @__PURE__ */ p("li", {
-					onClick: () => M(D, 1, e),
-					className: A === `Popular_${t}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
-					...ae({ onMouseOver: () => {
-						se && ue(aa(e.Value));
+					onClick: () => j(E, 1, e),
+					className: k === `Popular_${t}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
+					...oe({ onMouseOver: () => {
+						ce && A(to(e.Value));
 					} }),
 					children: /* @__PURE__ */ p("div", { dangerouslySetInnerHTML: { __html: e.Value } })
 				}, `Popular_${t}`))] }) : null,
 				l && l.length ? /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p("h3", { children: y }), l.map((t, n) => /* @__PURE__ */ p("li", {
 					onClick: () => {
-						let n = ci(t, k);
-						P.track("autocompleteclick", {
+						let n = ia(t, O);
+						N.track("autocompleteclick", {
 							keyword: e.inputValue,
 							suggestType: 4,
 							name: t.Value,
 							url: n
-						}), j(t.Results && t.Results.DocId, n);
+						}), de(t.Results && t.Results.DocId, n);
 					},
-					className: A === `Content_${n}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
-					...ae({ onMouseOver: () => {
-						ue(aa(t.Value));
+					className: k === `Content_${n}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
+					...oe({ onMouseOver: () => {
+						A(to(t.Value));
 					} }),
 					children: t.Value
 				}, `Content_${n}`))] }) : null,
 				h && h.length ? /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p("h3", { children: S }), h.map((e, t) => /* @__PURE__ */ p("li", {
-					onClick: () => de(D, null, e.Value),
-					className: A === `Content_${t}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
+					onClick: () => et(E, null, e.Value),
+					className: k === `Content_${t}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
 					children: e.Value
 				}, `Content_${t}`))] }) : d && d.length ? /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p("h3", { children: x }), d.map((e, t) => /* @__PURE__ */ p("li", {
-					onClick: () => de(D, null, e.Value),
-					className: A === `Content_${t}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
+					onClick: () => et(E, null, e.Value),
+					className: k === `Content_${t}` ? "autosuggest-menu__item autosuggest-menu__item--highlighted" : "autosuggest-menu__item",
 					children: e.Value
 				}, `Content_${t}`))] }) : null
 			] })
@@ -1325,7 +1386,7 @@ function sa({ downshift: e, searchResults: t, onViewMatches: r, isLoading: i }) 
 	});
 }
 // src/components/ui/SearchBox/SearchSuggestionsList.tsx
-function ca({ isLoading: e, searchResults: t, downshift: n, onViewMatches: r, SuggestionList: i = sa }) {
+function io({ isLoading: e, searchResults: t, downshift: n, onViewMatches: r, SuggestionList: i = ro }) {
 	let { Popular: a, Categories: o, Products: s, Content: c } = t;
 	return /* @__PURE__ */ p(i, {
 		isLoading: e,
@@ -1335,8 +1396,8 @@ function ca({ isLoading: e, searchResults: t, downshift: n, onViewMatches: r, Su
 	});
 }
 // src/components/ui/SearchBox/SearchSuggestions.tsx
-function la({ query: e, downshift: t, onViewMatches: n, SuggestionList: r }) {
-	let { config: i } = C(), { store: o, actor: { getClientData: s } } = U(), c = new an(i), [l, d] = u({}), [f, m] = u(!1);
+function ao({ query: e, downshift: t, onViewMatches: n, SuggestionList: r }) {
+	let { config: i } = C(), { store: o, actor: { getClientData: s } } = U(), c = new on(i), [l, d] = u({}), [f, m] = u(!1);
 	a(() => {
 		let t = i.autocompleteDebounce || 200, n = new AbortController(), r = setTimeout(() => h(e, n.signal), t);
 		return () => {
@@ -1354,16 +1415,16 @@ function la({ query: e, downshift: t, onViewMatches: n, SuggestionList: r }) {
 				DisplayFullResponse: !0,
 				FacetSelections: o.pendingSearch.FacetSelections,
 				ClientData: s()
-			}, t).then((e) => new ra(e));
+			}, t).then((e) => new da(e));
 		} catch (e) {
-			if (R(e)) return;
+			if (L(e)) return;
 			console.error("Autocomplete request error:", e);
 		}
 		m(!1), n && d(n);
 	}
 	return /* @__PURE__ */ p("div", {
 		className: "autosuggest-menu",
-		children: /* @__PURE__ */ p(ca, {
+		children: /* @__PURE__ */ p(io, {
 			onViewMatches: n,
 			downshift: t,
 			isLoading: f,
@@ -1373,7 +1434,7 @@ function la({ query: e, downshift: t, onViewMatches: n, SuggestionList: r }) {
 	});
 }
 // src/components/svg/PlusSVG.tsx
-function ua(e) {
+function oo(e) {
 	return /* @__PURE__ */ p("svg", {
 		viewBox: "0 0 32 32",
 		className: "icon " + e.class,
@@ -1383,7 +1444,7 @@ function ua(e) {
 	});
 }
 // src/components/svg/MinusSVG.tsx
-function da(e) {
+function so(e) {
 	return /* @__PURE__ */ p("svg", {
 		viewBox: "0 0 32 32",
 		className: "icon " + e.class,
@@ -1393,7 +1454,7 @@ function da(e) {
 	});
 }
 // src/components/svg/QuestionmarkSVG.tsx
-function eo(e) {
+function co(e) {
 	return /* @__PURE__ */ m("svg", {
 		viewBox: "0 0 32 32",
 		className: "icon " + e.class,
@@ -1407,8 +1468,8 @@ function eo(e) {
 	});
 }
 // src/components/ui/Facets/Facet.tsx
-var to = r.createContext({});
-function no({ facet: e, children: t }) {
+var lo = r.createContext({});
+function uo({ facet: e, children: t }) {
 	let { actor: r } = U(), i = l(null), [a, o] = u(""), [s, c] = u(e.shouldTruncate), [d, h] = u(!!e.IsCollapsedDefault), { t: g } = n(), _ = e.Values;
 	e.shouldSearch && a && (_ = e.Values.filter((e) => e.Label ? e.Label.toLowerCase().indexOf(a.toLowerCase()) !== -1 : !1));
 	let v = 0;
@@ -1437,7 +1498,7 @@ function no({ facet: e, children: t }) {
 		remainingFacets: v,
 		decimalPrecision: 2
 	};
-	return /* @__PURE__ */ p(to.Provider, {
+	return /* @__PURE__ */ p(lo.Provider, {
 		value: {
 			facet: e,
 			state: b,
@@ -1467,13 +1528,13 @@ function no({ facet: e, children: t }) {
 						className: "custom-tooltip",
 						ref: i,
 						tabIndex: 0,
-						children: [/* @__PURE__ */ p(eo, { class: "hawk-questionmark" }), /* @__PURE__ */ m("div", {
+						children: [/* @__PURE__ */ p(co, { class: "hawk-questionmark" }), /* @__PURE__ */ m("div", {
 							className: "right",
 							children: [/* @__PURE__ */ p("div", { dangerouslySetInnerHTML: { __html: e.Tooltip } }), /* @__PURE__ */ p("i", {})]
 						})]
 					}),
 					e.IsCollapsible && (d ? /* @__PURE__ */ m(f, { children: [
-						/* @__PURE__ */ p(ua, {}),
+						/* @__PURE__ */ p(oo, {}),
 						" ",
 						/* @__PURE__ */ p("span", {
 							className: "visually-hidden",
@@ -1481,7 +1542,7 @@ function no({ facet: e, children: t }) {
 						}),
 						" "
 					] }) : /* @__PURE__ */ m(f, { children: [
-						/* @__PURE__ */ p(da, {}),
+						/* @__PURE__ */ p(so, {}),
 						" ",
 						/* @__PURE__ */ p("span", {
 							className: "visually-hidden",
@@ -1505,10 +1566,10 @@ function no({ facet: e, children: t }) {
 	});
 }
 function X() {
-	return i(to);
+	return i(lo);
 }
 // src/components/svg/DashCircleSVG.tsx
-function ro(e) {
+function es(e) {
 	return /* @__PURE__ */ m("svg", {
 		viewBox: "0 0 32 32",
 		className: "icon icon-help-header " + e.class,
@@ -1524,7 +1585,7 @@ function ro(e) {
 	});
 }
 // src/components/svg/CheckmarkSVG.tsx
-function io(e) {
+function ts(e) {
 	return /* @__PURE__ */ p("svg", {
 		viewBox: "0 0 32 32",
 		className: "icon " + e.class,
@@ -1534,7 +1595,7 @@ function io(e) {
 	});
 }
 // src/components/svg/PlusCircleSVG.tsx
-function ao(e) {
+function ns(e) {
 	return /* @__PURE__ */ p("svg", {
 		viewBox: "0 0 20 20",
 		className: "icon " + e.class,
@@ -1544,13 +1605,13 @@ function ao(e) {
 	});
 }
 // src/components/ui/Facets/FacetTypes/Checkbox.tsx
-function oo() {
+function rs() {
 	var e;
 	let { t } = n(), { store: r } = U(), { config: i } = C(), { facet: a, state: { facetValues: o }, actor: s, renderer: c } = X();
 	function l(e) {
 		return /* @__PURE__ */ p("span", {
 			className: e ? "hawk-facet-rail__facet-checkbox hawk-facet-rail__facet-checkbox--checked" : "hawk-facet-rail__facet-checkbox",
-			children: e ? /* @__PURE__ */ p(io, { class: "hawk-facet-rail__facet-checkbox-icon" }) : null
+			children: e ? /* @__PURE__ */ p(ts, { class: "hawk-facet-rail__facet-checkbox-icon" }) : null
 		});
 	}
 	function u(e, n) {
@@ -1558,11 +1619,11 @@ function oo() {
 			onClick: (t) => s.negateFacet(e),
 			className: "hawk-facet-rail__facet-btn-exclude",
 			"aria-describedby": "visually-hidden",
-			children: n ? /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p(ao, { class: "hawk-facet-rail__facet-btn-include" }), /* @__PURE__ */ p("span", {
+			children: n ? /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p(ns, { class: "hawk-facet-rail__facet-btn-include" }), /* @__PURE__ */ p("span", {
 				id: "visually-hidden",
 				className: "visually-hidden",
 				children: t("Include facet")
-			})] }) : /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p(ro, {}), /* @__PURE__ */ p("span", {
+			})] }) : /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p(es, {}), /* @__PURE__ */ p("span", {
 				id: "visually-hidden",
 				className: "visually-hidden",
 				children: t("Exclude facet")
@@ -1640,7 +1701,7 @@ function oo() {
 	});
 }
 // src/components/ui/Facets/FacetTypes/Search.tsx
-function so() {
+function is() {
 	let { store: e, actor: t } = U(), { facet: r, actor: i } = X(), [a, o] = u(void 0), { t: s, i18n: c } = n();
 	return /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p("div", {
 		className: "hawk-facet-rail__facet-values",
@@ -1666,7 +1727,7 @@ function so() {
 	})] });
 }
 // src/components/ui/Facets/FacetTypes/Link.tsx
-function co() {
+function as() {
 	let { store: e } = U(), { facet: t, state: { facetValues: n }, actor: r, renderer: i } = X();
 	return /* @__PURE__ */ m("div", {
 		className: "hawk-facet-rail__facet-values",
@@ -1704,7 +1765,7 @@ function Z(e) {
 	let t = new Date(e), n = t.getFullYear().toString(), r = (t.getMonth() + 101).toString().substring(1), i = (t.getDate() + 100).toString().substring(1);
 	return n + "-" + r + "-" + i;
 }
-function lo(e) {
+function os(e) {
 	let [t, n] = u(0), [r, i] = u(0);
 	return a(() => {
 		n(e.values[0]), i(e.values[1]);
@@ -1734,7 +1795,7 @@ function lo(e) {
 	});
 }
 // src/components/ui/Facets/RangeSlider.tsx
-function uo({ min: e, max: t, values: r, step: i, onChange: o, onValuesUpdated: s }) {
+function ss({ min: e, max: t, values: r, step: i, onChange: o, onValuesUpdated: s }) {
 	let { t: c } = n(), [l, d] = u(r);
 	a(() => {
 		d(r);
@@ -1786,17 +1847,17 @@ function uo({ min: e, max: t, values: r, step: i, onChange: o, onValuesUpdated: 
 	});
 }
 // src/components/ui/Facets/FacetTypes/SliderDate.tsx
-function es(e) {
+function cs(e) {
 	let t = e.getFullYear().toString(), n = (e.getMonth() + 101).toString().substring(1), r = (e.getDate() + 100).toString().substring(1);
 	return t + "-" + n + "-" + r;
 }
-function ts(e) {
+function ls(e) {
 	return e && e.replace(/-/g, "/");
 }
 function Q(e) {
 	return e ? Number(new Date(e).getTime()) : null;
 }
-function ns() {
+function us() {
 	let { store: { facetSelections: e } } = U(), { state: { facetValues: t, decimalPrecision: n }, facet: r, actor: i } = X(), o = t.length > 0 ? t[0] : null, [s, c] = u(o && Q(o.RangeMin)), [l, d] = u(o && Q(o.RangeMax)), [f, h] = u(o && Q(o.RangeStart)), [g, _] = u(o && Q(o.RangeEnd)), [v, y] = u(), [b, x] = u();
 	if (a(() => {
 		let t = r.ParamName || r.Field;
@@ -1808,14 +1869,14 @@ function ns() {
 	function S(e, t) {
 		if (e === void 0 || t === void 0 || isNaN(e) || isNaN(t)) return;
 		y(e), x(t);
-		let n = `${ts(es(new Date(e)))},${ts(es(new Date(t)))}`;
+		let n = `${ls(cs(new Date(e)))},${ls(cs(new Date(t)))}`;
 		i.setFacets([n]);
 	}
 	return B(r.ParamName || r.Field), /* @__PURE__ */ p("div", {
 		className: "hawk-facet-rail__facet-values",
 		children: /* @__PURE__ */ m("div", {
 			className: "hawk-facet-rail__facet-values-link",
-			children: [/* @__PURE__ */ p(lo, {
+			children: [/* @__PURE__ */ p(os, {
 				min: s,
 				max: l,
 				values: [v === void 0 ? f : Math.max(v, s), b === void 0 ? g : Math.min(b, l)],
@@ -1823,7 +1884,7 @@ function ns() {
 					let n = v, r = b;
 					v === void 0 && f !== null && (n = f), b === void 0 && g !== null && (r = g), n !== void 0 && r !== void 0 && (n !== e && e <= r && (n = s !== null && e <= s ? s : e), r !== t && t >= n && (r = l !== null && t >= l ? l : t), S(n, r));
 				}
-			}), /* @__PURE__ */ p(uo, {
+			}), /* @__PURE__ */ p(ss, {
 				step: 864e5,
 				min: s,
 				max: l,
@@ -1841,7 +1902,7 @@ function ns() {
 	});
 }
 // src/components/ui/Facets/SliderNumericInputs.tsx
-function rs(e, t, n, r) {
+function ds(e, t, n, r) {
 	if (e === "" || isNaN(Number(e))) return e;
 	if (!t) return String(Number(Number(e).toFixed(r)));
 	let i = Number(e), a = Number.isInteger(i) ? 0 : Math.min(2, r), o = i.toLocaleString("en-US", {
@@ -1850,7 +1911,7 @@ function rs(e, t, n, r) {
 	});
 	return (n || "") + o;
 }
-function is({ value: e, label: t, className: n, props: r, onCommit: i }) {
+function ec({ value: e, label: t, className: n, props: r, onCommit: i }) {
 	let [o, s] = u(e), [c, l] = u(!1);
 	return a(() => {
 		c || s(e);
@@ -1859,7 +1920,7 @@ function is({ value: e, label: t, className: n, props: r, onCommit: i }) {
 		inputMode: "decimal",
 		className: n,
 		"aria-label": t,
-		value: c ? o : rs(o, r.isCurrency, r.currencySymbol, r.decimalPrecision),
+		value: c ? o : ds(o, r.isCurrency, r.currencySymbol, r.decimalPrecision),
 		onFocus: () => l(!0),
 		onChange: (e) => s(e.currentTarget.value.replace(/[^0-9.\-]/g, "")),
 		onBlur: () => {
@@ -1870,7 +1931,7 @@ function is({ value: e, label: t, className: n, props: r, onCommit: i }) {
 		}
 	});
 }
-function as(e) {
+function tc(e) {
 	let { t } = n(), [r, i] = e.values.map((e) => String(e));
 	function a(t, n) {
 		let r = Number(t), i = Number(n);
@@ -1878,13 +1939,13 @@ function as(e) {
 	}
 	return /* @__PURE__ */ m("div", {
 		className: "hawk-sliderNumeric",
-		children: [/* @__PURE__ */ p(is, {
+		children: [/* @__PURE__ */ p(ec, {
 			value: r,
 			label: t("min range"),
 			className: "hawk-numericInput numeric-from",
 			props: e,
 			onCommit: (e) => a(e, i)
-		}), /* @__PURE__ */ p(is, {
+		}), /* @__PURE__ */ p(ec, {
 			value: i,
 			label: t("max range"),
 			className: "hawk-numericInput numeric-to",
@@ -1894,10 +1955,10 @@ function as(e) {
 	});
 }
 // src/components/ui/Facets/FacetTypes/SliderNumeric.tsx
-function os() {
-	let { store: { facetSelections: e } } = U(), { state: { facetValues: t, decimalPrecision: n }, facet: r, actor: i } = X(), o = t.length > 0 ? t[0] : null, [s, c] = u(o && Number(parseFloat(o.RangeMin || "").toFixed(2))), [l, d] = u(o && Number(parseFloat(o.RangeMax || "").toFixed(2))), [f, h] = u(o && Number(parseFloat(o.RangeStart || "").toFixed(2))), [g, _] = u(o && Number(parseFloat(o.RangeEnd || "").toFixed(2))), [v, y] = u(), [b, x] = u(), [S, C] = u(r.IsCurrency), [w, T] = u(r.CurrencySymbol);
+function nc() {
+	let { store: { facetSelections: e } } = U(), { state: { facetValues: t, decimalPrecision: n }, facet: r, actor: i } = X(), o = t.length > 0 ? t[0] : null, [s, c] = u(o && Number(parseFloat(o.RangeMin || "").toFixed(2))), [l, d] = u(o && Number(parseFloat(o.RangeMax || "").toFixed(2))), [f, h] = u(o && Number(parseFloat(o.RangeStart || "").toFixed(2))), [g, _] = u(o && Number(parseFloat(o.RangeEnd || "").toFixed(2))), [v, y] = u(), [b, x] = u(), [S, C] = u(r.IsCurrency), [w, ee] = u(r.CurrencySymbol);
 	if (a(() => {
-		T(r.CurrencySymbol || "$"), C(r.IsCurrency);
+		ee(r.CurrencySymbol || "$"), C(r.IsCurrency);
 	}, [r]), a(() => {
 		let t = r.ParamName || r.Field;
 		if (!t || !(t in e)) y(void 0), x(void 0);
@@ -1910,7 +1971,7 @@ function os() {
 		let e = t.length > 0 ? t[0] : null;
 		c(e && Number(parseFloat(e.RangeMin || "").toFixed(2))), d(e && Number(parseFloat(e.RangeMax || "").toFixed(2))), h(e && Number(parseFloat(e.RangeStart || "").toFixed(2))), _(e && Number(parseFloat(e.RangeEnd || "").toFixed(2)));
 	}, [t]), s === null || isNaN(s) || l === null || isNaN(l) || f === null || isNaN(f) || g === null || isNaN(g)) return null;
-	function E(e, t) {
+	function T(e, t) {
 		if (e === void 0 || t === void 0 || isNaN(e) || isNaN(t)) return;
 		y(e), x(t);
 		let n = `${e},${t}`;
@@ -1920,7 +1981,7 @@ function os() {
 		className: "hawk-facet-rail__facet-values",
 		children: /* @__PURE__ */ m("div", {
 			className: "hawk-facet-rail__facet-values-link",
-			children: [/* @__PURE__ */ p(as, {
+			children: [/* @__PURE__ */ p(tc, {
 				min: s,
 				max: l,
 				currencySymbol: w,
@@ -1928,28 +1989,28 @@ function os() {
 				values: [v === void 0 ? f : Math.max(v, s), b === void 0 ? g : Math.min(b, l)],
 				onValueChange: function(e, t) {
 					let n = v, r = b;
-					v === void 0 && f !== null && (n = f), b === void 0 && g !== null && (r = g), n !== void 0 && r !== void 0 && (n !== e && e <= r && (n = s !== null && e <= s ? s : e), r !== t && t >= n && (r = l !== null && t >= l ? l : t), y(n), x(r), E(n, r));
+					v === void 0 && f !== null && (n = f), b === void 0 && g !== null && (r = g), n !== void 0 && r !== void 0 && (n !== e && e <= r && (n = s !== null && e <= s ? s : e), r !== t && t >= n && (r = l !== null && t >= l ? l : t), y(n), x(r), T(n, r));
 				},
 				decimalPrecision: n
-			}), /* @__PURE__ */ p(uo, {
+			}), /* @__PURE__ */ p(ss, {
 				min: s,
 				max: l,
 				values: [Math.floor(v === void 0 ? f : Math.max(v, s)), Math.ceil(b === void 0 ? g : Math.min(b, l))],
 				onChange: function(e) {
 					let [t, n] = e.values;
-					E(t, n);
+					T(t, n);
 				}
 			})]
 		})
 	});
 }
 // src/components/ui/Facets/FacetTypes/Slider.tsx
-function ss() {
+function rc() {
 	let { facet: e } = X();
-	return e.DataType && e.DataType === "datetime" ? /* @__PURE__ */ p(ns, {}) : /* @__PURE__ */ p(os, {});
+	return e.DataType && e.DataType === "datetime" ? /* @__PURE__ */ p(us, {}) : /* @__PURE__ */ p(nc, {});
 }
 // src/components/ui/Facets/FacetTypes/SwatchItem.tsx
-function cs(e) {
+function ic(e) {
 	let { config: t } = C(), n = e.swatchValue.Value || "", r = t.dashboardUrl + (e.facetSwatch.AssetUrl ? e.facetSwatch.AssetUrl : e.facetSwatch.AssetName), i = { backgroundColor: e.facetSwatch.Color }, a = "hawk-facet-rail__facet-list-item" + (e.isSelected ? " hawkFacet-active" : "") + (e.isNegated ? " hawkFacet-negative" : "");
 	return /* @__PURE__ */ m("li", {
 		className: a,
@@ -1978,7 +2039,7 @@ function cs(e) {
 	}, e.facetSwatch.Value);
 }
 // src/components/ui/Facets/FacetTypes/Swatch.tsx
-function ls() {
+function ac() {
 	let { store: e } = U(), { facet: t, actor: n, state: { facetValues: r }, renderer: i } = X();
 	function a(e, t) {
 		t ? n.negateFacet(e) : n.selectFacet(e);
@@ -1993,7 +2054,7 @@ function ls() {
 					let r = n.Value || "", i = t.SwatchData && t.SwatchData.find((e) => e.Value.toLowerCase() === r.toLowerCase());
 					if (!i) return;
 					let o = e.isFacetSelected(t, n).state, s = o === w.Negated, c = o !== w.NotSelected, l = !!i.Color;
-					return /* @__PURE__ */ p(cs, {
+					return /* @__PURE__ */ p(ic, {
 						swatchValue: n,
 						facetSwatch: i,
 						isSelected: c,
@@ -2006,7 +2067,7 @@ function ls() {
 		}), i.renderTruncation()]
 	});
 }
-function us(e) {
+function oc(e) {
 	let { t } = n(), { store: r } = U(), { facet: i } = X(), [o, s] = u(!1), [c, l] = u(i.shouldTruncate), d = e.hierarchyValue || "", h = e.hierarchyValue.Children || [], g = 0, _ = i.DisplayType === "truncating" && h.length > i.TruncateThreshold;
 	if (_ && c) {
 		let e = h.length;
@@ -2027,7 +2088,7 @@ function us(e) {
 					"aria-pressed": e.isSelected,
 					children: [/* @__PURE__ */ p("span", {
 						className: e.isSelected ? "hawk-facet-rail__facet-checkbox hawk-facet-rail__facet-checkbox--checked" : "hawk-facet-rail__facet-checkbox",
-						children: e.isSelected ? /* @__PURE__ */ p(io, { class: "hawk-facet-rail__facet-checkbox-icon" }) : null
+						children: e.isSelected ? /* @__PURE__ */ p(ts, { class: "hawk-facet-rail__facet-checkbox-icon" }) : null
 					}), /* @__PURE__ */ m("span", {
 						style: e.isNegated ? { textDecoration: "line-through" } : void 0,
 						className: "hawk-facet-rail__facet-name",
@@ -2043,11 +2104,11 @@ function us(e) {
 					onClick: (t) => e.onValueSelected(d, !0),
 					className: "hawk-facet-rail__facet-btn-exclude",
 					"aria-describedby": "visually-hidden",
-					children: e.isNegated ? /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p(ao, { class: "hawk-facet-rail__facet-btn-include" }), /* @__PURE__ */ p("span", {
+					children: e.isNegated ? /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p(ns, { class: "hawk-facet-rail__facet-btn-include" }), /* @__PURE__ */ p("span", {
 						id: "visually-hidden",
 						className: "visually-hidden",
 						children: t("Include facet")
-					})] }) : /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p(ro, {}), /* @__PURE__ */ p("span", {
+					})] }) : /* @__PURE__ */ m(f, { children: [/* @__PURE__ */ p(es, {}), /* @__PURE__ */ p("span", {
 						id: "visually-hidden",
 						className: "visually-hidden",
 						children: t("Exclude facet")
@@ -2072,7 +2133,7 @@ function us(e) {
 				className: "hawkFacet-group-inside",
 				children: [h.map((t) => {
 					let n = r.isFacetSelected(i, t, r.negativeFacetValuePrefix).state, a = n === w.Negated, o = n !== w.NotSelected;
-					return /* @__PURE__ */ p(us, {
+					return /* @__PURE__ */ p(oc, {
 						hierarchyValue: t,
 						isSelected: o,
 						isNegated: a,
@@ -2091,7 +2152,7 @@ function us(e) {
 	});
 }
 // src/components/ui/Facets/FacetTypes/Nested.tsx
-function ds() {
+function sc() {
 	let { store: e } = U(), { facet: t, state: { facetValues: n }, actor: r, renderer: i } = X();
 	function a(e, t) {
 		t ? r.negateFacet(e) : r.selectFacet(e);
@@ -2104,7 +2165,7 @@ function ds() {
 				className: "hawk-facet-rail__facet-list",
 				children: n.map((n) => {
 					let r = e.isFacetSelected(t, n, e.negativeFacetValuePrefix).state, i = r !== w.NotSelected, o = r === w.Negated;
-					return /* @__PURE__ */ p(us, {
+					return /* @__PURE__ */ p(oc, {
 						hierarchyValue: n,
 						isSelected: i,
 						isNegated: o,
@@ -2116,18 +2177,18 @@ function ds() {
 	});
 }
 // src/util/Dates.ts
-function ec(e) {
+function cc(e) {
 	if (e == null || e === "") return null;
 	let t = e instanceof Date ? e : new Date(typeof e == "string" ? e.replace(/\//g, "-") : e);
 	return isNaN(t.getTime()) ? null : t;
 }
-var tc = (e) => String(e).padStart(2, "0");
-function nc(e) {
-	let t = ec(e);
-	return t ? `${t.getFullYear()}-${tc(t.getMonth() + 1)}-${tc(t.getDate())}T${tc(t.getHours())}:${tc(t.getMinutes())}` : "";
+var lc = (e) => String(e).padStart(2, "0");
+function uc(e) {
+	let t = cc(e);
+	return t ? `${t.getFullYear()}-${lc(t.getMonth() + 1)}-${lc(t.getDate())}T${lc(t.getHours())}:${lc(t.getMinutes())}` : "";
 }
-function rc(e, t) {
-	let n = ec(e);
+function dc(e, t) {
+	let n = cc(e);
 	if (!n) return typeof e == "string" ? e : "";
 	try {
 		return new Intl.DateTimeFormat(t || void 0, {
@@ -2138,8 +2199,8 @@ function rc(e, t) {
 		return n.toLocaleString();
 	}
 }
-function ic(e, t) {
-	let n = ec(e);
+function el(e, t) {
+	let n = cc(e);
 	if (!n) return typeof e == "string" ? e : "";
 	try {
 		return new Intl.DateTimeFormat(t || void 0, { dateStyle: "medium" }).format(n);
@@ -2148,11 +2209,11 @@ function ic(e, t) {
 	}
 }
 // src/components/ui/Facets/FacetTypes/OpenRangeDatetime.tsx
-function ac(e) {
+function tl(e) {
 	return e && e.replace(/-/g, "/");
 }
-function oc() {
-	let { t: e } = n(), { actor: t } = U(), { store: { facetSelections: r } } = U(), { state: { facetValues: i }, facet: o, actor: s } = X(), c = i.length > 0 ? i[0] : null, l = c ? nc(c.RangeStart) : "", d = c ? nc(c.RangeEnd) : "", [f, h] = u(l || ""), [g, _] = u(d || ""), v = i.length > 0 ? i[0] : null, y = v && v.RangeStart || "", b = v && v.RangeEnd || "";
+function nl() {
+	let { t: e } = n(), { actor: t } = U(), { store: { facetSelections: r } } = U(), { state: { facetValues: i }, facet: o, actor: s } = X(), c = i.length > 0 ? i[0] : null, l = c ? uc(c.RangeStart) : "", d = c ? uc(c.RangeEnd) : "", [f, h] = u(l || ""), [g, _] = u(d || ""), v = i.length > 0 ? i[0] : null, y = v && v.RangeStart || "", b = v && v.RangeEnd || "";
 	if (a(() => {
 		let e = o.ParamName || o.Field;
 		if (!e || !(e in r)) h(l), _(d);
@@ -2164,7 +2225,7 @@ function oc() {
 	function x(e, n) {
 		if (h(e), _(n), e === "" && n === "") t.clearFacet(o);
 		else {
-			let t = `${ac(e)},${ac(n)}`;
+			let t = `${tl(e)},${tl(n)}`;
 			s.setFacets([t]);
 		}
 	}
@@ -2200,7 +2261,7 @@ function oc() {
 	});
 }
 // src/components/ui/Facets/FacetTypes/OpenRangeNumber.tsx
-function sc() {
+function rl() {
 	let { t: e } = n(), { actor: t } = U(), { state: { facetValues: r }, facet: i, actor: a } = X(), o = r.length > 0 ? r[0] : null, s = o && o.RangeStart || "", c = o && o.RangeEnd || "", [l, d] = u(s || ""), [f, h] = u(c || "");
 	function g(e, n) {
 		if (d(e), h(n), e === "" && n === "") t.clearFacet(i);
@@ -2238,12 +2299,12 @@ function sc() {
 	}));
 }
 // src/components/ui/Facets/FacetTypes/OpenRange.tsx
-function cc() {
+function il() {
 	let { facet: e } = X();
-	return e.DataType && e.DataType === "datetime" ? /* @__PURE__ */ p(oc, {}) : /* @__PURE__ */ p(sc, {});
+	return e.DataType && e.DataType === "datetime" ? /* @__PURE__ */ p(nl, {}) : /* @__PURE__ */ p(rl, {});
 }
 // src/components/ui/Facets/FacetTypes/SizeItem.tsx
-var lc = r.memo(({ size: e, onSwatchSelected: t, isNegated: n }) => /* @__PURE__ */ p("li", {
+var al = r.memo(({ size: e, onSwatchSelected: t, isNegated: n }) => /* @__PURE__ */ p("li", {
 	className: e.Selected ? "selected" : "",
 	children: /* @__PURE__ */ p("button", {
 		onClick: () => t(e.Value, n),
@@ -2252,7 +2313,7 @@ var lc = r.memo(({ size: e, onSwatchSelected: t, isNegated: n }) => /* @__PURE__
 	})
 }, e.Value));
 // src/components/ui/Facets/FacetTypes/Size.tsx
-function uc() {
+function ol() {
 	let { store: e } = U(), { facet: t, actor: n, state: { facetValues: r } } = X();
 	function i(e, t) {
 		t ? n.negateFacet(e) : n.selectFacet(e);
@@ -2265,7 +2326,7 @@ function uc() {
 				className: "hawk-facet-rail__facet-list col-sm-8",
 				children: t.Values && r.map((n) => {
 					let r = e.isFacetSelected(t, n).state === w.Negated;
-					return /* @__PURE__ */ p(lc, {
+					return /* @__PURE__ */ p(al, {
 						size: {
 							...n,
 							Value: n.Value || "",
@@ -2280,7 +2341,7 @@ function uc() {
 	});
 }
 // src/components/ui/Facets/FacetTypes/NestedLinkItem.tsx
-function dc(e) {
+function sl(e) {
 	let { store: t } = U(), { facet: n } = X(), [r, i] = u(!1), [a, o] = u(n.shouldTruncate), s = e.hierarchyValue || "", c = e.hierarchyValue.Children || [], l = 0, d = n.DisplayType === "truncating" && c.length > n.TruncateThreshold;
 	if (d && a) {
 		let e = c.length;
@@ -2316,7 +2377,7 @@ function dc(e) {
 				className: "hawkFacet-group-inside",
 				children: [c.map((r) => {
 					let i = t.isFacetSelected(n, r).state, a = i === w.Negated, o = i !== w.NotSelected;
-					return /* @__PURE__ */ p(dc, {
+					return /* @__PURE__ */ p(sl, {
 						hierarchyValue: r,
 						isSelected: o,
 						isNegated: a,
@@ -2335,7 +2396,7 @@ function dc(e) {
 	});
 }
 // src/components/ui/Facets/FacetTypes/NestedLink.tsx
-function el() {
+function cl() {
 	let { store: e } = U(), { facet: t, state: { facetValues: n }, actor: r, renderer: i } = X();
 	function a(e, t) {
 		t ? r.negateFacet(e) : r.selectFacet(e);
@@ -2348,7 +2409,7 @@ function el() {
 				className: "hawk-facet-rail__facet-list",
 				children: n.map((n) => {
 					let r = e.isFacetSelected(t, n).state, i = r !== w.NotSelected, o = r === w.Negated;
-					return /* @__PURE__ */ p(dc, {
+					return /* @__PURE__ */ p(sl, {
 						hierarchyValue: n,
 						isSelected: i,
 						isNegated: o,
@@ -2360,7 +2421,7 @@ function el() {
 	});
 }
 // src/components/ui/Facets/FacetTypes/Distance.tsx
-function tl() {
+function ll() {
 	var e;
 	let { store: t } = U(), { facet: n, actor: r, renderer: i, state: { facetValues: a } } = X();
 	return /* @__PURE__ */ m("div", {
@@ -2404,51 +2465,51 @@ function tl() {
 	});
 }
 // src/components/ui/Facets/Overrides.ts
-var nl = [
+var ul = [
 	{
-		facetType: F.Checkbox,
-		component: oo
+		facetType: P.Checkbox,
+		component: rs
 	},
 	{
-		facetType: F.NestedCheckbox,
-		component: ds
+		facetType: P.NestedCheckbox,
+		component: sc
 	},
 	{
-		facetType: F.SearchWithin,
-		component: so
+		facetType: P.SearchWithin,
+		component: is
 	},
 	{
-		facetType: F.Link,
-		component: co
+		facetType: P.Link,
+		component: as
 	},
 	{
-		facetType: F.Slider,
-		component: ss
+		facetType: P.Slider,
+		component: rc
 	},
 	{
-		facetType: F.Swatch,
-		component: ls
+		facetType: P.Swatch,
+		component: ac
 	},
 	{
-		facetType: F.OpenRange,
-		component: cc
+		facetType: P.OpenRange,
+		component: il
 	},
 	{
-		facetType: F.Size,
-		component: uc
+		facetType: P.Size,
+		component: ol
 	},
 	{
-		facetType: F.Nestedlink,
-		component: el
+		facetType: P.Nestedlink,
+		component: cl
 	},
 	{
-		facetType: F.RecentSearches,
+		facetType: P.RecentSearches,
 		component: 
 		// src/components/ui/Facets/FacetTypes/RecentSearches.tsx
 		function() {
-			let { t: e } = n(), { facet: t } = X(), { actor: r, store: { pendingSearch: i } } = U(), { config: { siteDirectory: o } } = C(), s = I(t.FacetType), [c, l] = u(d(en(s, o), o));
+			let { t: e } = n(), { facet: t } = X(), { actor: r, store: { pendingSearch: i } } = U(), { config: { siteDirectory: o } } = C(), s = F(t.FacetType), [c, l] = u(d(tn(s, o), o));
 			a(() => {
-				l(d(en(s, o), o));
+				l(d(tn(s, o), o));
 			}, [i.Keyword]);
 			function d(e, t) {
 				return t ? e[t] || {} : e;
@@ -2472,7 +2533,7 @@ var nl = [
 						]
 					}, t)), /* @__PURE__ */ p("button", {
 						type: "button",
-						onClick: () => (l([]), rn(t.FacetType), void 0),
+						onClick: () => (l([]), an(t.FacetType), void 0),
 						children: e("Clear All")
 					})]
 				}) : /* @__PURE__ */ p("div", { children: e("Recent searches are empty") })
@@ -2480,46 +2541,46 @@ var nl = [
 		}
 	},
 	{
-		facetType: F.Distance,
-		component: tl
+		facetType: P.Distance,
+		component: ll
 	}
-], rl = [
+], dl = [
 	{
 		SuggestionType: W.Product,
-		SuggestionStrategy: new ui()
+		SuggestionStrategy: new oa()
 	},
 	{
 		SuggestionType: W.Category,
-		SuggestionStrategy: new ii()
+		SuggestionStrategy: new ea()
 	},
 	{
 		SuggestionType: W.Popular,
-		SuggestionStrategy: new na()
+		SuggestionStrategy: new ua()
 	},
 	{
 		SuggestionType: W.Content,
-		SuggestionStrategy: new ea()
+		SuggestionStrategy: new ca()
 	}
 ];
-function il(e) {
+function eu(e) {
 	let t = [];
-	for (let n in F) {
-		let r = F[n], i = e.find((e) => e.facetType === r) || nl.find((e) => e.facetType === r);
+	for (let n in P) {
+		let r = P[n], i = e.find((e) => e.facetType === r) || ul.find((e) => e.facetType === r);
 		i && t.push(i);
 	}
 	return t;
 }
-function al(e) {
+function tu(e) {
 	let t = [];
 	for (let n in W) {
-		let r = W[n], i = e.find((e) => e.SuggestionType === r) || rl.find((e) => e.SuggestionType === r);
+		let r = W[n], i = e.find((e) => e.SuggestionType === r) || dl.find((e) => e.SuggestionType === r);
 		i && t.push(i);
 	}
 	return t;
 }
 // src/components/ui/SearchBox/SearchBoxBase.tsx
-function ol({ initialValue: e, onSubmit: t, onViewMatches: i, SuggestionList: o }) {
-	let { config: s } = C(), c = al(s.autocompleteStrategies || []), { t: l, i18n: d } = n(), { store: { pendingSearch: f, searchResults: g } } = U(), [_, v] = u(""), y = s.showSuggestionsOnFocus === !0;
+function nu({ initialValue: e, onSubmit: t, onViewMatches: i, SuggestionList: o }) {
+	let { config: s } = C(), c = tu(s.autocompleteStrategies || []), { t: l, i18n: d } = n(), { store: { pendingSearch: f, searchResults: g } } = U(), [_, v] = u(""), y = s.showSuggestionsOnFocus === !0;
 	a(() => {
 		v(decodeURIComponent(f.Keyword || ""));
 	}, [
@@ -2579,7 +2640,7 @@ function ol({ initialValue: e, onSubmit: t, onViewMatches: i, SuggestionList: o 
 								"aria-labelledby": "autocomplete-search-box"
 							})
 						}),
-						u ? /* @__PURE__ */ p(la, {
+						u ? /* @__PURE__ */ p(ao, {
 							query: r || "",
 							downshift: e,
 							onViewMatches: i,
@@ -2592,51 +2653,54 @@ function ol({ initialValue: e, onSubmit: t, onViewMatches: i, SuggestionList: o 
 	});
 }
 // src/components/ui/SearchBox/GlobalSearchBox.tsx
-function sl({ SuggestionList: e }) {
-	let { config: t } = C(), { store: n } = U();
-	function r(e) {
-		let r = V({
+function ru({ SuggestionList: e, requestType: t }) {
+	let { config: n } = C(), { store: r } = U();
+	function i(e) {
+		let i = V({
 			Keyword: e || void 0,
-			IndexName: t.indexName,
-			Language: n.language || void 0
+			IndexName: n.indexName,
+			Language: r.language || void 0,
+			RequestType: t
 		});
-		location.assign((t.searchPageUrl || "/search") + (r === "?" ? "" : r));
+		location.assign((n.searchPageUrl || "/search") + (i === "?" ? "" : i));
 	}
 	return /* @__PURE__ */ p("div", {
 		className: "hawk hawk__searchBox",
-		children: /* @__PURE__ */ p(ol, {
+		children: /* @__PURE__ */ p(nu, {
 			onSubmit: function(e, t) {
 				let { inputValue: n } = t;
-				e.key === "Enter" && r(n);
+				e.key === "Enter" && i(n);
 			},
 			onViewMatches: function(e) {
 				let { inputValue: t, closeMenu: n } = e;
-				r(t), n();
+				i(t), n();
 			},
 			SuggestionList: e
 		})
 	});
 }
 // src/components/ui/SearchBox/SearchBox.tsx
-function cl({ SuggestionList: e }) {
-	let { store: t, actor: n } = U();
+function iu({ SuggestionList: e, requestType: t }) {
+	let { store: n, actor: r } = U();
 	return /* @__PURE__ */ p("div", {
 		className: "hawk__searchBox",
-		children: /* @__PURE__ */ p(ol, {
+		children: /* @__PURE__ */ p(nu, {
 			onViewMatches: function(e) {
-				let { inputValue: t, closeMenu: r } = e;
-				n.setSearch({
+				let { inputValue: n, closeMenu: i } = e;
+				r.setSearch({
 					PageId: void 0,
 					CustomUrl: void 0,
-					Keyword: t || ""
-				}, !0, !0), r();
+					Keyword: n || "",
+					RequestType: t
+				}, !0, !0), i();
 			},
-			initialValue: t && t.pendingSearch ? t.pendingSearch.Keyword : "",
-			onSubmit: function(e, t) {
-				let r = e.currentTarget.value.trim().length;
-				e.key === "Enter" && r && n.setSearch({
+			initialValue: n && n.pendingSearch ? n.pendingSearch.Keyword : "",
+			onSubmit: function(e, n) {
+				let i = e.currentTarget.value.trim().length;
+				e.key === "Enter" && i && r.setSearch({
 					Keyword: encodeURIComponent(e.currentTarget.value),
-					IgnoreSpellcheck: !1
+					IgnoreSpellcheck: !1,
+					RequestType: t
 				}, !0, !0);
 			},
 			SuggestionList: e
@@ -2644,7 +2708,7 @@ function cl({ SuggestionList: e }) {
 	});
 }
 // src/components/ui/Facets/PlaceholderFacetValue.tsx
-function ll() {
+function au() {
 	let [e] = u(Math.round(Math.random() * 100 + 100));
 	return /* @__PURE__ */ m("li", {
 		className: "hawk-facet-rail__facet-list-item",
@@ -2661,7 +2725,7 @@ function ll() {
 	});
 }
 // src/components/ui/Facets/PlaceholderFacet.tsx
-function ul() {
+function ou() {
 	let [e] = u(Math.round(Math.random() * 125 + 125)), [t] = u(Math.round(Math.random() * 7 + 1));
 	return /* @__PURE__ */ m("div", {
 		className: "hawk-facet-rail__facet",
@@ -2679,7 +2743,7 @@ function ul() {
 					className: "hawk-facet-rail__facet-values-checkbox",
 					children: /* @__PURE__ */ p("ul", {
 						className: "hawk-facet-rail__facet-list",
-						children: [...Array(t)].map((e, t) => /* @__PURE__ */ p(ll, {}, t))
+						children: [...Array(t)].map((e, t) => /* @__PURE__ */ p(au, {}, t))
 					})
 				})
 			})
@@ -2687,8 +2751,8 @@ function ul() {
 	});
 }
 // src/components/ui/Facets/FacetList.tsx
-function dl() {
-	let { t: e } = n(), { store: { searchResults: t } } = U(), { config: r } = C(), [i] = u(Math.round(Math.random() * 2 + 3)), a = il(r.facetOverrides || []);
+function su() {
+	let { t: e } = n(), { store: { searchResults: t } } = U(), { config: r } = C(), [i] = u(Math.round(Math.random() * 2 + 3)), a = eu(r.facetOverrides || []);
 	return /* @__PURE__ */ p("ul", {
 		className: "hawk-facet-rail__facet-list",
 		tabIndex: 0,
@@ -2696,7 +2760,7 @@ function dl() {
 		children: t ? t.Facets.map((e) => {
 			if (!e.IsVisible || e.ScrollThreshold > e.Values.length || e.FieldType === "tab" || e.FacetType === "related") return null;
 			let t = a.find((t) => t.facetType === e.FacetType), n = t ? t.component : null;
-			return /* @__PURE__ */ p(no, {
+			return /* @__PURE__ */ p(uo, {
 				facet: e,
 				children: n ? /* @__PURE__ */ p(n, {}) : /* @__PURE__ */ m("div", { children: [
 					e.FieldType,
@@ -2705,14 +2769,14 @@ function dl() {
 					" is not implemented!"
 				] })
 			}, e.FacetId);
-		}) : [...Array(i)].map((e, t) => /* @__PURE__ */ p(ul, {}, t))
+		}) : [...Array(i)].map((e, t) => /* @__PURE__ */ p(ou, {}, t))
 	});
 }
-function eu() {
+function cu() {
 	return typeof window < "u" && window.matchMedia("(max-width: 767px)").matches;
 }
-function tu() {
-	let { t: e } = n(), [t, r] = u(eu), [i, o] = u(eu);
+function lu() {
+	let { t: e } = n(), [t, r] = u(cu), [i, o] = u(cu);
 	return a(() => {
 		let e = window.matchMedia("(max-width: 767px)"), t = () => {
 			r(e.matches), o(e.matches);
@@ -2729,11 +2793,11 @@ function tu() {
 		}) : /* @__PURE__ */ p("div", {
 			className: "hawk-facet-rail__heading",
 			children: e("Filter By")
-		}), !i && /* @__PURE__ */ p(dl, {})]
+		}), !i && /* @__PURE__ */ p(su, {})]
 	});
 }
 // src/components/ui/Facets/StickyComponent.tsx
-function nu({ children: e }) {
+function uu({ children: e }) {
 	let t = r.Children.toArray(e), n = t.filter((e) => e.props && e.props.className === "header"), i = t.filter((e) => !e.props || e.props.className !== "header");
 	return /* @__PURE__ */ m("div", {
 		className: "hawk-sticky",
@@ -2744,7 +2808,7 @@ function nu({ children: e }) {
 	});
 }
 // src/components/svg/XCircleSVG.tsx
-function ru(e) {
+function du(e) {
 	return /* @__PURE__ */ m("svg", {
 		viewBox: "0 0 32 32",
 		className: "icon icon-help-header " + e.class,
@@ -2767,7 +2831,7 @@ function ru(e) {
 	});
 }
 // src/components/ui/Facets/Selections.tsx
-function iu() {
+function ed() {
 	let { store: { facetSelections: e, pendingSearch: t, negativeFacetValuePrefix: r }, actor: i } = U(), { t: a, i18n: o } = n(), s = Object.keys(e).filter((e) => e !== "it");
 	if (s.length === 0) return null;
 	function c(e, t) {
@@ -2785,7 +2849,7 @@ function iu() {
 	function u(e, n) {
 		if (e.facet.FacetType === "openRange" && e.facet.DataType === "datetime") {
 			let [e, r] = (n.label || ",").split(",");
-			return e = rc(e, t.Language), r = rc(r, t.Language), `${e} - ${r}`;
+			return e = dc(e, t.Language), r = dc(r, t.Language), `${e} - ${r}`;
 		}
 		return e.facet.FieldType === "range" ? l(n, e.facet) : e.facet.FacetType === "search" ? decodeURIComponent(decodeURIComponent(n.label)) : n.label;
 	}
@@ -2811,7 +2875,7 @@ function iu() {
 									children: [/* @__PURE__ */ m("button", {
 										onClick: () => c(t, e),
 										className: "hawk-selections__item-remove",
-										children: [/* @__PURE__ */ p(ru, {}), /* @__PURE__ */ m("span", {
+										children: [/* @__PURE__ */ p(du, {}), /* @__PURE__ */ m("span", {
 											className: "visually-hidden",
 											children: [
 												"Unselect facet ",
@@ -2831,7 +2895,7 @@ function iu() {
 						onClick: () => c(t),
 						className: "hawk-selections__category-remove",
 						children: [
-							/* @__PURE__ */ p(ru, {}),
+							/* @__PURE__ */ p(du, {}),
 							" ",
 							/* @__PURE__ */ m("span", {
 								className: "visually-hidden",
@@ -2854,7 +2918,7 @@ function iu() {
 	});
 }
 // src/components/ui/Facets/SearchResultsLabel.tsx
-function au() {
+function td() {
 	let { store: { pendingSearch: e, searchResults: t } } = U(), { t: r } = n(), i = t && t.AdjustedKeyword || e.Keyword || "", a = i;
 	try {
 		a = decodeURIComponent(i);
@@ -2868,7 +2932,7 @@ function au() {
 	}) : null;
 }
 // src/components/ui/Results/Tools/Sorting.tsx
-function ou() {
+function nd() {
 	let { store: { searchResults: e, pendingSearch: t }, actor: r } = U(), { t: i } = n(), a = e ? e.Sorting.Items : [], o = a.find((e) => e.Selected), s = t.SortBy || (o ? o.Value : a.length ? a[0].Value : "score");
 	return /* @__PURE__ */ m("div", {
 		className: "hawk-sorting",
@@ -2893,7 +2957,7 @@ function ou() {
 	});
 }
 // src/components/svg/LeftChevronSVG.tsx
-function su(e) {
+function rd(e) {
 	return /* @__PURE__ */ p("svg", {
 		viewBox: "0 0 19 32",
 		className: "icon " + e.class,
@@ -2903,7 +2967,7 @@ function su(e) {
 	});
 }
 // src/components/svg/RightChevronSVG.tsx
-function cu(e) {
+function id(e) {
 	return /* @__PURE__ */ p("svg", {
 		viewBox: "0 0 19 32",
 		className: "icon " + e.class,
@@ -2913,7 +2977,7 @@ function cu(e) {
 	});
 }
 // src/components/ui/Results/Tools/Pager.tsx
-function lu({ page: e, totalPages: t, onPageChange: r }) {
+function ad({ page: e, totalPages: t, onPageChange: r }) {
 	let [i, a] = u(void 0), [o, s] = u(!1), { t: c } = n();
 	function l(e) {
 		isNaN(e) || e < 1 || e > t ? (s(!0), setTimeout(() => {
@@ -2932,7 +2996,7 @@ function lu({ page: e, totalPages: t, onPageChange: r }) {
 				onClick: function() {
 					l(e - 1);
 				},
-				children: [/* @__PURE__ */ p(su, { class: "hawk-pagination__left" }), /* @__PURE__ */ p("span", {
+				children: [/* @__PURE__ */ p(rd, { class: "hawk-pagination__left" }), /* @__PURE__ */ p("span", {
 					className: "visually-hidden",
 					children: c("Previous page")
 				})]
@@ -2973,7 +3037,7 @@ function lu({ page: e, totalPages: t, onPageChange: r }) {
 				onClick: function() {
 					l(e + 1);
 				},
-				children: [/* @__PURE__ */ p(cu, { class: "hawk-pagination__right" }), /* @__PURE__ */ p("span", {
+				children: [/* @__PURE__ */ p(id, { class: "hawk-pagination__right" }), /* @__PURE__ */ p("span", {
 					className: "visually-hidden",
 					children: c("Next page")
 				})]
@@ -2982,7 +3046,7 @@ function lu({ page: e, totalPages: t, onPageChange: r }) {
 	});
 }
 // src/components/ui/Results/Tools/ItemsPerPage.tsx
-function uu() {
+function od() {
 	let { t: e } = n(), { store: { searchResults: t, pendingSearch: r }, actor: i } = U(), a = t ? t.Pagination.Items : [], o = a.find((e) => e.Selected), s = r.MaxPerPage || (o ? o.PageSize : a.length ? a[0].PageSize : 12);
 	return /* @__PURE__ */ p("div", {
 		className: "hawk-items-per-page",
@@ -3006,34 +3070,34 @@ function uu() {
 	});
 }
 // src/components/ui/Results/Tools/Pagination.tsx
-function du() {
+function sd() {
 	let { store: { searchResults: e, pendingSearch: t }, actor: n } = U();
 	return /* @__PURE__ */ m("div", {
 		className: "hawk-pagination",
-		children: [/* @__PURE__ */ p(lu, {
+		children: [/* @__PURE__ */ p(ad, {
 			page: e ? t.PageNo || 1 : 0,
 			totalPages: e ? e.Pagination.NofPages : 0,
 			onPageChange: function(e) {
 				n.setSearch({ PageNo: e }), window.scrollTo(0, 0);
 			}
-		}), /* @__PURE__ */ p(uu, {})]
+		}), /* @__PURE__ */ p(od, {})]
 	});
 }
 // src/components/ui/Results/ToolRow.tsx
-function ed() {
+function cd() {
 	return /* @__PURE__ */ m("div", {
 		className: "hawk-tool-row",
 		children: [/* @__PURE__ */ p("div", {
 			className: "hawk-tool-row__item",
-			children: /* @__PURE__ */ p(ou, {})
+			children: /* @__PURE__ */ p(nd, {})
 		}), /* @__PURE__ */ p("div", {
 			className: "hawk-tool-row__item",
-			children: /* @__PURE__ */ p(du, {})
+			children: /* @__PURE__ */ p(sd, {})
 		})]
 	});
 }
 // src/components/svg/PlaceholderSVG.tsx
-function td(e) {
+function ld(e) {
 	return /* @__PURE__ */ p("svg", {
 		x: "0px",
 		y: "0px",
@@ -3045,20 +3109,20 @@ function td(e) {
 	});
 }
 // src/components/ui/Results/PlaceholderImage.tsx
-function nd({ showSpinner: e }) {
+function ud({ showSpinner: e }) {
 	return /* @__PURE__ */ p("div", {
 		className: "hawk-results__item-placeholder",
-		children: /* @__PURE__ */ p(td, { class: "hawk-placeholderSVG" })
+		children: /* @__PURE__ */ p(ld, { class: "hawk-placeholderSVG" })
 	});
 }
 // src/components/ui/Results/PlaceholderItem.tsx
-function rd() {
+function dd() {
 	return /* @__PURE__ */ m("li", {
 		className: "hawk-results__item hawk-results__item--placeholder",
 		"aria-hidden": "true",
 		children: [/* @__PURE__ */ p("div", {
 			className: "hawk-results__item-image",
-			children: /* @__PURE__ */ p(nd, { showSpinner: !1 })
+			children: /* @__PURE__ */ p(ud, { showSpinner: !1 })
 		}), /* @__PURE__ */ p("div", {
 			className: "hawk-results__item-name",
 			children: /* @__PURE__ */ p("div", { className: "hawk-results__item-name-placeholder" })
@@ -3066,7 +3130,7 @@ function rd() {
 	});
 }
 // src/components/ui/Spinner.tsx
-function id({ isVisible: e }) {
+function ef({ isVisible: e }) {
 	let { t, i18n: r } = n();
 	return e ? /* @__PURE__ */ p("div", {
 		className: "hawk-modal",
@@ -3077,10 +3141,10 @@ function id({ isVisible: e }) {
 	}) : null;
 }
 // src/components/ui/Results/ResultImage.tsx
-function ad({ item: e, websiteUrl: t, itemTitleFieldName: n, imageUrlFieldName: r, imageUrl: i, imageTitle: a, onLoadCallBack: o, onClickImage: s }) {
-	let { config: c } = C(), [l, d] = u("loading"), f = J(i || (r ? ai(e, r) : q(e, "image", c)), t || c.websiteUrl);
+function tf({ item: e, websiteUrl: t, itemTitleFieldName: n, imageUrlFieldName: r, imageUrl: i, imageTitle: a, onLoadCallBack: o, onClickImage: s }) {
+	let { config: c } = C(), [l, d] = u("loading"), f = J(i || (r ? ta(e, r) : q(e, "image", c)), t || c.websiteUrl);
 	if (!f) return null;
-	let h = a || Y(n ? ai(e, n) : q(e, "title", c));
+	let h = a || Y(n ? ta(e, n) : q(e, "title", c));
 	return /* @__PURE__ */ m("div", {
 		className: "hawk-results__item-image",
 		...s && { onClick: (e) => s(e) },
@@ -3098,13 +3162,13 @@ function ad({ item: e, websiteUrl: t, itemTitleFieldName: n, imageUrlFieldName: 
 				src: f,
 				alt: h || ""
 			})
-		}), l === "loaded" ? null : /* @__PURE__ */ p(nd, { showSpinner: l === "loading" })]
+		}), l === "loaded" ? null : /* @__PURE__ */ p(ud, { showSpinner: l === "loading" })]
 	});
 }
 // src/util/ResultClick.ts
-function od(e, t, n, r) {
+function nf(e, t, n, r) {
 	try {
-		P.track("click", {
+		N.track("click", {
 			event: e,
 			uniqueId: t.DocId,
 			trackingId: n,
@@ -3112,14 +3176,14 @@ function od(e, t, n, r) {
 		});
 	} catch {}
 }
-function sd(e, t) {
+function rf(e, t) {
 	let { store: n } = U();
-	return (r) => od(r, e, n.searchResults ? n.searchResults.TrackingId : void 0, t);
+	return (r) => nf(r, e, n.searchResults ? n.searchResults.TrackingId : void 0, t);
 }
 // src/components/ui/Results/ResultItem.tsx
-function cd({ item: e }) {
-	let { config: t } = C(), n = Y(q(e, "title", t)), r = J(q(e, "url", t), t.websiteUrl), i = Y(q(e, "description", t)), a = sd(e, r), o = /* @__PURE__ */ m(f, { children: [
-		/* @__PURE__ */ p(ad, {
+function af({ item: e }) {
+	let { config: t } = C(), n = Y(q(e, "title", t)), r = J(q(e, "url", t), t.websiteUrl), i = Y(q(e, "description", t)), a = rf(e, r), o = /* @__PURE__ */ m(f, { children: [
+		/* @__PURE__ */ p(tf, {
 			item: e,
 			imageTitle: n
 		}),
@@ -3143,12 +3207,12 @@ function cd({ item: e }) {
 	});
 }
 // src/components/ui/Results/ResultListing.tsx
-function ld({ ResultItem: e = cd }) {
+function of({ ResultItem: e = af }) {
 	let { store: { isLoading: t, searchResults: r } } = U(), { t: i } = n(), a = r ? r.Results : [];
 	return /* @__PURE__ */ m("ul", {
 		className: "hawk-results__listing",
 		"aria-label": i("Search results"),
-		children: [/* @__PURE__ */ p(id, { isVisible: t }), a.length ? a.map((t) => /* @__PURE__ */ p(e, { item: t }, t.DocId)) : [...Array(12)].map((e, t) => /* @__PURE__ */ p(rd, {}, t))]
+		children: [/* @__PURE__ */ p(ef, { isVisible: t }), a.length ? a.map((t) => /* @__PURE__ */ p(e, { item: t }, t.DocId)) : [...Array(12)].map((e, t) => /* @__PURE__ */ p(dd, {}, t))]
 	});
 }
 // src/components/ui/Results/MerchandisingBanner.tsx
@@ -3160,14 +3224,14 @@ function $({ BannerZone: e }) {
 	}
 	function a(e, t) {
 		function r(e, t) {
-			n && n.TrackingId && P.track(e, {
+			n && n.TrackingId && N.track(e, {
 				...t,
 				trackingId: n.TrackingId
 			});
 		}
 		switch (e.ContentType) {
-			case N.Custom:
-			case N.Widget: return /* @__PURE__ */ p("div", { children: /* @__PURE__ */ p("div", {
+			case M.Custom:
+			case M.Widget: return /* @__PURE__ */ p("div", { children: /* @__PURE__ */ p("div", {
 				onClick: () => {
 					r("bannerclick", {
 						bannerId: e.BannerId,
@@ -3177,7 +3241,7 @@ function $({ BannerZone: e }) {
 				className: "text-left",
 				dangerouslySetInnerHTML: i(e)
 			}) }, t);
-			case N.Image:
+			case M.Image:
 				let n = e.ImageUrl;
 				return /* @__PURE__ */ p("div", {
 					className: "text-left",
@@ -3212,7 +3276,7 @@ function $({ BannerZone: e }) {
 	}) : null;
 }
 // src/components/ui/Results/Tabs.tsx
-function ud() {
+function sf() {
 	let { actor: e, store: { searchResults: t } } = U(), { config: n } = C(), r = t && t.Facets.find((e) => e.FieldType === "tab");
 	return a(() => {
 		r && r.Values.filter((e) => e.Selected).length === 0 && n.tabConfig && n.tabConfig.alwaysOn && e.setFacetValues(r, [r.Values[0]]);
@@ -3243,7 +3307,7 @@ function ud() {
 	});
 }
 // src/components/ui/AdjustedKeyword.tsx
-function dd() {
+function cf() {
 	let { store: { searchResults: e }, actor: t } = U(), { t: r } = n();
 	return !e || !e.AdjustedKeyword ? null : /* @__PURE__ */ m("p", {
 		className: "hawk__adjusted-keyword",
@@ -3268,7 +3332,7 @@ function dd() {
 	});
 }
 // src/components/ui/AutoCorrect/AutoCorrectSuggestion.tsx
-function ef() {
+function lf() {
 	let { store: { searchResults: e }, actor: t } = U(), { t: r } = n();
 	return !e || !e.DidYouMean || !e.DidYouMean.length ? null : /* @__PURE__ */ p("div", {
 		className: "hawk-autocorrect-suggestion-container",
@@ -3284,7 +3348,7 @@ function ef() {
 	});
 }
 // src/components/ui/Results/Results.tsx
-function tf({ ResultItem: e = cd }) {
+function uf({ ResultItem: e = af }) {
 	let { store: { isLoading: t, searchResults: r, requestError: i } } = U(), { t: a } = n();
 	return i ? /* @__PURE__ */ p("p", {
 		className: "hawk-results__error",
@@ -3295,24 +3359,24 @@ function tf({ ResultItem: e = cd }) {
 		children: [/* @__PURE__ */ p("p", {
 			className: "hawk-results__no-results",
 			children: a("No Results")
-		}), /* @__PURE__ */ p(ef, {})]
+		}), /* @__PURE__ */ p(lf, {})]
 	}) : /* @__PURE__ */ m("div", {
 		className: "hawk-results",
 		children: [
-			/* @__PURE__ */ p(au, {}),
-			/* @__PURE__ */ p(dd, {}),
-			/* @__PURE__ */ p(ef, {}),
+			/* @__PURE__ */ p(td, {}),
+			/* @__PURE__ */ p(cf, {}),
+			/* @__PURE__ */ p(lf, {}),
 			/* @__PURE__ */ p("div", {
 				className: "hawk-preview__bannerTop",
 				children: /* @__PURE__ */ p($, { BannerZone: "Top" })
 			}),
-			/* @__PURE__ */ p(iu, {}),
-			/* @__PURE__ */ p(ud, {}),
+			/* @__PURE__ */ p(ed, {}),
+			/* @__PURE__ */ p(sf, {}),
 			/* @__PURE__ */ p("div", {
 				className: "hawk-results__top-tool-row",
-				children: /* @__PURE__ */ p(ed, {})
+				children: /* @__PURE__ */ p(cd, {})
 			}),
-			/* @__PURE__ */ p(ld, { ResultItem: e }),
+			/* @__PURE__ */ p(of, { ResultItem: e }),
 			/* @__PURE__ */ m("div", {
 				className: "hawk-preview__bannerBottom",
 				children: [
@@ -3323,13 +3387,13 @@ function tf({ ResultItem: e = cd }) {
 			}),
 			/* @__PURE__ */ p("div", {
 				className: "hawk-results__bottom-tool-row",
-				children: /* @__PURE__ */ p(ed, {})
+				children: /* @__PURE__ */ p(cd, {})
 			})
 		]
 	});
 }
 // src/components/ui/RelatedSearch.tsx
-function nf() {
+function df() {
 	let { actor: e, store: { searchResults: t } } = U(), n = t && t.Facets.length && t.Facets.find((e) => e.FacetType === "related");
 	return n ? /* @__PURE__ */ m("div", {
 		className: "hawk-related_search-container",
@@ -3351,7 +3415,7 @@ function nf() {
 	}) : null;
 }
 // src/components/ui/LanguageSelector.tsx
-function rf({ title: e, languages: t, facetName: n }) {
+function ep({ title: e, languages: t, facetName: n }) {
 	let { store: { pendingSearch: r }, actor: i } = U(), [o, s] = u("sl");
 	return a(() => {
 		if (n) {
@@ -3380,7 +3444,7 @@ function rf({ title: e, languages: t, facetName: n }) {
 	});
 }
 // src/components/ui/CustomPage/CustomPageHtml.tsx
-function af() {
+function tp() {
 	let { store: { searchResults: e } } = U();
 	return e && e.CustomHtml !== void 0 ? /* @__PURE__ */ p("div", {
 		className: "hawkpagecustomhtml",
@@ -3388,12 +3452,12 @@ function af() {
 	}) : /* @__PURE__ */ p(f, {});
 }
 // src/components/QueryStringListener.tsx
-function of() {
+function np() {
 	let { store: e, actor: t } = U();
 	return a(() => function(e) {
 		return window.addEventListener("popstate", e), () => window.removeEventListener("popstate", e);
 	}(() => {
-		t.setSearch(er(location.search), !1);
+		t.setSearch(cr(location.search), !1);
 	})), a(() => {
 		e.doHistory && function(e) {
 			let t = e && e !== "?" ? e.startsWith("?") ? e : "?" + e : "", n = location.pathname + t + location.hash;
@@ -3402,7 +3466,7 @@ function of() {
 	}, [e.pendingSearch]), null;
 }
 // src/components/RedirectURLListener.tsx
-function sf({ message: e }) {
+function rp({ message: e }) {
 	return /* @__PURE__ */ p("p", {
 		className: "hawk-redirect",
 		children: /* @__PURE__ */ p("a", {
@@ -3411,7 +3475,7 @@ function sf({ message: e }) {
 		})
 	});
 }
-function cf({ RedirectAlertMessage: e = sf }) {
+function ip({ RedirectAlertMessage: e = rp }) {
 	let { store: t } = U(), [n, r] = u(""), [i, o] = u(!1);
 	return a(() => {
 		let e = t.searchResults && t.searchResults.Redirect && t.searchResults.Redirect.Location;
@@ -3423,6 +3487,6 @@ function cf({ RedirectAlertMessage: e = sf }) {
 		setRedirect: o
 	}) : null;
 }
-export { dd as AdjustedKeyword, ef as AutoCorrectSuggestion, oo as Checkbox, S as ConfigProvider, N as ContentType, af as CustomPageHtml, sa as CustomSuggestionList, tl as Distance, no as Facet, dl as FacetList, tu as FacetRail, w as FacetSelectionState, F as FacetType, sl as GlobalSearchBox, ti as Hawksearch, rf as LanguageSelector, co as Link, $ as MerchandisingBanner, ds as NestedCheckbox, el as NestedLink, cc as OpenRange, du as Pagination, rd as PlaceholderItem, of as QueryStringListener, uo as RangeSlider, cf as RedirectURLListener, nf as RelatedSearch, ad as ResultImage, cd as ResultItem, ld as ResultListing, tf as Results, le as RuleOperatorType, ce as RuleType, so as Search, cl as SearchBox, au as SearchResultsLabel, iu as Selections, uc as Size, ss as Slider, ou as Sorting, id as Spinner, nu as StickyComponent, ur as StoreProvider, G as Suggestion, W as SuggestionType, ls as Swatch, cs as SwatchItem, ud as Tabs, ed as ToolRow, P as TrackingEvent, J as absoluteUrl, B as addToRangeFacets, ut as createGuid, Y as decodeEntities, ai as firstValue, ic as formatDate, rc as formatDateTime, I as getCookie, V as getSearchQueryString, lt as getVisitExpiry, ct as getVisitorExpiry, b as isSearchPagePath, un as isUnknownLandingPage, cn as landingPageUrl, ln as otherLandingPageUrl, dn as parseLocation, er as parseSearchQueryString, q as resultField, L as setCookie, g as tConfig, nc as toDateTimeLocal, od as trackResultClick, X as useFacet, C as useHawkConfig, U as useHawksearch, sd as useResultClick, y as withDefaults };
+export { cf as AdjustedKeyword, lf as AutoCorrectSuggestion, rs as Checkbox, S as ConfigProvider, M as ContentType, tp as CustomPageHtml, ro as CustomSuggestionList, ll as Distance, uo as Facet, su as FacetList, lu as FacetRail, w as FacetSelectionState, P as FacetType, ru as GlobalSearchBox, li as Hawksearch, ep as LanguageSelector, as as Link, $ as MerchandisingBanner, sc as NestedCheckbox, cl as NestedLink, il as OpenRange, sd as Pagination, dd as PlaceholderItem, np as QueryStringListener, ss as RangeSlider, ip as RedirectURLListener, df as RelatedSearch, tf as ResultImage, af as ResultItem, of as ResultListing, uf as Results, ue as RuleOperatorType, le as RuleType, is as Search, iu as SearchBox, td as SearchResultsLabel, ed as Selections, ol as Size, rc as Slider, nd as Sorting, ef as Spinner, uu as StickyComponent, oi as StoreProvider, G as Suggestion, W as SuggestionType, ac as Swatch, ic as SwatchItem, sf as Tabs, cd as ToolRow, N as TrackingEvent, J as absoluteUrl, B as addToRangeFacets, dt as createGuid, Y as decodeEntities, ta as firstValue, el as formatDate, dc as formatDateTime, F as getCookie, V as getSearchQueryString, ut as getVisitExpiry, lt as getVisitorExpiry, er as imageToDataUrl, b as isSearchPagePath, or as isUnknownLandingPage, ir as landingPageUrl, ar as otherLandingPageUrl, sr as parseLocation, cr as parseSearchQueryString, q as resultField, I as setCookie, g as tConfig, uc as toDateTimeLocal, nf as trackResultClick, X as useFacet, C as useHawkConfig, U as useHawksearch, rf as useResultClick, y as withDefaults };
 
 //# sourceMappingURL=index.js.map
